@@ -8,10 +8,11 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PyBaMM latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 10:57+0000\n"
+"POT-Creation-Date: 2026-11-30 21:48+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -33,11 +34,12 @@ msgstr ""
 #: of pybamm.models.full_battery_models.base_battery_model.BaseBatteryModel:3
 msgid ""
 "A dictionary of options to be passed to the model. If this is a dict (and "
-"not a subtype of dict), it will be processed by :class:`pybamm."
-"BatteryModelOptions` to ensure that the options are valid. If this is a "
-"subtype of dict, it is assumed that the options have already been processed "
-"and are valid. This allows for the use of custom options classes. The "
-"default options are given by :class:`pybamm.BatteryModelOptions`."
+"not a subtype of dict), it will be processed "
+"by :class:`pybamm.BatteryModelOptions` to ensure that the options are valid. "
+"If this is a subtype of dict, it is assumed that the options have already "
+"been processed and are valid. This allows for the use of custom options "
+"classes. The default options are given "
+"by :class:`pybamm.BatteryModelOptions`."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
@@ -52,7 +54,8 @@ msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
 #: of pybamm.models.full_battery_models.base_battery_model.BaseBatteryModel:0
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:0
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:0
 msgid "View inheritance diagram for this model"
 msgstr ""
 
@@ -61,6 +64,11 @@ msgstr ""
 msgid ""
 "Returns a  dictionary of the default geometry for the model, which is empty "
 "by default."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: of pybamm.BaseBatteryModel.default_options:1
+msgid "Option values the model prefers; the caller may override them."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
@@ -88,6 +96,11 @@ msgstr ""
 #: of
 #: pybamm.models.full_battery_models.base_battery_model.BaseBatteryModel.deserialise:1
 msgid "Create a model instance from a serialised object."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: of pybamm.BaseBatteryModel.fixed_options:1
+msgid "Option values the model needs; a supplied value must match."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
@@ -127,9 +140,9 @@ msgid ""
 "the base battery models"
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:3
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:3
 msgid ""
 "A dictionary of options to be passed to the model. The options that can be "
 "set are listed below. Note that not all of the options are compatible with "
@@ -140,15 +153,26 @@ msgid ""
 "negative and positive electrodes."
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:11
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:11
+msgid ""
+"An option that varies by electrode takes a ``(negative, positive)`` 2-tuple. "
+"An option that also varies by particle phase takes a ``(primary, "
+"secondary)`` 2-tuple inside the entry for that electrode. A scalar value "
+"applies to everywhere below it (both electrodes, or both phases of an "
+"electrode)."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
+#: of
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:16
 msgid "\"calculate discharge energy\": str"
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:12
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:17
 msgid ""
 "Whether to calculate the discharge energy, throughput energy and throughput "
 "capacity in addition to discharge capacity. Must be one of \"true\" or "
@@ -156,21 +180,21 @@ msgid ""
 "be computationally expensive for simple models like SPM."
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:16
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:21
 msgid "\"cell geometry\""
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:-1
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:-1
 msgid "str"
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:17
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:22
 msgid ""
 "Sets the geometry of the cell. Can be \"arbitrary\" (default) or \"pouch\". "
 "The arbitrary geometry option solves a 1D electrochemical model with "
@@ -179,15 +203,15 @@ msgid ""
 "cooling."
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:22
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:27
 msgid "\"calculate heat source for isothermal models\""
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:23
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:28
 msgid ""
 "Whether to calculate the heat source terms during isothermal operation. Can "
 "be \"true\" or \"false\". If \"false\", the heat source terms are set to "
@@ -195,196 +219,203 @@ msgid ""
 "parameters not needed by the electrochemical model."
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:27
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:32
 msgid "\"contact resistance\""
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:28
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:33
 msgid ""
 "Whether to include an additional series resistance, added to the terminal "
-"voltage and contributing Ohmic (I^2 R) heating. Can be \"false\" (default) "
-"or \"true\". Set via the parameter \"Contact resistance [Ohm]\", which may "
-"be a constant or a function of the volume-averaged cell temperature."
+"voltage and contributing Ohmic (I^2 R) heating. It is a lumped term for any "
+"resistance the model does not resolve, such as tabs, welds, contacts or "
+"wiring, so its heat is spread uniformly over the electrode stack. Can be "
+"\"false\" (default) or \"true\". Set via the parameter \"Contact resistance "
+"[Ohm]\", which may be a constant or a function of the volume-averaged cell "
+"temperature."
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:33
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:40
 msgid "\"convection\""
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:34
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:41
 msgid ""
-"Whether to include the effects of convection in the model. Can be "
-"\"none\" (default), \"uniform transverse\" or \"full transverse\". Must be "
-"\"none\" for lithium-ion models."
+"Whether to include the effects of convection in the model. Can be \"none\" "
+"(default), \"uniform transverse\" or \"full transverse\". Must be \"none\" "
+"for lithium-ion models."
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:37
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:44
 msgid "\"current collector\""
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:38
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:45
 msgid ""
 "Sets the current collector model to use. Can be \"uniform\" (default), "
 "\"potential pair\" or \"potential pair quite conductive\"."
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:40
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:47
 msgid "\"diffusivity\""
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:41
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:48
 msgid ""
 "Sets the model for the diffusivity. Can be \"single\" (default) or \"current "
 "sigmoid\". A 2-tuple can be provided for different behaviour in negative and "
 "positive electrodes."
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:44
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:51
 msgid "\"dimensionality\""
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:-1
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:-1
 msgid "int"
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:45
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:52
 msgid ""
 "Sets the dimension of the current collector problem. Can be 0 (default), 1 "
 "or 2."
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:47
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:54
 msgid "\"electrolyte conductivity\""
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:48
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:55
 msgid ""
 "Can be \"default\" (default), \"full\", \"leading order\", \"composite\" or "
 "\"integrated\"."
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:50
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:57
 msgid "\"exchange-current density\""
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:51
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:58
 msgid ""
 "Sets the model for the exchange-current density. Can be \"single\" (default) "
 "or \"current sigmoid\". A 2-tuple can be provided for different behaviour in "
 "negative and positive electrodes."
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:54
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:61
 msgid "\"hydrolysis\""
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:55
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:62
 msgid ""
 "Whether to include hydrolysis in the model. Only implemented for lead-acid "
 "models. Can be \"false\" (default) or \"true\". If \"true\", then \"surface "
 "form\" cannot be 'false'."
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:58
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:65
 msgid "\"intercalation kinetics\""
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:59
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:66
 msgid ""
-"Model for intercalation kinetics. Can be \"symmetric Butler-"
-"Volmer\" (default), \"asymmetric Butler-Volmer\", \"linear\", \"Marcus\", "
-"\"Marcus-Hush-Chidsey\" (which uses the asymptotic form from Zeng 2014), or "
+"Model for intercalation kinetics. Can be \"symmetric Butler-Volmer\" "
+"(default), \"asymmetric Butler-Volmer\", \"linear\", \"Marcus\", \"Marcus-"
+"Hush-Chidsey\" (which uses the asymptotic form from Zeng 2014), \"coupled "
+"ion-electron transfer\" (which uses the form from Fraggedakis 2021), or "
 "\"MSMR\" (which uses the form from Baker 2018). A 2-tuple can be provided "
 "for different behaviour in negative and positive electrodes."
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:64
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:73
 msgid "\"interface utilisation\": str"
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:65
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:74
 msgid "Can be \"full\" (default), \"constant\", or \"current-driven\"."
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:66
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:75
 msgid "\"lithium plating\""
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:67
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:76
 msgid ""
 "Sets the model for lithium plating. Can be \"none\" (default), "
-"\"reversible\", \"partially reversible\", or \"irreversible\"."
+"\"reversible\", \"partially reversible\", or \"irreversible\". In a full "
+"cell, a scalar (non-default) value applies to the negative electrode only; "
+"use a 2-tuple to also set the positive electrode. ``options[\"lithium "
+"plating\"]`` stores the value as given."
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:69
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:81
 msgid "\"lithium plating porosity change\""
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:70
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:82
 msgid ""
-"Whether to include porosity change due to lithium plating, can be "
-"\"false\" (default) or \"true\"."
+"Whether to include porosity change due to lithium plating, can be \"false\" "
+"(default) or \"true\"."
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:72
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:84
 msgid "\"loss of active material\""
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:73
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:85
 msgid ""
 "Sets the model for loss of active material. Can be \"none\" (default), "
 "\"stress-driven\", \"asymmetric stress-driven\", \"reaction-driven\", "
@@ -393,15 +424,15 @@ msgid ""
 "negative and positive electrodes."
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:79
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:91
 msgid "\"number of MSMR reactions\""
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:80
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:92
 msgid ""
 "Sets the number of reactions to use in the MSMR model in each electrode. A 2-"
 "tuple can be provided to give a different number of reactions in the "
@@ -410,15 +441,15 @@ msgid ""
 "electrode with 6 reactions and a positive electrode with 4 reactions."
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:86
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:98
 msgid "\"open-circuit potential\""
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:87
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:99
 msgid ""
 "Sets the model for the open circuit potential. Can be \"single\" (default), "
 "\"current sigmoid\", \"one-state hysteresis\", \"one-state differential "
@@ -427,63 +458,63 @@ msgid ""
 "negative and positive electrodes."
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:92
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:104
 msgid "\"operating mode\""
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:93
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:105
 msgid ""
 "Sets the operating mode for the model. This determines how the current is "
 "set. Can be:"
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:96
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:108
 msgid "\"current\" (default) : the current is explicity supplied"
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:97
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:109
 msgid ""
 "\"voltage\"/\"power\"/\"resistance\" : solve an algebraic equation "
 "for                     current such that voltage/power/resistance is correct"
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:98
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:110
 msgid ""
 "\"differential power\"/\"differential resistance\" : solve "
 "a                     differential equation for the power or resistance"
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:99
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:111
 msgid ""
 "\"explicit power\"/\"explicit resistance\" : current is defined in "
 "terms                     of the voltage such that power/resistance is "
 "correct"
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:100
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:112
 msgid ""
 "\"CCCV\": a special implementation of the common constant-"
 "current                     constant-voltage charging protocol, via an ODE "
 "for the current"
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:101
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:113
 msgid ""
 "callable : if a callable is given as this option, the "
 "function                     defines the residual of an algebraic equation. "
@@ -491,15 +522,15 @@ msgid ""
 "algebraic constraint is satisfied."
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:102
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:114
 msgid "\"particle\""
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:103
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:115
 msgid ""
 "Sets the submodel to use to describe behaviour within the particle. Can be "
 "\"Fickian diffusion\" (default), \"uniform profile\", \"quadratic profile\", "
@@ -508,31 +539,33 @@ msgid ""
 "different behaviour in negative and positive electrodes."
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:108
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:120
 msgid "\"particle mechanics\""
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:109
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:121
 msgid ""
 "Sets the model to account for mechanical effects such as particle swelling "
-"and cracking. Can be \"none\" (default), \"swelling only\", or \"swelling "
-"and cracking\". A 2-tuple can be provided for different behaviour in "
-"negative and positive electrodes."
+"and cracking. Can be \"none\", \"swelling only\", or \"swelling and "
+"cracking\". A 2-tuple can be provided for different behaviour in negative "
+"and positive electrodes. The default is derived per electrode: \"swelling "
+"and cracking\" if \"SEI on cracks\" is \"true\" there, else \"swelling "
+"only\" if \"loss of active material\" is stress-driven there, else \"none\"."
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:114
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:128
 msgid "\"particle phases\": str"
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:115
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:129
 msgid ""
 "Number of phases present in the electrode. A 2-tuple can be provided for "
 "different behaviour in negative and positive electrodes. For example, set to "
@@ -540,63 +573,63 @@ msgid ""
 "silicon."
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:119
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:133
 msgid "\"particle shape\""
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:120
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:134
 msgid ""
 "Sets the model shape of the electrode particles. This is used to calculate "
 "the surface area to volume ratio. Can be \"spherical\" (default), or \"no "
 "particles\"."
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:123
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:137
 msgid "\"particle size\""
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:124
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:138
 msgid ""
 "Sets the model to include a single active particle size or a distribution of "
 "sizes at any macroscale location. Can be \"single\" (default) or "
 "\"distribution\". Option applies to both electrodes."
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:127
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:141
 msgid "\"SEI\""
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:128
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:142
 msgid "Set the SEI submodel to be used. Options are:"
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:130
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:144
 msgid "\"none\": :class:`pybamm.sei.NoSEI` (no SEI growth)"
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:131
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:145
 msgid "\"constant\": :class:`pybamm.sei.Constant` (constant SEI thickness)"
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:132
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:146
 msgid ""
 "\"reaction limited\", \"reaction limited (asymmetric)\",                     "
 "\"solvent-diffusion limited\", \"electron-migration "
@@ -606,15 +639,26 @@ msgid ""
 "(asymmetric)\": :class:`pybamm.sei.SEIGrowth`"
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:133
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:148
+msgid ""
+"In a full cell, a scalar (non-default) value applies to the negative "
+"electrode only; use a 2-tuple to also set the positive electrode. "
+"``options[\"SEI\"]`` stores the value as given. The default is \"constant\" "
+"on an electrode where \"lithium plating\" is \"partially reversible\" there "
+"and \"SEI\" was not supplied."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
+#: of
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:153
 msgid "\"SEI film resistance\""
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:134
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:154
 msgid ""
 "Set the submodel for additional term in the overpotential due to SEI. The "
 "default value is \"none\" if the \"SEI\" option is \"none\", and "
@@ -623,38 +667,38 @@ msgid ""
 "complexity if there is no SEI in the first place"
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:140
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:160
 msgid "\"none\": no additional resistance"
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:141
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:161
 msgid ""
 "\\eta_r = \\frac{F}{RT} * (\\phi_s - \\phi_e - U)\n"
 "\n"
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:144
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:164
 msgid "\"distributed\": properly included additional resistance term"
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:145
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:165
 msgid ""
 "\\eta_r = \\frac{F}{RT}\n"
 "* (\\phi_s - \\phi_e - U - R_{sei} * L_{sei} * j)\n"
 "\n"
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:149
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:169
 msgid ""
 "\"average\": constant additional resistance term (approximation to "
 "the                     true model). This model can give similar results to "
@@ -662,98 +706,102 @@ msgid ""
 "algebraic state"
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:150
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:170
 msgid ""
 "\\eta_r = \\frac{F}{RT}\n"
 "* (\\phi_s - \\phi_e - U - R_{sei} * L_{sei} * \\frac{I}{aL})\n"
 "\n"
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:153
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:173
 msgid "\"SEI on cracks\""
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:154
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:174
 msgid ""
 "Whether to include SEI growth on particle cracks, can be \"false\" (default) "
-"or \"true\"."
+"or \"true\". In a full cell, a scalar (non-default) value applies to the "
+"negative electrode only; use a 2-tuple to also set the positive electrode. "
+"``options[\"SEI on cracks\"]`` stores the value as given."
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:156
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:179
 msgid "\"SEI porosity change\""
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:157
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:180
 msgid ""
-"Whether to include porosity change due to SEI formation, can be "
-"\"false\" (default) or \"true\"."
+"Whether to include porosity change due to SEI formation, can be \"false\" "
+"(default) or \"true\"."
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:159
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:182
 msgid "\"stress-induced diffusion\""
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:160
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:183
 msgid ""
 "Whether to include stress-induced diffusion, can be \"false\" or \"true\". "
-"The default is \"false\" if \"particle mechanics\" is \"none\" and \"true\" "
-"otherwise. A 2-tuple can be provided for different behaviour in negative and "
-"positive electrodes."
+"The default is derived per electrode (and phase): \"false\" if \"particle "
+"mechanics\" is \"none\" there and \"true\" otherwise. A 2-tuple can be "
+"provided for different behaviour in negative and positive electrodes."
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:164
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:188
 msgid "\"surface form\""
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:165
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:189
 msgid ""
-"Whether to use the surface formulation of the problem. Can be "
-"\"false\" (default), \"differential\" or \"algebraic\"."
+"Whether to use the surface formulation of the problem. Can be \"false\" "
+"(default), \"differential\" or \"algebraic\"."
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:167
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:191
 msgid "\"surface temperature\""
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:168
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:192
 msgid ""
 "Sets the surface temperature model to use. Can be \"ambient\" (default), "
 "which sets the surface temperature equal to the ambient temperature, or "
-"\"lumped\", which adds an ODE for the surface temperature (e.g. to model "
-"internal heating of a thermal chamber)."
+"\"lumped\", which adds an ODE for the surface (casing) temperature. With "
+"\"lumped\", heat conducts from the core to the surface through the core-to-"
+"surface thermal resistance, and the total heat transfer coefficient couples "
+"the surface to the ambient."
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:172
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:198
 msgid "\"thermal\""
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:173
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:199
 msgid ""
 "Sets the thermal model to use. Can be \"isothermal\" (default), \"lumped\", "
 "\"x-lumped\", or \"x-full\". The 'cell geometry' option must be set to "
@@ -761,15 +809,15 @@ msgid ""
 "with 'dimensionality' set to 0 is equivalent to using the 'lumped' option."
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:178
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:204
 msgid "\"total interfacial current density as a state\""
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:179
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:205
 msgid ""
 "Whether to make a state for the total interfacial current density and solve "
 "an algebraic equation for it. Default is \"false\", unless \"SEI film "
@@ -777,108 +825,123 @@ msgid ""
 "\"true\"."
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:183
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:209
 msgid "\"voltage as a state\""
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:184
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:210
 msgid ""
-"Whether to promote voltage to an algebraic state variable. Can be "
-"\"false\" (default) or \"true\", unless the operating mode is \"explicit "
-"power\" or \"explicit resistance\", in which case it is automatically set to "
-"\"true\". When \"true\", the model is a DAE and requires a DAE-capable "
-"solver (e.g. the default IDAKLUSolver). When \"false\", voltage is computed "
-"as an expression. Note that setting this to \"false\" only removes the "
-"voltage algebraic equation; SPM/SPMe with ``surface form=\"false\"`` become "
-"pure ODE models, but DFN retains other algebraic states (electrode/"
-"electrolyte potentials) regardless of this option."
+"Whether to promote voltage to an algebraic state variable. Can be \"false\" "
+"(default) or \"true\", unless the operating mode is \"explicit power\" or "
+"\"explicit resistance\", in which case it is automatically set to \"true\". "
+"When \"true\", the model is a DAE and requires a DAE-capable solver (e.g. "
+"the default IDAKLUSolver). When \"false\", voltage is computed as an "
+"expression. Note that setting this to \"false\" only removes the voltage "
+"algebraic equation; SPM/SPMe with ``surface form=\"false\"`` become pure ODE "
+"models, but DFN retains other algebraic states (electrode/electrolyte "
+"potentials) regardless of this option."
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:195
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:221
 msgid "\"working electrode\""
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:196
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:222
 msgid ""
 "Can be \"both\" (default) for a standard battery or \"positive\" for a half-"
 "cell where the negative electrode is replaced with a lithium metal counter "
 "electrode."
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:199
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:225
 msgid "\"x-average side reactions\": str"
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:200
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:226
 msgid ""
 "Whether to average the side reactions (SEI growth, lithium plating and the "
 "respective porosity change) over the x-axis in Single Particle Models, can "
 "be \"false\" or \"true\". Default is \"false\" for SPMe and \"true\" for SPM."
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:204
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:230
 msgid "\"use lumped thermal capacity\""
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:205
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:231
 msgid ""
 "Whether to use a lumped capacity model for the thermal model. Can be "
 "\"false\" (default) or \"true\". This is only available for the lumped "
 "thermal model."
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:0
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:0
 msgid "type"
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:209
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:235
 msgid "dict"
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions:211
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:239
+msgid ""
+"Whether the options were saved by a PyBaMM version that validated them as "
+"whole values. If True, the per-electrode and per-phase compatibility checks "
+"are skipped. Default is False."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
+#: of
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:243
+msgid "bool, optional"
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
+#: of
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions:245
 msgid "**Extends:** :class:`pybamm.util.FuzzyDict`"
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of pybamm.BatteryModelOptions.negative:1
 msgid "Returns the options for the negative electrode"
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of pybamm.BatteryModelOptions.positive:1
 msgid "Returns the options for the positive electrode"
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions.print_detailed_options:1
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions.print_detailed_options:1
 msgid "Print the docstring for Options"
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/base_battery_model.py:docstring
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/models/full_battery_models/battery_model_options.py:docstring
 #: of
-#: pybamm.models.full_battery_models.base_battery_model.BatteryModelOptions.print_options:1
+#: pybamm.models.full_battery_models.battery_model_options.BatteryModelOptions.print_options:1
 msgid "Print the possible options with the ones currently selected"
 msgstr ""

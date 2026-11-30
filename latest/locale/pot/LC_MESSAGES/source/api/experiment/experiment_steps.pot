@@ -8,10 +8,11 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PyBaMM latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 10:57+0000\n"
+"POT-Creation-Date: 2026-11-30 21:48+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -214,8 +215,23 @@ msgid "The control target as a number, or ``None`` if it is not a constant."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/experiment/step/base_step.py:docstring
+#: of pybamm.experiment.step.base_step.BaseStep.control_target_values:1
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/experiment/step/steps.py:docstring
+#: pybamm.experiment.step.steps.ControlStep.control_target_values:1
+msgid ""
+"Target of each control as a number, or ``None`` if it is not a constant, "
+"keyed by control name."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/experiment/step/base_step.py:docstring
+#: of pybamm.step.BaseStep.controls:1
+msgid "Names of the model parameters that the step drives (its controls)."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/experiment/step/base_step.py:docstring
 #: of pybamm.experiment.step.base_step.BaseStep.copy:1
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/experiment/step/steps.py:docstring
+#: pybamm.experiment.step.steps.ControlStep.copy:1
 #: pybamm.experiment.step.steps.CustomStepExplicit.copy:1
 #: pybamm.experiment.step.steps.CustomStepImplicit.copy:1
 msgid "Return a copy of the step."
@@ -224,6 +240,7 @@ msgstr ""
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/experiment/step/base_step.py:docstring
 #: of pybamm.experiment.step.base_step.BaseStep.copy:3
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/experiment/step/steps.py:docstring
+#: pybamm.experiment.step.steps.ControlStep.copy:3
 #: pybamm.experiment.step.steps.CustomStepExplicit.copy:3
 #: pybamm.experiment.step.steps.CustomStepImplicit.copy:3
 msgid "A copy of the step."
@@ -232,6 +249,7 @@ msgstr ""
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/experiment/step/base_step.py:docstring
 #: of pybamm.experiment.step.base_step.BaseStep.copy:4
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/experiment/step/steps.py:docstring
+#: pybamm.experiment.step.steps.ControlStep.copy:4
 #: pybamm.experiment.step.steps.CustomStepExplicit.copy:4
 #: pybamm.experiment.step.steps.CustomStepImplicit.copy:4
 msgid ":class:`pybamm.Step`"
@@ -239,6 +257,8 @@ msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/experiment/step/base_step.py:docstring
 #: of pybamm.experiment.step.base_step.BaseStep.default_duration:1
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/experiment/step/steps.py:docstring
+#: pybamm.experiment.step.steps.ControlStep.default_duration:1
 msgid ""
 "Default duration for the step is one day (24 hours) or the duration of the "
 "drive cycle"
@@ -253,7 +273,18 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/experiment/step/base_step.py:docstring
+#: of pybamm.experiment.step.base_step.BaseStep.get_control_residuals:1
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/experiment/step/steps.py:docstring
+#: pybamm.experiment.step.steps.ControlStep.get_control_residuals:1
+msgid ""
+"Residual of each control, keyed by control name. ``targets`` maps control "
+"names to per-step inputs that override the step's own targets."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/experiment/step/base_step.py:docstring
 #: of pybamm.experiment.step.base_step.BaseStep.record_tags:1
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/experiment/step/steps.py:docstring
+#: pybamm.experiment.step.steps.ControlStep.record_tags:1
 msgid "Record all the args for repr and hash"
 msgstr ""
 
@@ -279,11 +310,15 @@ msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/experiment/step/base_step.py:docstring
 #: of pybamm.experiment.step.base_step.BaseStep.to_dict:1
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/experiment/step/steps.py:docstring
+#: pybamm.experiment.step.steps.ControlStep.to_dict:1
 msgid "Convert the step to a dictionary."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/experiment/step/base_step.py:docstring
 #: of pybamm.experiment.step.base_step.BaseStep.to_dict:3
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/experiment/step/steps.py:docstring
+#: pybamm.experiment.step.steps.ControlStep.to_dict:3
 msgid "A dictionary containing the step information."
 msgstr ""
 
@@ -291,6 +326,15 @@ msgstr ""
 #: of pybamm.experiment.step.base_step.BaseStep.unified_branch_repr:1
 msgid ""
 "Branch identity in unified mode: control kind and everything but the value."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/experiment/step/base_step.py:docstring
+#: of pybamm.step.BaseStep.upsampling_variable:1
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/experiment/step/steps.py:docstring
+#: pybamm.step.ControlStep.upsampling_variable:1
+msgid ""
+"Variable that ``upsampling_tolerance`` resolves; the model's own "
+"``upsampling_variable`` is used if the model lacks it."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/experiment/step/base_step.py:docstring
@@ -330,7 +374,8 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/experiment/step/steps.py:docstring
-#: of pybamm.experiment.step.steps.CustomStepExplicit:32
+#: of pybamm.experiment.step.steps.ControlStep:25
+#: pybamm.experiment.step.steps.CustomStepExplicit:32
 #: pybamm.experiment.step.steps.CustomStepImplicit:40
 msgid "Examples"
 msgstr ""
@@ -368,9 +413,10 @@ msgstr ""
 #: of pybamm.experiment.step.steps.CustomStepImplicit:6
 msgid ""
 "Whether the control is algebraic or differential. Default is algebraic, in "
-"which case the equation is  .. math::     0 = f(\\text{{variables}})  where :"
-"math:`f` is the current_rhs_function.  If control is \"differential\", the "
-"equation is  .. math::     \\frac{dI}{dt} = f(\\text{{variables}})"
+"which case the equation is  .. math::     0 = f(\\text{{variables}})  "
+"where :math:`f` is the current_rhs_function.  If control is "
+"\"differential\", the equation is  .. math::     \\frac{dI}{dt} = "
+"f(\\text{{variables}})"
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/experiment/step/steps.py:docstring
@@ -438,10 +484,117 @@ msgid "**Extends:** :class:`pybamm.experiment.step.base_step.BaseStepImplicit`"
 msgstr ""
 
 #: ../../../source/api/experiment/experiment_steps.rst:34
-msgid "Step terminations"
+msgid "Control steps"
 msgstr ""
 
 #: ../../../source/api/experiment/experiment_steps.rst:36
+msgid ""
+"Battery steps drive the current, through ``\"Current function [A]\"``. "
+"Control steps can drive any of a model's parameters so that experiments can "
+"run on models that are not battery models:"
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/experiment/step/steps.py:docstring
+#: of pybamm.experiment.step.steps.control:1
+msgid ""
+"Step that drives any of the model's parameters, "
+"see :class:`pybamm.step.ControlStep`."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/experiment/step/steps.py:docstring
+#: of pybamm.experiment.step.steps.ControlStep:1
+msgid ""
+"Step that sets model parameters (its controls) to values (explicit), or "
+"adjusts them so that residuals are zero (implicit). Controls that the step "
+"does not drive keep their parameter values, except that on battery models "
+"the current is zero (the step rests) unless the step drives ``\"Current "
+"function [A]\"``."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/experiment/step/steps.py:docstring
+#: of pybamm.experiment.step.steps.ControlStep:6
+msgid ""
+"Steps that differ only in numeric values and targets share one branch of the "
+"unified experiment model. Subclasses can override :meth:`control_residuals` "
+"to define their own control laws."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/experiment/step/steps.py:docstring
+#: of pybamm.experiment.step.steps.ControlStep:10
+msgid ""
+"Maps the name of each control that the step sets to its value: a number, a 2-"
+"column array of times and values (as a drive cycle), or a function of the "
+"time since the start of the step. ``\"Ambient temperature [K]\"`` cannot be "
+"a control; set it with ``temperature`` instead."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/experiment/step/steps.py:docstring
+#: of pybamm.experiment.step.steps.ControlStep:15
+msgid ""
+"Maps the name of each control that the step adjusts to its residual: either "
+"a function of the model variables, or a tuple ``(function, target)`` in "
+"which ``function`` takes the variables and the target, which can be any "
+"value that ``explicit`` takes. Residual functions are compared by identity, "
+"so for steps to share a branch, define each function once and reuse it "
+"rather than creating a new ``lambda`` for every step."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/experiment/step/steps.py:docstring
+#: of pybamm.experiment.step.steps.ControlStep:22
+msgid ""
+"Any other keyword arguments are passed to :class:`pybamm.step.BaseStep`."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/experiment/step/steps.py:docstring
+#: of pybamm.experiment.step.steps.ControlStep:26
+msgid "Set the heating power and the coolant temperature:"
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/experiment/step/steps.py:docstring
+#: of pybamm.experiment.step.steps.ControlStep:33
+msgid ""
+"Hold the coolant temperature, and adjust the heating power to keep the net "
+"power at 50 W:"
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/experiment/step/steps.py:docstring
+#: of pybamm.experiment.step.steps.ControlStep:44
+msgid "**Extends:** :class:`pybamm.experiment.step.base_step.BaseStep`"
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/experiment/step/steps.py:docstring
+#: of pybamm.experiment.step.steps.ControlStep.control_residuals:1
+msgid "Residual of each control, which the control law makes zero."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/experiment/step/steps.py:docstring
+#: of pybamm.experiment.step.steps.ControlStep.control_residuals:3
+msgid "The model variables, including the controls."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/experiment/step/steps.py:docstring
+#: of pybamm.experiment.step.steps.ControlStep.control_residuals:5
+msgid "The target of each control, as a symbol, keyed by control name."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/experiment/step/steps.py:docstring
+#: of pybamm.experiment.step.steps.ControlStep.control_residuals:8
+msgid ""
+"The residual of each control in :attr:`controls`, keyed by control name."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/experiment/step/steps.py:docstring
+#: of pybamm.step.ControlStep.targets:1
+msgid ""
+"The step's own target of each control, as a number or a symbol, keyed by "
+"control name. Implicit controls without a target are left out."
+msgstr ""
+
+#: ../../../source/api/experiment/experiment_steps.rst:46
+msgid "Step terminations"
+msgstr ""
+
+#: ../../../source/api/experiment/experiment_steps.rst:48
 msgid ""
 "Standard step termination events are implemented by the following classes, "
 "which are called when the termination is specified by a specific string. "
@@ -461,8 +614,7 @@ msgstr ""
 #: pybamm.experiment.step.step_termination.CurrentTermination:4
 #: pybamm.experiment.step.step_termination.CustomTermination:23
 #: pybamm.experiment.step.step_termination.VoltageTermination:4
-msgid ""
-"**Extends:** :class:`pybamm.experiment.step.step_termination.BaseTermination`"
+msgid "**Extends:** :class:`pybamm.experiment.step.step_termination.BaseTermination`"
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/experiment/step/step_termination.py:docstring
@@ -513,7 +665,7 @@ msgid ""
 "voltage type (e.g. \"4.2V\") is provided"
 msgstr ""
 
-#: ../../../source/api/experiment/experiment_steps.rst:49
+#: ../../../source/api/experiment/experiment_steps.rst:61
 msgid ""
 "The following classes can be used to define custom terminations for an "
 "experiment step:"
@@ -524,8 +676,8 @@ msgstr ""
 msgid ""
 "Base class for a termination event for an experiment step. To create a "
 "custom termination, a class must implement `get_event_expression` to return "
-"the symbolic expression for the event. In most cases the class :class:"
-"`pybamm.step.CustomTermination` can be used to assist with this."
+"the symbolic expression for the event. In most cases the "
+"class :class:`pybamm.step.CustomTermination` can be used to assist with this."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/experiment/step/step_termination.py:docstring
