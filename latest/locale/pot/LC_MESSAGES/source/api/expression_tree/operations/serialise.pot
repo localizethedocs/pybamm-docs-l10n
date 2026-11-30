@@ -8,10 +8,11 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PyBaMM latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 10:57+0000\n"
+"POT-Creation-Date: 2026-11-30 21:48+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -23,9 +24,9 @@ msgstr ""
 #: ../../../source/api/expression_tree/operations/serialise.rst:4
 msgid ""
 "PyBaMM serialises expression trees, discretised models, meshes, solvers and "
-"related objects through a single encode/decode kernel (``pybamm."
-"expression_tree.operations.serialise_kernel``). The kernel is **safe-or-"
-"loud**: a value either round-trips, or encoding raises "
+"related objects through a single encode/decode kernel "
+"(``pybamm.expression_tree.operations.serialise_kernel``). The kernel is "
+"**safe-or-loud**: a value either round-trips, or encoding raises "
 "``SerialisationError`` naming the offending class and field. It never "
 "silently drops data. There is one canonical wire format (each node carries a "
 "``$type`` tag holding its dotted ``module.ClassName`` path), and a read-only "
@@ -41,10 +42,10 @@ msgid ""
 "``encode`` produces plain JSON. Native values (``None``, booleans, integers, "
 "strings, finite floats) pass through unchanged, lists and dicts stay JSON "
 "arrays/objects, and every other object becomes a tagged node: its class-"
-"specific fields plus a ``\"$type\"`` key holding the dotted ``module."
-"ClassName`` path. Child symbols (and other serialisable sub-objects) are "
-"recursively encoded under ``\"children\"``. For example, ``pybamm."
-"Index(pybamm.StateVector(slice(0, 2)), 0)`` encodes as:"
+"specific fields plus a ``\"$type\"`` key holding the dotted "
+"``module.ClassName`` path. Child symbols (and other serialisable sub-"
+"objects) are recursively encoded under ``\"children\"``. For example, "
+"``pybamm.Index(pybamm.StateVector(slice(0, 2)), 0)`` encodes as:"
 msgstr ""
 
 #: ../../../source/api/expression_tree/operations/serialise.rst:24
@@ -137,10 +138,56 @@ msgid "``{\"$type\": \"type\", \"class\": \"module.ClassName\"}``"
 msgstr ""
 
 #: ../../../source/api/expression_tree/operations/serialise.rst:66
-msgid "Legacy formats (read-only)"
+msgid "Symbolic model files"
 msgstr ""
 
 #: ../../../source/api/expression_tree/operations/serialise.rst:68
+msgid ""
+"A symbolic model (``BaseModel.to_json``, ``BaseModel.to_config``, "
+"``Serialise.save_custom_model``) shares most of its expressions between "
+"equations and variables, so each unique expression is written once. The "
+"model document carries three extra top-level tables, and every expression in "
+"the model is a reference into them:"
+msgstr ""
+
+#: ../../../source/api/expression_tree/operations/serialise.rst:74
+msgid ""
+"{\n"
+"  \"schema_version\": \"2.0\",\n"
+"  \"model\": {\n"
+"    \"rhs\": [[{\"$ref\": 4}, {\"$ref\": 8}]],\n"
+"    \"variables\": {\"Current [A]\": {\"$ref\": 7}}\n"
+"  },\n"
+"  \"types\": [\"pybamm.expression_tree.scalar.Scalar\"],\n"
+"  \"domains\": [{\"primary\": [], \"secondary\": [], \"tertiary\": [], "
+"\"quaternary\": []}],\n"
+"  \"nodes\": [{\"name\": \"1.0\", \"value\": 1.0, \"$type\": 0}]\n"
+"}"
+msgstr ""
+
+#: ../../../source/api/expression_tree/operations/serialise.rst:87
+msgid ""
+"``{\"$ref\": i}`` is entry ``i`` of ``nodes``. A node has the same fields as "
+"the nested form above, except that its ``children`` are references to "
+"earlier entries, and its ``\"$type\"`` and ``\"domains\"`` are indices into "
+"the ``types`` and ``domains`` tables. On load each node is built once, so "
+"expressions that were shared when the model was saved are shared again."
+msgstr ""
+
+#: ../../../source/api/expression_tree/operations/serialise.rst:93
+msgid ""
+"Model files written before schema version ``2.0`` nest every expression in "
+"place. They still load; saving the loaded model writes the current format. "
+"The version decides which form is read, so a file whose version does not "
+"match its layout is rejected. Geometry, spatial-method, ``var_pts`` and "
+"submesh-type files are versioned separately and remain at ``1.1``."
+msgstr ""
+
+#: ../../../source/api/expression_tree/operations/serialise.rst:100
+msgid "Legacy formats (read-only)"
+msgstr ""
+
+#: ../../../source/api/expression_tree/operations/serialise.rst:102
 msgid ""
 "Files written by older PyBaMM versions used three different shapes. All "
 "three still load: ``decode`` passes every dict through ``normalise_legacy``, "
@@ -148,59 +195,59 @@ msgid ""
 "canonical format; the legacy shapes are never written."
 msgstr ""
 
-#: ../../../source/api/expression_tree/operations/serialise.rst:76
+#: ../../../source/api/expression_tree/operations/serialise.rst:110
 msgid "Legacy shape"
 msgstr ""
 
-#: ../../../source/api/expression_tree/operations/serialise.rst:77
+#: ../../../source/api/expression_tree/operations/serialise.rst:111
 msgid "Previously written by"
 msgstr ""
 
-#: ../../../source/api/expression_tree/operations/serialise.rst:78
+#: ../../../source/api/expression_tree/operations/serialise.rst:112
 msgid "Normalisation"
 msgstr ""
 
-#: ../../../source/api/expression_tree/operations/serialise.rst:79
+#: ../../../source/api/expression_tree/operations/serialise.rst:113
 msgid "``{\"py/object\": \"dotted.path\", \"py/id\": 1, ...}``"
 msgstr ""
 
-#: ../../../source/api/expression_tree/operations/serialise.rst:80
+#: ../../../source/api/expression_tree/operations/serialise.rst:114
 msgid "discretised-model files"
 msgstr ""
 
-#: ../../../source/api/expression_tree/operations/serialise.rst:81
+#: ../../../source/api/expression_tree/operations/serialise.rst:115
 msgid "``py/object`` becomes ``$type``; ``py/id`` is dropped"
 msgstr ""
 
-#: ../../../source/api/expression_tree/operations/serialise.rst:82
+#: ../../../source/api/expression_tree/operations/serialise.rst:116
 msgid "``{\"type\": \"ClassName\", ...}``"
 msgstr ""
 
-#: ../../../source/api/expression_tree/operations/serialise.rst:83
+#: ../../../source/api/expression_tree/operations/serialise.rst:117
 msgid "symbol, parameter-values and experiment files"
 msgstr ""
 
-#: ../../../source/api/expression_tree/operations/serialise.rst:84
+#: ../../../source/api/expression_tree/operations/serialise.rst:118
 msgid "bare class names resolve as ``pybamm.ClassName``"
 msgstr ""
 
-#: ../../../source/api/expression_tree/operations/serialise.rst:85
+#: ../../../source/api/expression_tree/operations/serialise.rst:119
 msgid "``{\"class\": \"ClassName\", \"module\": \"some.module\"}``"
 msgstr ""
 
-#: ../../../source/api/expression_tree/operations/serialise.rst:86
+#: ../../../source/api/expression_tree/operations/serialise.rst:120
 msgid "submesh and spatial-method type references"
 msgstr ""
 
-#: ../../../source/api/expression_tree/operations/serialise.rst:87
+#: ../../../source/api/expression_tree/operations/serialise.rst:121
 msgid "becomes a ``{\"$type\": \"type\"}`` class reference"
 msgstr ""
 
-#: ../../../source/api/expression_tree/operations/serialise.rst:90
+#: ../../../source/api/expression_tree/operations/serialise.rst:124
 msgid "Making a class serialisable"
 msgstr ""
 
-#: ../../../source/api/expression_tree/operations/serialise.rst:92
+#: ../../../source/api/expression_tree/operations/serialise.rst:126
 msgid ""
 "**Usually you do nothing.** A new ``Symbol`` (or other serialisable) "
 "subclass is encoded automatically by the introspection ``DefaultCodec``: it "
@@ -210,7 +257,7 @@ msgid ""
 "extra code."
 msgstr ""
 
-#: ../../../source/api/expression_tree/operations/serialise.rst:99
+#: ../../../source/api/expression_tree/operations/serialise.rst:133
 msgid ""
 "**The safe-or-loud contract tells you when you must act.** If a stored or "
 "required ``__init__`` parameter is *not* captured, ``encode`` raises "
@@ -222,7 +269,7 @@ msgid ""
 "silent one."
 msgstr ""
 
-#: ../../../source/api/expression_tree/operations/serialise.rst:108
+#: ../../../source/api/expression_tree/operations/serialise.rst:142
 msgid ""
 "**Add a hook when reconstruction is irregular.** Define ``to_json`` / "
 "``_from_json`` on the class when it cannot be rebuilt by simply replaying "
@@ -233,7 +280,7 @@ msgid ""
 "native."
 msgstr ""
 
-#: ../../../source/api/expression_tree/operations/serialise.rst:115
+#: ../../../source/api/expression_tree/operations/serialise.rst:149
 msgid ""
 "class MyEvent(pybamm.Symbol):\n"
 "    def __init__(self, name, expression):\n"
@@ -249,7 +296,7 @@ msgid ""
 "        return cls(snippet[\"name\"], snippet[\"children\"][0])"
 msgstr ""
 
-#: ../../../source/api/expression_tree/operations/serialise.rst:130
+#: ../../../source/api/expression_tree/operations/serialise.rst:164
 msgid ""
 "**Opt out genuinely derived fields explicitly.** If a constructor parameter "
 "is re-derived on construction (so it need not be stored) or is a non-"
@@ -261,7 +308,7 @@ msgid ""
 "decode)."
 msgstr ""
 
-#: ../../../source/api/expression_tree/operations/serialise.rst:138
+#: ../../../source/api/expression_tree/operations/serialise.rst:172
 msgid ""
 "class MySubMesh(pybamm.SubMesh):\n"
 "    # ``builder`` is only used to compute ``edges`` in __init__; the mesh "
@@ -270,7 +317,7 @@ msgid ""
 "    _serialise_derived_params = frozenset({\"builder\"})"
 msgstr ""
 
-#: ../../../source/api/expression_tree/operations/serialise.rst:145
+#: ../../../source/api/expression_tree/operations/serialise.rst:179
 msgid ""
 "**Register round-trip coverage.** Add (or extend) a strategy under ``tests/"
 "strategies/`` so your class is exercised by the round-trip property tests, "
@@ -279,19 +326,19 @@ msgid ""
 "reason. The meta-test will tell you exactly which classes are uncovered."
 msgstr ""
 
-#: ../../../source/api/expression_tree/operations/serialise.rst:152
+#: ../../../source/api/expression_tree/operations/serialise.rst:186
 msgid "Class references"
 msgstr ""
 
-#: ../../../source/api/expression_tree/operations/serialise.rst:154
+#: ../../../source/api/expression_tree/operations/serialise.rst:188
 msgid ""
 "A bare class (rather than an instance) is serialised through the kernel's "
-"class-reference codec as ``{\"$type\": \"type\", \"class\": \"module."
-"ClassName\"}`` (used for submesh types and spatial methods). The legacy "
-"``{\"class\": ..., \"module\": ...}`` shape is still read on decode."
+"class-reference codec as ``{\"$type\": \"type\", \"class\": "
+"\"module.ClassName\"}`` (used for submesh types and spatial methods). The "
+"legacy ``{\"class\": ..., \"module\": ...}`` shape is still read on decode."
 msgstr ""
 
-#: ../../../source/api/expression_tree/operations/serialise.rst:160
+#: ../../../source/api/expression_tree/operations/serialise.rst:194
 msgid "API"
 msgstr ""
 
@@ -462,40 +509,26 @@ msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/operations/serialise.py:docstring
 #: of pybamm.expression_tree.operations.serialise.Serialise.load_model:1
-msgid "Loads a discretised, ready to solve model into PyBaMM."
+msgid "Load a discretised, ready to solve model written out by `save_model()`."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/operations/serialise.py:docstring
 #: of pybamm.expression_tree.operations.serialise.Serialise.load_model:3
 msgid ""
-"A new pybamm battery model instance will be created, which can be solved and "
-"the results plotted as usual."
+"The model is already discretised, so it can be solved and plotted as usual "
+"but not edited; changing the model or its initial conditions means "
+"constructing a new model separately."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/operations/serialise.py:docstring
-#: of pybamm.expression_tree.operations.serialise.Serialise.load_model:6
-msgid ""
-"Currently only available for pybamm models which have previously been "
-"written out using the `save_model()` option."
-msgstr ""
-
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/operations/serialise.py:docstring
-#: of pybamm.expression_tree.operations.serialise.Serialise.load_model:9
-msgid ""
-"Warning: This only loads in discretised models. If you wish to make edits to "
-"the model or initial conditions, a new model will need to be constructed "
-"seperately."
-msgstr ""
-
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/operations/serialise.py:docstring
-#: of pybamm.expression_tree.operations.serialise.Serialise.load_model:12
+#: of pybamm.expression_tree.operations.serialise.Serialise.load_model:7
 msgid ""
 "Path to the JSON file containing the serialised model file, or a dictionary "
 "containing the serialised model data"
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/operations/serialise.py:docstring
-#: of pybamm.expression_tree.operations.serialise.Serialise.load_model:15
+#: of pybamm.expression_tree.operations.serialise.Serialise.load_model:10
 msgid ""
 "PyBaMM model to be created (e.g. pybamm.lithium_ion.SPM), which will "
 "override any model names within the file. If None, the function will look "
@@ -503,14 +536,14 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/operations/serialise.py:docstring
-#: of pybamm.expression_tree.operations.serialise.Serialise.load_model:20
+#: of pybamm.expression_tree.operations.serialise.Serialise.load_model:15
 msgid ""
 "A PyBaMM model object, of type specified either in the JSON or in "
 "`battery_model`."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/operations/serialise.py:docstring
-#: of pybamm.expression_tree.operations.serialise.Serialise.load_model:22
+#: of pybamm.expression_tree.operations.serialise.Serialise.load_model:17
 msgid ":class:`pybamm.BaseModel`"
 msgstr ""
 
@@ -518,8 +551,8 @@ msgstr ""
 #: of pybamm.expression_tree.operations.serialise.Serialise.load_parameters:1
 msgid ""
 "Load a JSON file of parameters (either from Serialise.save_parameters or "
-"from a standard pybamm.ParameterValues.save), and return a pybamm."
-"ParameterValues object."
+"from a standard pybamm.ParameterValues.save), and return a "
+"pybamm.ParameterValues object."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/operations/serialise.py:docstring
@@ -531,8 +564,12 @@ msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/operations/serialise.py:docstring
 #: of pybamm.expression_tree.operations.serialise.Serialise.load_parameters:7
-msgid ""
-"Otherwise (float, int, bool, str, list, dict-without-type), leave it as-is."
+msgid "Decode list items using the parameter-value decoder."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/operations/serialise.py:docstring
+#: of pybamm.expression_tree.operations.serialise.Serialise.load_parameters:8
+msgid "Otherwise (float, int, bool, str, dict-without-type), leave it as-is."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/operations/serialise.py:docstring
