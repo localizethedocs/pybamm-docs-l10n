@@ -8,10 +8,11 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PyBaMM latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 10:57+0000\n"
+"POT-Creation-Date: 2026-12-07 22:01+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -29,8 +30,8 @@ msgid ""
 "        <a href=\"https://githubtocolab.com/pybamm-team/PyBaMM/blob/main/"
 "docs/source/examples/notebooks/models/saving_models.ipynb\"\n"
 "        target=\"_blank\">\n"
-"        <img src=\"https://colab.research.google.com/assets/colab-badge."
-"svg\"\n"
+"        <img src=\"https://colab.research.google.com/assets/colab-"
+"badge.svg\"\n"
 "        alt=\"Open this notebook in Google Colab\"/></a>\n"
 "    </p>\n"
 "        <hr>\n"
@@ -149,8 +150,9 @@ msgstr ""
 
 #: ../../../source/examples/notebooks/models/saving_models.ipynb:129
 msgid ""
-"However, notice that running the code below generates an error stating that "
-"the model variables were not provided during the reading in of the model."
+"However, notice that running the code below generates an error: plotting "
+"needs the mesh the model was discretised on, which was not saved with the "
+"model."
 msgstr ""
 
 #: ../../../source/examples/notebooks/models/saving_models.ipynb:-1
@@ -171,213 +173,14 @@ msgstr ""
 
 #: ../../../source/examples/notebooks/models/saving_models.ipynb:157
 msgid ""
-"<pre>\n"
-"<span class=\"ansi-red-"
-"fg\">---------------------------------------------------------------------------"
-"</span>\n"
-"<span class=\"ansi-red-fg\">AttributeError</span>                            "
-"Traceback (most recent call last)\n"
-"<span class=\"ansi-green-intense-fg ansi-bold\">/Users/pipliggins/Documents/"
-"repos/pybamm-local/docs/source/examples/notebooks/models/saving_models.ipynb "
-"Cell 7</span> line <span class=\"ansi-cyan-fg\">8\n"
-"</span><span class=\"ansi-green-intense-fg ansi-bold\">      &lt;a href=&#39;"
-"vscode-notebook-cell:/Users/pipliggins/Documents/repos/pybamm-local/docs/"
-"source/examples/notebooks/models/saving_models.ipynb#W6sZmlsZQ%3D%3D?"
-"line=4&#39;&gt;5&lt;/a&gt;</span>     plot_sim.solve([0, 3600])\n"
-"<span class=\"ansi-green-intense-fg ansi-bold\">      &lt;a href=&#39;vscode-"
-"notebook-cell:/Users/pipliggins/Documents/repos/pybamm-local/docs/source/"
-"examples/notebooks/models/saving_models.ipynb#W6sZmlsZQ%3D%3D?line=5&#39;"
-"&gt;6&lt;/a&gt;</span>     sims.append(plot_sim)\n"
-"<span class=\"ansi-green-fg\">----&gt; &lt;a href=&#39;vscode-notebook-cell:/"
-"Users/pipliggins/Documents/repos/pybamm-local/docs/source/examples/notebooks/"
-"models/saving_models.ipynb#W6sZmlsZQ%3D%3D?line=7&#39;&gt;8&lt;/a&gt;</span> "
-"pybamm.dynamic_plot(sims, time_unit=&#34;seconds&#34;)\n"
-"\n"
-"File <span class=\"ansi-green-fg\">~/Documents/repos/pybamm-local/pybamm/"
-"plotting/dynamic_plot.py:20</span>, in <span class=\"ansi-cyan-"
-"fg\">dynamic_plot</span><span class=\"ansi-blue-fg\">(*args, **kwargs)</"
-"span>\n"
-"<span class=\"ansi-green-intense-fg ansi-bold\">      8</span> &#34;&#34;"
-"&#34;\n"
-"<span class=\"ansi-green-intense-fg ansi-bold\">      9</span> Creates a :"
-"class:`pybamm.QuickPlot` object (with arguments &#39;args&#39; and keyword\n"
-"<span class=\"ansi-green-intense-fg ansi-bold\">     10</span> arguments "
-"&#39;kwargs&#39;) and then calls :meth:`pybamm.QuickPlot.dynamic_plot`.\n"
-"<span class=\"ansi-green-fg\">   (...)</span>\n"
-"<span class=\"ansi-green-intense-fg ansi-bold\">     17</span>     The &#39;"
-"QuickPlot&#39; object that was created\n"
-"<span class=\"ansi-green-intense-fg ansi-bold\">     18</span> &#34;&#34;"
-"&#34;\n"
-"<span class=\"ansi-green-intense-fg ansi-bold\">     19</span> "
-"kwargs_for_class = {k: v for k, v in kwargs.items() if k != &#34;"
-"testing&#34;}\n"
-"<span class=\"ansi-green-fg\">---&gt; 20</span> plot = pybamm."
-"QuickPlot(*args, **kwargs_for_class)\n"
-"<span class=\"ansi-green-intense-fg ansi-bold\">     21</span> plot."
-"dynamic_plot(kwargs.get(&#34;testing&#34;, False))\n"
-"<span class=\"ansi-green-intense-fg ansi-bold\">     22</span> return plot\n"
-"\n"
-"File <span class=\"ansi-green-fg\">~/Documents/repos/pybamm-local/pybamm/"
-"plotting/quick_plot.py:146</span>, in <span class=\"ansi-cyan-fg\">QuickPlot."
-"__init__</span><span class=\"ansi-blue-fg\">(self, solutions, "
-"output_variables, labels, colors, linestyles, shading, figsize, n_rows, "
-"time_unit, spatial_unit, variable_limits)</span>\n"
-"<span class=\"ansi-green-intense-fg ansi-bold\">    144</span> # check "
-"variables have been provided after any serialisation\n"
-"<span class=\"ansi-green-intense-fg ansi-bold\">    145</span> if any(len(m."
-"variables) == 0 for m in models):\n"
-"<span class=\"ansi-green-fg\">--&gt; 146</span>     raise "
-"AttributeError(&#34;No variables to plot&#34;)\n"
-"<span class=\"ansi-green-intense-fg ansi-bold\">    148</span> self.n_rows = "
-"n_rows or int(\n"
-"<span class=\"ansi-green-intense-fg ansi-bold\">    149</span>     "
-"len(output_variables) // np.sqrt(len(output_variables))\n"
-"<span class=\"ansi-green-intense-fg ansi-bold\">    150</span> )\n"
-"<span class=\"ansi-green-intense-fg ansi-bold\">    151</span> self.n_cols = "
-"int(np.ceil(len(output_variables) / self.n_rows))\n"
-"\n"
-"<span class=\"ansi-red-fg\">AttributeError</span>: No variables to plot\n"
-"</pre>"
+"To be able to plot the results from a serialised model, the mesh needs to be "
+"saved alongside the model itself (the model variables are always saved)."
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/saving_models.ipynb:191
+#: ../../../source/examples/notebooks/models/saving_models.ipynb:159
 msgid ""
-"\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
-"\\textcolor{ansi-red}"
-"{---------------------------------------------------------------------------}\n"
-"\\textcolor{ansi-red}{AttributeError}                            Traceback "
-"(most recent call last)\n"
-"\\textcolor{ansi-green-intense}{\\textbf{/Users/pipliggins/Documents/repos/"
-"pybamm-local/docs/source/examples/notebooks/models/saving\\_models.ipynb "
-"Cell 7}} line \\textcolor{ansi-cyan}{8\n"
-"}\\textcolor{ansi-green-intense}{\\textbf{      <a href='vscode-notebook-"
-"cell:/Users/pipliggins/Documents/repos/pybamm-local/docs/source/examples/"
-"notebooks/models/saving\\_models.ipynb\\#W6sZmlsZQ\\%3D\\%3D?line=4'>5</"
-"a>}}     plot\\_sim.solve([0, 3600])\n"
-"\\textcolor{ansi-green-intense}{\\textbf{      <a href='vscode-notebook-"
-"cell:/Users/pipliggins/Documents/repos/pybamm-local/docs/source/examples/"
-"notebooks/models/saving\\_models.ipynb\\#W6sZmlsZQ\\%3D\\%3D?line=5'>6</"
-"a>}}     sims.append(plot\\_sim)\n"
-"\\textcolor{ansi-green}{----> <a href='vscode-notebook-cell:/Users/"
-"pipliggins/Documents/repos/pybamm-local/docs/source/examples/notebooks/"
-"models/saving\\_models.ipynb\\#W6sZmlsZQ\\%3D\\%3D?line=7'>8</a>} pybamm."
-"dynamic\\_plot(sims, time\\_unit=\"seconds\")\n"
-"\n"
-"File \\textcolor{ansi-green}{\\textasciitilde{}/Documents/repos/pybamm-local/"
-"pybamm/plotting/dynamic\\_plot.py:20}, in \\textcolor{ansi-cyan}"
-"{dynamic\\_plot}\\textcolor{ansi-blue}{(*args, **kwargs)}\n"
-"\\textcolor{ansi-green-intense}{\\textbf{      8}} \"\"\"\n"
-"\\textcolor{ansi-green-intense}{\\textbf{      9}} Creates a :class:`pybamm."
-"QuickPlot` object (with arguments 'args' and keyword\n"
-"\\textcolor{ansi-green-intense}{\\textbf{     10}} arguments 'kwargs') and "
-"then calls :meth:`pybamm.QuickPlot.dynamic\\_plot`.\n"
-"\\textcolor{ansi-green}{   ({\\ldots})}\n"
-"\\textcolor{ansi-green-intense}{\\textbf{     17}}     The 'QuickPlot' "
-"object that was created\n"
-"\\textcolor{ansi-green-intense}{\\textbf{     18}} \"\"\"\n"
-"\\textcolor{ansi-green-intense}{\\textbf{     19}} kwargs\\_for\\_class = "
-"\\{k: v for k, v in kwargs.items() if k != \"testing\"\\}\n"
-"\\textcolor{ansi-green}{---> 20} plot = pybamm.QuickPlot(*args, "
-"**kwargs\\_for\\_class)\n"
-"\\textcolor{ansi-green-intense}{\\textbf{     21}} plot."
-"dynamic\\_plot(kwargs.get(\"testing\", False))\n"
-"\\textcolor{ansi-green-intense}{\\textbf{     22}} return plot\n"
-"\n"
-"File \\textcolor{ansi-green}{\\textasciitilde{}/Documents/repos/pybamm-local/"
-"pybamm/plotting/quick\\_plot.py:146}, in \\textcolor{ansi-cyan}{QuickPlot."
-"\\_\\_init\\_\\_}\\textcolor{ansi-blue}{(self, solutions, "
-"output\\_variables, labels, colors, linestyles, shading, figsize, n\\_rows, "
-"time\\_unit, spatial\\_unit, variable\\_limits)}\n"
-"\\textcolor{ansi-green-intense}{\\textbf{    144}} \\# check variables have "
-"been provided after any serialisation\n"
-"\\textcolor{ansi-green-intense}{\\textbf{    145}} if any(len(m.variables) "
-"== 0 for m in models):\n"
-"\\textcolor{ansi-green}{--> 146}     raise AttributeError(\"No variables to "
-"plot\")\n"
-"\\textcolor{ansi-green-intense}{\\textbf{    148}} self.n\\_rows = n\\_rows "
-"or int(\n"
-"\\textcolor{ansi-green-intense}{\\textbf{    149}}     "
-"len(output\\_variables) // np.sqrt(len(output\\_variables))\n"
-"\\textcolor{ansi-green-intense}{\\textbf{    150}} )\n"
-"\\textcolor{ansi-green-intense}{\\textbf{    151}} self.n\\_cols = int(np."
-"ceil(len(output\\_variables) / self.n\\_rows))\n"
-"\n"
-"\\textcolor{ansi-red}{AttributeError}: No variables to plot\n"
-"\\end{sphinxVerbatim}"
-msgstr ""
-
-#: ../../../source/examples/notebooks/models/saving_models.ipynb:226
-msgid ""
-"[0;31m---------------------------------------------------------------------------"
-"[0m\n"
-"[0;31mAttributeError[0m                            Traceback (most recent "
-"call last)\n"
-"[1;32m/Users/pipliggins/Documents/repos/pybamm-local/docs/source/examples/"
-"notebooks/models/saving_models.ipynb Cell 7[0m line [0;36m8\n"
-"[1;32m      <a href='vscode-notebook-cell:/Users/pipliggins/Documents/repos/"
-"pybamm-local/docs/source/examples/notebooks/models/saving_models."
-"ipynb#W6sZmlsZQ%3D%3D?line=4'>5</a>[0m     plot_sim[39m."
-"[39msolve([[39m0[39m, [39m3600[39m])\n"
-"[1;32m      <a href='vscode-notebook-cell:/Users/pipliggins/Documents/repos/"
-"pybamm-local/docs/source/examples/notebooks/models/saving_models."
-"ipynb#W6sZmlsZQ%3D%3D?line=5'>6</a>[0m     sims[39m.[39mappend(plot_sim)\n"
-"[0;32m----> <a href='vscode-notebook-cell:/Users/pipliggins/Documents/repos/"
-"pybamm-local/docs/source/examples/notebooks/models/saving_models."
-"ipynb#W6sZmlsZQ%3D%3D?line=7'>8</a>[0m pybamm[39m.[39;49mdynamic_plot(sims, "
-"time_unit[39m=[39;49m[39m\"[39;49m[39mseconds[39;49m[39m\"[39;49m)\n"
-"\n"
-"File [0;32m~/Documents/repos/pybamm-local/pybamm/plotting/dynamic_plot."
-"py:20[0m, in [0;36mdynamic_plot[0;34m(*args, **kwargs)[0m\n"
-"[1;32m      8[0m [39m[39m[39m\"\"\"[39;00m\n"
-"[1;32m      9[0m [39mCreates a :class:`pybamm.QuickPlot` object (with "
-"arguments 'args' and keyword[39;00m\n"
-"[1;32m     10[0m [39marguments 'kwargs') and then calls :meth:`pybamm."
-"QuickPlot.dynamic_plot`.[39;00m\n"
-"[0;32m   (...)[0m\n"
-"[1;32m     17[0m [39m    The 'QuickPlot' object that was created[39;00m\n"
-"[1;32m     18[0m [39m\"\"\"[39;00m\n"
-"[1;32m     19[0m kwargs_for_class [39m=[39m {k: v [39mfor[39;00m k, v "
-"[39min[39;00m kwargs[39m.[39mitems() [39mif[39;00m k [39m!=[39m "
-"[39m\"[39m[39mtesting[39m[39m\"[39m}\n"
-"[0;32m---> 20[0m plot [39m=[39m pybamm[39m."
-"[39;49mQuickPlot([39m*[39;49margs, "
-"[39m*[39;49m[39m*[39;49mkwargs_for_class)\n"
-"[1;32m     21[0m plot[39m.[39mdynamic_plot(kwargs[39m."
-"[39mget([39m\"[39m[39mtesting[39m[39m\"[39m, [39mFalse[39;00m))\n"
-"[1;32m     22[0m [39mreturn[39;00m plot\n"
-"\n"
-"File [0;32m~/Documents/repos/pybamm-local/pybamm/plotting/quick_plot."
-"py:146[0m, in [0;36mQuickPlot.__init__[0;34m(self, solutions, "
-"output_variables, labels, colors, linestyles, shading, figsize, n_rows, "
-"time_unit, spatial_unit, variable_limits)[0m\n"
-"[1;32m    144[0m [39m# check variables have been provided after any "
-"serialisation[39;00m\n"
-"[1;32m    145[0m [39mif[39;00m [39many[39m([39mlen[39m(m[39m.[39mvariables) "
-"[39m==[39m [39m0[39m [39mfor[39;00m m [39min[39;00m models):\n"
-"[0;32m--> 146[0m     [39mraise[39;00m "
-"[39mAttributeError[39;00m([39m\"[39m[39mNo variables to plot[39m[39m\"[39m)\n"
-"[1;32m    148[0m [39mself[39m[39m.[39mn_rows [39m=[39m n_rows [39mor[39;00m "
-"[39mint[39m(\n"
-"[1;32m    149[0m     [39mlen[39m(output_variables) [39m/[39m[39m/[39m np[39m."
-"[39msqrt([39mlen[39m(output_variables))\n"
-"[1;32m    150[0m )\n"
-"[1;32m    151[0m [39mself[39m[39m.[39mn_cols [39m=[39m [39mint[39m(np[39m."
-"[39mceil([39mlen[39m(output_variables) [39m/[39m [39mself[39m[39m."
-"[39mn_rows))\n"
-"\n"
-"[0;31mAttributeError[0m: No variables to plot"
-msgstr ""
-
-#: ../../../source/examples/notebooks/models/saving_models.ipynb:265
-msgid ""
-"To be able to plot the results from a serialised model, the mesh and model "
-"variables need to be saved alongside the model itself."
-msgstr ""
-
-#: ../../../source/examples/notebooks/models/saving_models.ipynb:267
-msgid ""
-"To do this, set the ``variables`` option to ``True`` when saving the model "
-"as in the example below; notice how the models will now plot nicely."
+"To do this, set the ``mesh`` option to ``True`` when saving the model as in "
+"the example below; notice how the models will now plot nicely."
 msgstr ""
 
 #: ../../../source/examples/notebooks/models/saving_models.ipynb:-1
@@ -386,9 +189,8 @@ msgstr ""
 
 #: ../../../source/examples/notebooks/models/saving_models.ipynb:-1
 msgid ""
-"# using the first simulation, save a new file which includes a list of the "
-"model variables\n"
-"dfn_sim.save_model(\"sim_model_variables\", variables=True)\n"
+"# using the first simulation, save a new file which includes the mesh\n"
+"dfn_sim.save_model(\"sim_model_variables\", mesh=True)\n"
 "\n"
 "# read the model back in\n"
 "model_with_vars = pybamm.load_model(\"sim_model_variables.json\")\n"
@@ -405,14 +207,14 @@ msgid ""
 "pybamm.dynamic_plot(sims, time_unit=\"seconds\")"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/saving_models.ipynb:304
+#: ../../../source/examples/notebooks/models/saving_models.ipynb:196
 msgid ""
 "<script type=\"application/vnd.jupyter.widget-view+json\">{\"model_id\": "
 "\"81d8329fab424264bd56c65d53d34f63\", \"version_major\": 2, "
 "\"version_minor\": 0}</script>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/saving_models.ipynb:315
+#: ../../../source/examples/notebooks/models/saving_models.ipynb:207
 msgid ""
 "<pre>\n"
 "interactive(children=(FloatSlider(value=0.0, description=&#39;t&#39;, "
@@ -420,7 +222,7 @@ msgid ""
 "</pre>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/saving_models.ipynb:321
+#: ../../../source/examples/notebooks/models/saving_models.ipynb:213
 msgid ""
 "\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
 "interactive(children=(FloatSlider(value=0.0, description='t', max=3600.0, "
@@ -428,50 +230,50 @@ msgid ""
 "\\end{sphinxVerbatim}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/saving_models.ipynb:328
+#: ../../../source/examples/notebooks/models/saving_models.ipynb:220
 msgid ""
 "interactive(children=(FloatSlider(value=0.0, description='t', max=3600.0, "
 "step=36.0), Output()), _dom_classes=…"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/saving_models.ipynb:340
+#: ../../../source/examples/notebooks/models/saving_models.ipynb:232
 msgid ""
 "<pre>\n"
 "&lt;pybamm.plotting.quick_plot.QuickPlot at 0x111963010&gt;\n"
 "</pre>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/saving_models.ipynb:346
+#: ../../../source/examples/notebooks/models/saving_models.ipynb:238
 msgid ""
 "\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
 "<pybamm.plotting.quick\\_plot.QuickPlot at 0x111963010>\n"
 "\\end{sphinxVerbatim}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/saving_models.ipynb:353
+#: ../../../source/examples/notebooks/models/saving_models.ipynb:245
 msgid "<pybamm.plotting.quick_plot.QuickPlot at 0x111963010>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/saving_models.ipynb:365
+#: ../../../source/examples/notebooks/models/saving_models.ipynb:257
 msgid "Saving from Model"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/saving_models.ipynb:367
+#: ../../../source/examples/notebooks/models/saving_models.ipynb:259
 msgid "Alternatively, the model can be saved directly from the Model class."
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/saving_models.ipynb:369
+#: ../../../source/examples/notebooks/models/saving_models.ipynb:261
 msgid ""
 "Note that at the moment, only models derived from the BaseBatteryModel class "
 "can be serialised; those built from scratch using pybamm.BaseModel() are "
 "currently unsupported."
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/saving_models.ipynb:371
+#: ../../../source/examples/notebooks/models/saving_models.ipynb:263
 msgid ""
-"First set up the model, as explained in detail for the `SPM <https://github."
-"com/pybamm-team/PyBaMM/blob/main/docs/source/examples/notebooks/models/SPM."
-"ipynb>`__."
+"First set up the model, as explained in detail for the `SPM <https://"
+"github.com/pybamm-team/PyBaMM/blob/main/docs/source/examples/notebooks/"
+"models/SPM.ipynb>`__."
 msgstr ""
 
 #: ../../../source/examples/notebooks/models/saving_models.ipynb:-1
@@ -488,13 +290,13 @@ msgid ""
 "param = spm_model.default_parameter_values\n"
 "param.process_model(spm_model)\n"
 "param.process_geometry(geometry)\n"
-"mesh = pybamm.Mesh(geometry, spm_model.default_submesh_types, spm_model."
-"default_var_pts)\n"
+"mesh = pybamm.Mesh(geometry, spm_model.default_submesh_types, "
+"spm_model.default_var_pts)\n"
 "disc = pybamm.Discretisation(mesh, spm_model.default_spatial_methods)\n"
 "disc.process_model(spm_model)"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/saving_models.ipynb:403
+#: ../../../source/examples/notebooks/models/saving_models.ipynb:295
 msgid ""
 "<pre>\n"
 "&lt;pybamm.models.full_battery_models.lithium_ion.spm.SPM at "
@@ -502,7 +304,7 @@ msgid ""
 "</pre>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/saving_models.ipynb:409
+#: ../../../source/examples/notebooks/models/saving_models.ipynb:301
 msgid ""
 "\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
 "<pybamm.models.full\\_battery\\_models.lithium\\_ion.spm.SPM at "
@@ -510,14 +312,14 @@ msgid ""
 "\\end{sphinxVerbatim}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/saving_models.ipynb:416
+#: ../../../source/examples/notebooks/models/saving_models.ipynb:308
 msgid "<pybamm.models.full_battery_models.lithium_ion.spm.SPM at 0x29cf65c90>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/saving_models.ipynb:427
+#: ../../../source/examples/notebooks/models/saving_models.ipynb:319
 msgid ""
-"Then save the model. Note that in this case the model variables and the mesh "
-"must be provided directly."
+"Then save the model. Note that in this case the mesh must be provided "
+"directly."
 msgstr ""
 
 #: ../../../source/examples/notebooks/models/saving_models.ipynb:-1
@@ -526,12 +328,11 @@ msgstr ""
 
 #: ../../../source/examples/notebooks/models/saving_models.ipynb:-1
 msgid ""
-"# Serialise the spm_model, providing the varaibles and the mesh\n"
-"spm_model.save_model(\"example_model\", variables=spm_model.variables, "
-"mesh=mesh)"
+"# Serialise the spm_model, providing the mesh\n"
+"spm_model.save_model(\"example_model\", mesh=mesh)"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/saving_models.ipynb:449
+#: ../../../source/examples/notebooks/models/saving_models.ipynb:341
 msgid "Now you can read the model back in, solve and plot."
 msgstr ""
 
@@ -552,14 +353,14 @@ msgid ""
 "new_spm_solution.plot()"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/saving_models.ipynb:480
+#: ../../../source/examples/notebooks/models/saving_models.ipynb:372
 msgid ""
 "<script type=\"application/vnd.jupyter.widget-view+json\">{\"model_id\": "
 "\"ce5addf4f59c447e97d2fbee633cb6e0\", \"version_major\": 2, "
 "\"version_minor\": 0}</script>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/saving_models.ipynb:491
+#: ../../../source/examples/notebooks/models/saving_models.ipynb:383
 msgid ""
 "<pre>\n"
 "interactive(children=(FloatSlider(value=0.0, description=&#39;t&#39;, "
@@ -567,7 +368,7 @@ msgid ""
 "</pre>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/saving_models.ipynb:497
+#: ../../../source/examples/notebooks/models/saving_models.ipynb:389
 msgid ""
 "\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
 "interactive(children=(FloatSlider(value=0.0, description='t', max=1.0, "
@@ -575,35 +376,35 @@ msgid ""
 "\\end{sphinxVerbatim}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/saving_models.ipynb:504
+#: ../../../source/examples/notebooks/models/saving_models.ipynb:396
 msgid ""
 "interactive(children=(FloatSlider(value=0.0, description='t', max=1.0, "
 "step=0.01), Output()), _dom_classes=('w…"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/saving_models.ipynb:516
+#: ../../../source/examples/notebooks/models/saving_models.ipynb:408
 msgid ""
 "<pre>\n"
 "&lt;pybamm.plotting.quick_plot.QuickPlot at 0x29c8a3d10&gt;\n"
 "</pre>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/saving_models.ipynb:522
+#: ../../../source/examples/notebooks/models/saving_models.ipynb:414
 msgid ""
 "\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
 "<pybamm.plotting.quick\\_plot.QuickPlot at 0x29c8a3d10>\n"
 "\\end{sphinxVerbatim}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/saving_models.ipynb:529
+#: ../../../source/examples/notebooks/models/saving_models.ipynb:421
 msgid "<pybamm.plotting.quick_plot.QuickPlot at 0x29c8a3d10>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/saving_models.ipynb:541
+#: ../../../source/examples/notebooks/models/saving_models.ipynb:433
 msgid "Making edits to a serialised model"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/saving_models.ipynb:543
+#: ../../../source/examples/notebooks/models/saving_models.ipynb:435
 msgid ""
 "As mentioned at the begining of this notebook, only models which have "
 "already been discretised can be serialised and readh back in. This means "
@@ -611,7 +412,7 @@ msgid ""
 "discretised elements of the model such as the original rhs are not saved."
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/saving_models.ipynb:545
+#: ../../../source/examples/notebooks/models/saving_models.ipynb:437
 msgid ""
 "If you are likely to want to save a model and then edit it in the future, "
 "you may wish to use the ``Simulation.save()`` functionality to pickle your "
@@ -620,7 +421,7 @@ msgid ""
 "managing-simulation-outputs.ipynb>`__."
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/saving_models.ipynb:556
+#: ../../../source/examples/notebooks/models/saving_models.ipynb:448
 msgid ""
 "Before finishing we will remove the data files we saved so that we leave the "
 "directory as we found it"
@@ -639,11 +440,11 @@ msgid ""
 "os.remove(\"sim_model_variables.json\")"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/saving_models.ipynb:582
+#: ../../../source/examples/notebooks/models/saving_models.ipynb:474
 msgid "References"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/saving_models.ipynb:584
+#: ../../../source/examples/notebooks/models/saving_models.ipynb:476
 msgid "The relevant papers for this notebook are:"
 msgstr ""
 
@@ -655,7 +456,7 @@ msgstr ""
 msgid "pybamm.print_citations()"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/saving_models.ipynb:605
+#: ../../../source/examples/notebooks/models/saving_models.ipynb:497
 msgid ""
 "<pre>\n"
 "[1] Joel A. E. Andersson, Joris Gillis, Greg Horn, James B. Rawlings, and "
@@ -680,7 +481,7 @@ msgid ""
 "</pre>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/saving_models.ipynb:616
+#: ../../../source/examples/notebooks/models/saving_models.ipynb:508
 msgid ""
 "\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
 "[1] Joel A. E. Andersson, Joris Gillis, Greg Horn, James B. Rawlings, and "
@@ -705,7 +506,7 @@ msgid ""
 "\\end{sphinxVerbatim}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/saving_models.ipynb:628
+#: ../../../source/examples/notebooks/models/saving_models.ipynb:520
 msgid ""
 "[1] Joel A. E. Andersson, Joris Gillis, Greg Horn, James B. Rawlings, and "
 "Moritz Diehl. CasADi – A software framework for nonlinear optimization and "
