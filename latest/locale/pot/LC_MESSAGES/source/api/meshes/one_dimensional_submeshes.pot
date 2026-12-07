@@ -8,10 +8,11 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PyBaMM latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 10:57+0000\n"
+"POT-Creation-Date: 2026-12-07 22:01+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -30,9 +31,9 @@ msgstr ""
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/meshes/one_dimensional_submeshes.py:docstring
 #: of pybamm.meshes.one_dimensional_submeshes.Chebyshev1DSubMesh:0
 #: pybamm.meshes.one_dimensional_submeshes.Exponential1DSubMesh:0
-#: pybamm.meshes.one_dimensional_submeshes.SubMesh1D:0
 #: pybamm.meshes.one_dimensional_submeshes.Uniform1DSubMesh:0
 #: pybamm.meshes.one_dimensional_submeshes.UserSupplied1DSubMesh:0
+#: ../../../source/api/meshes/one_dimensional_submeshes.rst:0
 msgid "Parameters"
 msgstr ""
 
@@ -61,6 +62,31 @@ msgid "**Extends:** :class:`pybamm.meshes.meshes.SubMesh`"
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/meshes/one_dimensional_submeshes.py:docstring
+#: of pybamm.meshes.one_dimensional_submeshes.SubMesh1D.at_inputs:1
+msgid ""
+"This submesh in physical coordinates. A submesh whose length depends on "
+"input parameters stores its points on the unit interval, so they are scaled "
+"by the length and shifted by the minimum evaluated at ``inputs``."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/meshes/one_dimensional_submeshes.py:docstring
+#: of pybamm.SubMesh1D.basis:1
+msgid ""
+"How to evaluate values at the nodes anywhere in the submesh, or None to "
+"interpolate them linearly."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/meshes/one_dimensional_submeshes.py:docstring
+#: of pybamm.SubMesh1D.n_edges:1
+msgid "The number of edges, where fluxes are evaluated."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/meshes/one_dimensional_submeshes.py:docstring
+#: of pybamm.SubMesh1D.plot_points:1
+msgid "The points to plot values at."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/meshes/one_dimensional_submeshes.py:docstring
 #: of pybamm.meshes.one_dimensional_submeshes.Uniform1DSubMesh:1
 msgid "A class to generate a uniform submesh on a 1D domain"
 msgstr ""
@@ -68,6 +94,7 @@ msgstr ""
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/meshes/one_dimensional_submeshes.py:docstring
 #: of pybamm.meshes.one_dimensional_submeshes.Chebyshev1DSubMesh:13
 #: pybamm.meshes.one_dimensional_submeshes.Exponential1DSubMesh:34
+#: pybamm.meshes.one_dimensional_submeshes.SymmetricPolynomialGalerkin1DSubMesh:11
 #: pybamm.meshes.one_dimensional_submeshes.Uniform1DSubMesh:3
 #: pybamm.meshes.one_dimensional_submeshes.UserSupplied1DSubMesh:4
 msgid "A dictionary that contains the limits of the spatial variables"
@@ -87,6 +114,7 @@ msgstr ""
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/meshes/one_dimensional_submeshes.py:docstring
 #: of pybamm.meshes.one_dimensional_submeshes.Chebyshev1DSubMesh:23
 #: pybamm.meshes.one_dimensional_submeshes.Exponential1DSubMesh:49
+#: pybamm.meshes.one_dimensional_submeshes.SymmetricPolynomialGalerkin1DSubMesh:18
 #: pybamm.meshes.one_dimensional_submeshes.Uniform1DSubMesh:10
 #: pybamm.meshes.one_dimensional_submeshes.UserSupplied1DSubMesh:13
 msgid "**Extends:** :class:`pybamm.meshes.one_dimensional_submeshes.SubMesh1D`"
@@ -220,4 +248,126 @@ msgstr ""
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/meshes/one_dimensional_submeshes.py:docstring
 #: of pybamm.meshes.one_dimensional_submeshes.UserSupplied1DSubMesh:10
 msgid "The array of points which correspond to the edges of the mesh."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/meshes/one_dimensional_submeshes.py:docstring
+#: of
+#: pybamm.meshes.one_dimensional_submeshes.SymmetricPolynomialGalerkin1DSubMesh:1
+msgid ""
+"A submesh of a sphere :math:`0 \\le r \\le R` "
+"for :class:`pybamm.SymmetricPolynomialGalerkin`."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/meshes/one_dimensional_submeshes.py:docstring
+#: of
+#: pybamm.meshes.one_dimensional_submeshes.SymmetricPolynomialGalerkin1DSubMesh:4
+msgid ""
+"The first ``npts - 1`` nodes are the points of the Gauss rule given "
+"by :meth:`gauss_rule`, and the last node is the surface. The edges, where "
+"fluxes are evaluated, are the points of the rule with ``2 (npts - 1)`` "
+"points followed by the surface, so there are ``2 npts - 1`` edges rather "
+"than ``npts + 1``. A radius that depends on input parameters is kept as "
+"``length``, and the points are then those of the unit sphere."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/meshes/one_dimensional_submeshes.py:docstring
+#: of
+#: pybamm.meshes.one_dimensional_submeshes.SymmetricPolynomialGalerkin1DSubMesh:13
+msgid ""
+"A dictionary that contains the number of points to be used on each spatial "
+"variable. Here npts is the number of nodes, which is also the number of "
+"states per particle, and must be at least 2."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/meshes/one_dimensional_submeshes.py:docstring
+#: of pybamm.SymmetricPolynomialGalerkin1DSubMesh.basis:1
+msgid "The polynomial through the nodal values, for evaluating a solution."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/meshes/one_dimensional_submeshes.py:docstring
+#: of pybamm.SymmetricPolynomialGalerkin1DSubMesh.edge_basis:1
+msgid ""
+"The odd polynomial :math:`r q(r^2)` through the values at the edges, for "
+"evaluating a solution. Values at the edges are radial fluxes, which are odd "
+"in :math:`r`, and the polynomial through them is the flux of the polynomial "
+"through the nodal values when the diffusivity is constant."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/meshes/one_dimensional_submeshes.py:docstring
+#: of
+#: pybamm.meshes.one_dimensional_submeshes.SymmetricPolynomialGalerkin1DSubMesh.edge_lagrange_series:1
+msgid ""
+"The odd polynomials :math:`x q(x^2)` that are Lagrange polynomials on the "
+"edges of the unit sphere with ``n`` Gauss points, as columns of Legendre "
+"series in :math:`2 x^2 - 1` for :math:`q`. The array is shared between "
+"calls, so it is read-only."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/meshes/one_dimensional_submeshes.py:docstring
+#: of
+#: pybamm.meshes.one_dimensional_submeshes.SymmetricPolynomialGalerkin1DSubMesh.gauss_rule:1
+msgid ""
+"The ``n``-point Gauss rule for the volume average over the unit sphere of a "
+"function of :math:`x^2`. The average of :math:`f(x^2)` is the integral "
+"of :math:`\\frac{3}{2} x^2 f(x^2)` over :math:`[-1, 1]`, which the Gauss-"
+"Legendre rule with ``2 n + 1`` points takes exactly for "
+"polynomials :math:`f` up to degree ``2 n - 1``; its node at zero has no "
+"weight and its negative nodes mirror the positive ones. The arrays are "
+"shared between calls, so they are read-only."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/meshes/one_dimensional_submeshes.py:docstring
+#: of
+#: pybamm.meshes.one_dimensional_submeshes.SymmetricPolynomialGalerkin1DSubMesh.gauss_rule:9
+msgid "The number of points"
+msgstr ""
+
+#: ../../../source/api/meshes/one_dimensional_submeshes.rst:0
+msgid "Returns"
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/meshes/one_dimensional_submeshes.py:docstring
+#: of
+#: pybamm.meshes.one_dimensional_submeshes.SymmetricPolynomialGalerkin1DSubMesh.gauss_rule:12
+msgid ""
+"* **x** (:class:`numpy.ndarray`) -- The points, in increasing order "
+"in :math:`(0, 1)` * **w** (:class:`numpy.ndarray`) -- The weights, which sum "
+"to 1"
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/meshes/one_dimensional_submeshes.py:docstring
+#: of
+#: pybamm.meshes.one_dimensional_submeshes.SymmetricPolynomialGalerkin1DSubMesh.gauss_rule:12
+msgid ""
+"**x** (:class:`numpy.ndarray`) -- The points, in increasing order "
+"in :math:`(0, 1)`"
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/meshes/one_dimensional_submeshes.py:docstring
+#: of
+#: pybamm.meshes.one_dimensional_submeshes.SymmetricPolynomialGalerkin1DSubMesh.gauss_rule:13
+msgid "**w** (:class:`numpy.ndarray`) -- The weights, which sum to 1"
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/meshes/one_dimensional_submeshes.py:docstring
+#: of
+#: pybamm.meshes.one_dimensional_submeshes.SymmetricPolynomialGalerkin1DSubMesh.interpolation_matrix:1
+msgid ""
+"The matrix taking the values at the nodes to the values at ``r`` of the "
+"polynomial in :math:`r^2` through them."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/meshes/one_dimensional_submeshes.py:docstring
+#: of
+#: pybamm.meshes.one_dimensional_submeshes.SymmetricPolynomialGalerkin1DSubMesh.lagrange_series:1
+msgid ""
+"The Lagrange polynomials on the nodes of the unit sphere with ``n`` Gauss "
+"points, as columns of Legendre series in :math:`2 x^2 - 1`. The array is "
+"shared between calls, so it is read-only."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/meshes/one_dimensional_submeshes.py:docstring
+#: of pybamm.SymmetricPolynomialGalerkin1DSubMesh.plot_points:1
+msgid ""
+"Evenly spaced radii, ten per degree of the polynomial in r, for plotting."
 msgstr ""

@@ -1,0 +1,381 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2018, The PyBaMM Team
+# This file is distributed under the same license as the PyBaMM package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PyBaMM latest\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 22:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../source/developer/rust_idaklu_build.md:1
+msgid "Building the Rust Backend"
+msgstr ""
+
+#: ../../../source/developer/rust_idaklu_build.md:3
+msgid ""
+"This guide covers building the Rust compute core, its Python bindings, and "
+"the Rust-capable IDAKLU solver for development. Everything lives in this "
+"repository's `uv` workspace; there are no side-by-side clones or environment "
+"variables to configure."
+msgstr ""
+
+#: ../../../source/developer/rust_idaklu_build.md:8
+msgid "Components"
+msgstr ""
+
+#: ../../../source/developer/rust_idaklu_build.md:10
+msgid "Component"
+msgstr ""
+
+#: ../../../source/developer/rust_idaklu_build.md:10
+msgid "Location"
+msgstr ""
+
+#: ../../../source/developer/rust_idaklu_build.md:10
+msgid "Build tool"
+msgstr ""
+
+#: ../../../source/developer/rust_idaklu_build.md:10
+msgid "Output"
+msgstr ""
+
+#: ../../../source/developer/rust_idaklu_build.md:10
+msgid "`pybamm-core`"
+msgstr ""
+
+#: ../../../source/developer/rust_idaklu_build.md:12
+msgid "`packages/pybamm-rust/pybamm-core`"
+msgstr ""
+
+#: ../../../source/developer/rust_idaklu_build.md:12
+msgid "Cargo"
+msgstr ""
+
+#: ../../../source/developer/rust_idaklu_build.md:12
+msgid "Rust library (rlib)"
+msgstr ""
+
+#: ../../../source/developer/rust_idaklu_build.md:12
+msgid "`pybamm-python`"
+msgstr ""
+
+#: ../../../source/developer/rust_idaklu_build.md:13
+msgid "`packages/pybamm-rust/pybamm-python`"
+msgstr ""
+
+#: ../../../source/developer/rust_idaklu_build.md:13
+msgid "maturin (via `uv sync`)"
+msgstr ""
+
+#: ../../../source/developer/rust_idaklu_build.md:13
+msgid "`pybamm.rust._core` extension module"
+msgstr ""
+
+#: ../../../source/developer/rust_idaklu_build.md:13
+msgid "pybammsolvers"
+msgstr ""
+
+#: ../../../source/developer/rust_idaklu_build.md:13
+msgid "`packages/pybammsolvers`"
+msgstr ""
+
+#: ../../../source/developer/rust_idaklu_build.md:14
+msgid "scikit-build-core / CMake"
+msgstr ""
+
+#: ../../../source/developer/rust_idaklu_build.md:14
+msgid "`idaklu` extension module"
+msgstr ""
+
+#: ../../../source/developer/rust_idaklu_build.md:16
+msgid "**How the pieces connect:**"
+msgstr ""
+
+#: ../../../source/developer/rust_idaklu_build.md:18
+msgid ""
+"`pybamm-python` implements `pybamm.rust`, which provides the Python API over "
+"the Rust code in `pybamm-core`, which compiles expressions into evaluable "
+"functions and sparse Jacobians."
+msgstr ""
+
+#: ../../../source/developer/rust_idaklu_build.md:21
+msgid ""
+"`pybamm.rust` also lowers a discretised model to a `CompiledModel` for the "
+"IDAKLU solver."
+msgstr ""
+
+#: ../../../source/developer/rust_idaklu_build.md:23
+msgid ""
+"pybammsolvers does **not** link against the Rust core (the package "
+"dependency only flows the other way). Instead, `CompiledModel.evaluator()` "
+"hands IDAKLU each evaluator in a Python capsule named "
+"`pybamm.rust.evaluator`. The capsule holds the evaluator and a pointer to "
+"the function table of the build that made it, and IDAKLU calls only through "
+"that table. Nothing is resolved by symbol name, so `pybamm.rust._core` "
+"exports no FFI symbols."
+msgstr ""
+
+#: ../../../source/developer/rust_idaklu_build.md:30
+msgid ""
+"IDAKLU claims each capsule by renaming it `pybamm.rust.evaluator.claimed`, "
+"and then owns the evaluator: each solver frees its own, and a claimed "
+"evaluator cannot be handed to a second solver."
+msgstr ""
+
+#: ../../../source/developer/rust_idaklu_build.md:33
+msgid ""
+"The contract's source of truth is `FfiTable` and `EvaluatorHandle` in "
+"`packages/pybamm-rust/pybamm-core/src/ffi.rs`. The C++ consumer mirrors them "
+"in `packages/pybammsolvers/src/pybammsolvers/idaklu_source/Expressions/Rust/"
+"pybamm_rust_ffi.h`, and the `test_ffi_abi_contract` drift test compares the "
+"two field by field."
+msgstr ""
+
+#: ../../../source/developer/rust_idaklu_build.md:38
+msgid ""
+"The table leads with its ABI version and its size. IDAKLU refuses an "
+"evaluator of another version, or one whose table is shorter than the one it "
+"reads, before calling anything."
+msgstr ""
+
+#: ../../../source/developer/rust_idaklu_build.md:41
+msgid ""
+"IDAKLU sizes every buffer Rust reads or writes from the evaluator's own "
+"table: its counts, Jacobian pattern, state ids, algebraic block and which "
+"events read `yp`. Python hands `create_rust_solver_group` the evaluators, "
+"tolerances, options and whether to use the algebraic sub-block for the "
+"initial conditions. IDAKLU checks what it cannot read from the table, such "
+"as `atol`'s length and a sub-block that covers every algebraic state, "
+"raising `ValueError` on a mismatch."
+msgstr ""
+
+#: ../../../source/developer/rust_idaklu_build.md:49
+msgid "Prerequisites"
+msgstr ""
+
+#: ../../../source/developer/rust_idaklu_build.md:51
+msgid ""
+"**Rust 1.89+**: `curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | "
+"sh`"
+msgstr ""
+
+#: ../../../source/developer/rust_idaklu_build.md:52
+msgid "**uv**: `curl -LsSf https://astral.sh/uv/install.sh | sh`"
+msgstr ""
+
+#: ../../../source/developer/rust_idaklu_build.md:53
+msgid "**CMake 3.22+** (the bundled SuiteSparse's floor) and a C++17 compiler"
+msgstr ""
+
+#: ../../../source/developer/rust_idaklu_build.md:54
+msgid ""
+"**BLAS and a Fortran compiler** for SuiteSparse, e.g. `libopenblas-dev "
+"gfortran`"
+msgstr ""
+
+#: ../../../source/developer/rust_idaklu_build.md:55
+msgid "**macOS only**: Homebrew with `libomp` (`brew install libomp`)"
+msgstr ""
+
+#: ../../../source/developer/rust_idaklu_build.md:57
+msgid "Quick start"
+msgstr ""
+
+#: ../../../source/developer/rust_idaklu_build.md:59
+msgid ""
+"One sync builds everything — the hatch build hook compiles "
+"`pybamm.rust._core` in release mode, and pybammsolvers builds SUNDIALS/"
+"SuiteSparse from its bundled submodules on first build:"
+msgstr ""
+
+#: ../../../source/developer/rust_idaklu_build.md:63
+msgid ""
+"git clone https://github.com/pybamm-team/PyBaMM.git\n"
+"cd PyBaMM\n"
+"git submodule update --init --recursive\n"
+"uv sync --extra all --group dev\n"
+msgstr ""
+
+#: ../../../source/developer/rust_idaklu_build.md:70
+msgid "Verify the two halves see each other:"
+msgstr ""
+
+#: ../../../source/developer/rust_idaklu_build.md:72
+msgid ""
+"uv run python -c \"\n"
+"from pybamm.rust import CompiledModel\n"
+"from pybammsolvers import idaklu\n"
+"print('Rust bindings:', CompiledModel)\n"
+"print('Rust FFI available:', hasattr(idaklu, 'create_rust_solver_group'))\n"
+"\"\n"
+msgstr ""
+
+#: ../../../source/developer/rust_idaklu_build.md:81
+msgid "Rebuilding after changes"
+msgstr ""
+
+#: ../../../source/developer/rust_idaklu_build.md:83
+msgid ""
+"`uv`'s cache keys cover the Rust sources, so `uv sync --extra all --group "
+"dev` or `uv run` rebuilds `pybamm.rust._core` whenever a `.rs` file changes."
+msgstr ""
+
+#: ../../../source/developer/rust_idaklu_build.md:86
+msgid ""
+"pybammsolvers' cache key is only its `pyproject.toml`. After changing any of "
+"its C++ sources — including `pybamm_rust_ffi.h` — force a rebuild:"
+msgstr ""
+
+#: ../../../source/developer/rust_idaklu_build.md:89
+msgid ""
+"uv cache clean pybammsolvers\n"
+"uv sync --extra all --group dev --reinstall-package pybammsolvers\n"
+msgstr ""
+
+#: ../../../source/developer/rust_idaklu_build.md:94
+msgid "Changing the FFI surface"
+msgstr ""
+
+#: ../../../source/developer/rust_idaklu_build.md:96
+msgid ""
+"The drift test parses both sides of the boundary, so the workflow is "
+"mechanical:"
+msgstr ""
+
+#: ../../../source/developer/rust_idaklu_build.md:99
+msgid ""
+"Edit `FfiTable` and `FFI_TABLE` in `ffi.rs` and `PybammRustFfi` in "
+"`pybamm_rust_ffi.h` together. The drift test fails on any field the two "
+"tables do not share, in order and type, on an `FFI_TABLE` entry wired to "
+"another entry's function, and on an entry idaklu never calls."
+msgstr ""
+
+#: ../../../source/developer/rust_idaklu_build.md:103
+msgid ""
+"Run `cargo test -p pybamm-core --test test_ffi_abi_contract` from `packages/"
+"pybamm-rust/`. The test holds the layout the current ABI version froze:"
+msgstr ""
+
+#: ../../../source/developer/rust_idaklu_build.md:106
+msgid ""
+"**Appending** table entries passes it unchanged. A pybammsolvers built "
+"against the shorter table reads only the entries it knows, so it keeps "
+"working with the newer core."
+msgstr ""
+
+#: ../../../source/developer/rust_idaklu_build.md:109
+msgid ""
+"**Any other change** (an entry's signature or meaning, removing or "
+"reordering entries, or the handle's layout) fails it. Bump "
+"`RUST_ABI_VERSION` and `PYBAMM_RUST_ABI_VERSION` together; the test then "
+"prints the new layout to freeze in its place."
+msgstr ""
+
+#: ../../../source/developer/rust_idaklu_build.md:113
+msgid ""
+"Rebuild both extensions (previous section). A pybammsolvers built for "
+"another ABI version refuses the evaluator, naming both versions, rather than "
+"corrupting an evaluation."
+msgstr ""
+
+#: ../../../source/developer/rust_idaklu_build.md:117
+msgid "Running tests"
+msgstr ""
+
+#: ../../../source/developer/rust_idaklu_build.md:119
+msgid ""
+"# Rust unit + contract tests\n"
+"cd packages/pybamm-rust && cargo test --workspace\n"
+"\n"
+"# Battery models' expressions and IDAKLU solves on Rust against CasADi (from "
+"the repo root)\n"
+"uv run --group dev pytest packages/pybamm/tests/integration/"
+"test_rust_model_parity.py\n"
+msgstr ""
+
+#: ../../../source/developer/rust_idaklu_build.md:127
+msgid "Checking the ABI version"
+msgstr ""
+
+#: ../../../source/developer/rust_idaklu_build.md:129
+msgid ""
+"`idaklu.rust_abi_version` is the version a pybammsolvers build reads; it "
+"must equal `RUST_ABI_VERSION` in the `ffi.rs` that built `pybamm.rust._core`:"
+msgstr ""
+
+#: ../../../source/developer/rust_idaklu_build.md:132
+msgid ""
+"uv run python -c \"from pybammsolvers import idaklu; "
+"print(idaklu.rust_abi_version)\"\n"
+msgstr ""
+
+#: ../../../source/developer/rust_idaklu_build.md:136
+msgid "Running benchmarks"
+msgstr ""
+
+#: ../../../source/developer/rust_idaklu_build.md:138
+msgid ""
+"# Rust micro-benchmarks (Criterion); --all-features runs those that need "
+"`serialize`\n"
+"cd packages/pybamm-rust && cargo bench -p pybamm-core --all-features\n"
+msgstr ""
+
+#: ../../../source/developer/rust_idaklu_build.md:143
+msgid "Troubleshooting"
+msgstr ""
+
+#: ../../../source/developer/rust_idaklu_build.md:145
+msgid "Segfaults in SUNDIALS callbacks"
+msgstr ""
+
+#: ../../../source/developer/rust_idaklu_build.md:147
+msgid ""
+"Crashes during `solve()` (especially in residual/Jacobian callbacks) usually "
+"indicate a **SuiteSparse version mismatch**: the `.idaklu/` build directory "
+"holds a stale build while the submodules (or a Homebrew install picked up "
+"via `@rpath`) moved on. Rebuild the native dependencies from the current "
+"submodules:"
+msgstr ""
+
+#: ../../../source/developer/rust_idaklu_build.md:153
+msgid ""
+"cd packages/pybammsolvers\n"
+"rm -rf .idaklu\n"
+"uv run python install_KLU_Sundials.py\n"
+"cd ../.. && uv sync --extra all --group dev --reinstall-package "
+"pybammsolvers\n"
+msgstr ""
+
+#: ../../../source/developer/rust_idaklu_build.md:160
+msgid ""
+"Do **not** point the build at Homebrew's suite-sparse; version mismatches "
+"between it and the local SUNDIALS build cause runtime crashes."
+msgstr ""
+
+#: ../../../source/developer/rust_idaklu_build.md:163
+msgid "`pybamm.rust._core` import fails"
+msgstr ""
+
+#: ../../../source/developer/rust_idaklu_build.md:165
+msgid "uv sync --extra all --group dev --reinstall-package pybamm\n"
+msgstr ""
+
+#: ../../../source/developer/rust_idaklu_build.md:169
+msgid "Rust ABI version errors"
+msgstr ""
+
+#: ../../../source/developer/rust_idaklu_build.md:171
+msgid ""
+"pybammsolvers and `pybamm.rust._core` were built for different ABI versions, "
+"or the core's table is older than the one pybammsolvers reads. Rebuild both "
+"extensions from the same tree (see \"Rebuilding after changes\")."
+msgstr ""
