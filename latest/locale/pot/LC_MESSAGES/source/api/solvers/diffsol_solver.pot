@@ -1,0 +1,225 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2018, The PyBaMM Team
+# This file is distributed under the same license as the PyBaMM package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PyBaMM latest\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-15 05:16+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../source/api/solvers/diffsol_solver.rst:2
+msgid "Diffsol Solver"
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/diffsol_solver.py:docstring
+#: of pybamm.solvers.diffsol_solver.DiffsolSolver:1
+msgid "Solve a discretised model using the Rust diffsol BDF solver."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/diffsol_solver.py:docstring
+#: of pybamm.solvers.diffsol_solver.DiffsolSolver:3
+msgid ""
+"States are stored only at the output times, not at internal steps. Without "
+"``t_interp``, these are ``t_eval`` merged with a uniform 100-point grid over "
+"its span; an explicit ``t_interp`` (merged with ``t_eval``) sets them "
+"exactly."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/diffsol_solver.py:docstring
+#: of pybamm.solvers.diffsol_solver.DiffsolSolver:7
+msgid ""
+"Termination events cannot read the state derivatives, as in "
+"``x.diff(pybamm.t)``: diffsol's root function is given none. "
+"Use :class:`IDAKLUSolver` for those."
+msgstr ""
+
+#: ../../../source/api/solvers/diffsol_solver.rst:0
+msgid "Parameters"
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/diffsol_solver.py:docstring
+#: of pybamm.solvers.diffsol_solver.DiffsolSolver:11
+msgid ""
+"The relative tolerance for the solver (default is 1e-4, as "
+"in :class:`IDAKLUSolver`)."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/diffsol_solver.py:docstring
+#: of pybamm.solvers.diffsol_solver.DiffsolSolver:14
+msgid "The absolute tolerance, one value or one per state (default is 1e-6)."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/diffsol_solver.py:docstring
+#: of pybamm.solvers.diffsol_solver.DiffsolSolver:16
+msgid ""
+"The initial-condition method; if None (default), ``\"nonlinear_solver\"`` "
+"for DAEs when ``calc_ic=False``, otherwise skipped."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/diffsol_solver.py:docstring
+#: of pybamm.solvers.diffsol_solver.DiffsolSolver:19
+msgid "The tolerance for the initial-condition solver. Default is 1e-6."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/diffsol_solver.py:docstring
+#: of pybamm.solvers.diffsol_solver.DiffsolSolver:21
+msgid "The tolerance to assert whether extrapolation occurs or not."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/diffsol_solver.py:docstring
+#: of pybamm.solvers.diffsol_solver.DiffsolSolver:23
+msgid ""
+"What to do on extrapolation: \"warn\" (default), \"error\" or \"ignore\"."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/diffsol_solver.py:docstring
+#: of pybamm.solvers.diffsol_solver.DiffsolSolver:25
+msgid ""
+"Only \"error\" (default): this solver returns no partial solution, so an "
+"integration failure always raises :class:`pybamm.SolverError`."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/diffsol_solver.py:docstring
+#: of pybamm.solvers.diffsol_solver.DiffsolSolver:28
+msgid "Variables to return; if empty (default), the full state is returned."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/diffsol_solver.py:docstring
+#: of pybamm.solvers.diffsol_solver.DiffsolSolver:30
+msgid ""
+"If True (default), diffsol finds consistent initial conditions itself; if "
+"False, PyBaMM first solves for them with ``root_method``."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/diffsol_solver.py:docstring
+#: of pybamm.solvers.diffsol_solver.DiffsolSolver:33
+msgid ""
+"If True (default), store state derivatives for cubic Hermite off-grid reads. "
+"Ignored with ``output_variables``."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/diffsol_solver.py:docstring
+#: of pybamm.solvers.diffsol_solver.DiffsolSolver:36
+msgid ""
+"Multiplier on ``atol`` for the sensitivity tolerance under "
+"``sensitivity_error_control`` (default 1.0, the floor :class:`IDAKLUSolver` "
+"uses); lower it for tighter gradients."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/diffsol_solver.py:docstring
+#: of pybamm.solvers.diffsol_solver.DiffsolSolver:40
+msgid ""
+"diffsol ``OdeSolverOptions`` overrides, plus:  - ``num_threads``: input sets "
+"solved concurrently; one set solves serially,   as in :class:`IDAKLUSolver`. "
+"- ``sensitivity_error_control``: put the forward sensitivities in the "
+"local   error test, as :class:`IDAKLUSolver`'s option of that name does. Off "
+"by   default, so the steps follow the states alone: a jump only the   "
+"sensitivities see is then resolved only at a breakpoint, which PyBaMM   "
+"places at each time discontinuity it finds in the model.  "
+"``max_number_timesteps`` bounds the steps between consecutive breakpoints, "
+"``max_nonlinear_solver_failures`` the failures within one step, and "
+"``min_timestep`` defaults to machine epsilon, as in diffsol. Defaults are "
+"in :attr:`DEFAULT_OPTIONS`; unknown keys and values of the wrong type "
+"raise :class:`pybamm.SolverError`."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/diffsol_solver.py:docstring
+#: of pybamm.solvers.diffsol_solver.DiffsolSolver:40
+msgid "diffsol ``OdeSolverOptions`` overrides, plus:"
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/diffsol_solver.py:docstring
+#: of pybamm.solvers.diffsol_solver.DiffsolSolver:42
+msgid ""
+"``num_threads``: input sets solved concurrently; one set solves serially, as "
+"in :class:`IDAKLUSolver`."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/diffsol_solver.py:docstring
+#: of pybamm.solvers.diffsol_solver.DiffsolSolver:44
+msgid ""
+"``sensitivity_error_control``: put the forward sensitivities in the local "
+"error test, as :class:`IDAKLUSolver`'s option of that name does. Off by "
+"default, so the steps follow the states alone: a jump only the sensitivities "
+"see is then resolved only at a breakpoint, which PyBaMM places at each time "
+"discontinuity it finds in the model."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/diffsol_solver.py:docstring
+#: of pybamm.solvers.diffsol_solver.DiffsolSolver:50
+msgid ""
+"``max_number_timesteps`` bounds the steps between consecutive breakpoints, "
+"``max_nonlinear_solver_failures`` the failures within one step, and "
+"``min_timestep`` defaults to machine epsilon, as in diffsol. Defaults are "
+"in :attr:`DEFAULT_OPTIONS`; unknown keys and values of the wrong type "
+"raise :class:`pybamm.SolverError`."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/diffsol_solver.py:docstring
+#: of pybamm.solvers.diffsol_solver.DiffsolSolver:56
+msgid ""
+"If True, only the first and last sample of each integration window are "
+"stored (one experiment step in :meth:`pybamm.Simulation.solve`, or the full "
+"``[t_eval[0], t_eval[-1]]`` window in :meth:`solve`), for memory-light long "
+"experiments. Default is False."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/diffsol_solver.py:docstring
+#: of pybamm.solvers.diffsol_solver.DiffsolSolver:62
+msgid "**Extends:** :class:`pybamm.solvers.base_solver.BaseSolver`"
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/diffsol_solver.py:docstring
+#: of pybamm.DiffsolSolver.DEFAULT_OPTIONS:1
+msgid ""
+"The integrator knobs plus two that configure the solve rather than diffsol."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/diffsol_solver.py:docstring
+#: of pybamm.solvers.diffsol_solver.DiffsolSolver.process_t_interp:1
+msgid "Process ``t_interp``, defaulting to 100 points uniform over ``t_eval``."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/diffsol_solver.py:docstring
+#: of pybamm.solvers.diffsol_solver.DiffsolSolver.process_t_interp:3
+msgid ""
+"The default applies when ``t_interp`` is None, or empty with a two-point "
+"``t_eval``."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/diffsol_solver.py:docstring
+#: of pybamm.solvers.diffsol_solver.DiffsolSolver.process_t_interp:6
+msgid "The requested interpolation times."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/diffsol_solver.py:docstring
+#: of pybamm.solvers.diffsol_solver.DiffsolSolver.process_t_interp:8
+msgid "The requested stop times."
+msgstr ""
+
+#: ../../../source/api/solvers/diffsol_solver.rst:0
+msgid "Returns"
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/diffsol_solver.py:docstring
+#: of pybamm.solvers.diffsol_solver.DiffsolSolver.process_t_interp:11
+msgid "The interpolation times."
+msgstr ""
+
+#: ../../../source/api/solvers/diffsol_solver.rst:0
+msgid "Return type"
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/diffsol_solver.py:docstring
+#: of pybamm.solvers.diffsol_solver.DiffsolSolver.set_up:1
+msgid "Set up the solver, building the Rust compiled model."
+msgstr ""

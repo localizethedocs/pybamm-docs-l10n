@@ -8,10 +8,11 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PyBaMM latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 10:57+0000\n"
+"POT-Creation-Date: 2026-12-15 05:16+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -27,12 +28,20 @@ msgid ""
 "PyBaMM model."
 msgstr ""
 
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/solution.py:docstring
+#: of pybamm.solvers.solution.Solution:4
+msgid ""
+"A solution behaves like a dictionary of :class:`pybamm.ProcessedVariable` "
+"objects, keyed by variable name. Index it with a name to get a variable, and "
+"call the variable to evaluate it, e.g. ``solution[\"Voltage [V]\"](t=100)``."
+msgstr ""
+
 #: ../../../source/api/solvers/solution.rst:0
 msgid "Parameters"
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/solution.py:docstring
-#: of pybamm.solvers.solution.Solution:4
+#: of pybamm.solvers.solution.Solution:8
 msgid ""
 "A one-dimensional array containing the times at which the solution is "
 "evaluated. A list of times can be provided instead to initialize a solution "
@@ -40,7 +49,7 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/solution.py:docstring
-#: of pybamm.solvers.solution.Solution:8
+#: of pybamm.solvers.solution.Solution:12
 msgid ""
 "A two-dimensional array containing the values of the solution. y[i, :] is "
 "the vector of solutions at time t[i]. A list of ys can be provided instead "
@@ -48,7 +57,7 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/solution.py:docstring
-#: of pybamm.solvers.solution.Solution:13
+#: of pybamm.solvers.solution.Solution:17
 msgid ""
 "The model that was used to calculate the solution. A list of models can be "
 "provided instead to initialize a solution with sub-solutions that have been "
@@ -56,38 +65,38 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/solution.py:docstring
-#: of pybamm.solvers.solution.Solution:17
+#: of pybamm.solvers.solution.Solution:21
 msgid ""
 "The inputs that were used to calculate the solution A list of inputs can be "
 "provided instead to initialize a solution with sub-solutions."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/solution.py:docstring
-#: of pybamm.solvers.solution.Solution:21
+#: of pybamm.solvers.solution.Solution:25
 msgid ""
 "A zero-dimensional array containing the time at which the event happens."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/solution.py:docstring
-#: of pybamm.solvers.solution.Solution:23
+#: of pybamm.solvers.solution.Solution:27
 msgid ""
 "A one-dimensional array containing the value of the solution at the time "
 "when the event happens."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/solution.py:docstring
-#: of pybamm.solvers.solution.Solution:26
+#: of pybamm.solvers.solution.Solution:30
 msgid "String to indicate why the solution terminated"
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/solution.py:docstring
-#: of pybamm.solvers.solution.Solution:28
+#: of pybamm.solvers.solution.Solution:32
 msgid ""
 "sensitivities are provided as a dict of {parameter: [sensitivities]} pairs."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/solution.py:docstring
-#: of pybamm.solvers.solution.Solution:30
+#: of pybamm.solvers.solution.Solution:34
 msgid ""
 "Evaluation time breakpoints for each segment, one array per entry in "
 "``all_ts``.  When provided by the solver these contain the ``t_eval`` times "
@@ -97,7 +106,7 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/solution.py:docstring
-#: of pybamm.solvers.solution.Solution:36
+#: of pybamm.solvers.solution.Solution:40
 msgid ""
 "Bool to indicate if `all_ys` contains the full state vector, or is empty "
 "because only requested variables have been returned. True if "
@@ -105,12 +114,12 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/solution.py:docstring
-#: of pybamm.solvers.solution.Solution:40
+#: of pybamm.solvers.solution.Solution:44
 msgid "Bool to indicate if the solution should be checked for large y values."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/solution.py:docstring
-#: of pybamm.solvers.solution.Solution:42
+#: of pybamm.solvers.solution.Solution:46
 msgid ""
 "Overrides for :meth:`process_casadi_var`. Unspecified keys fall back to "
 "``_DEFAULT_SOLUTION_OPTIONS`` -- the casadi ``Function`` flags and the "
@@ -120,8 +129,49 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/solution.py:docstring
-#: of pybamm.solvers.solution.Solution:49
+#: of pybamm.solvers.solution.Solution:52
+msgid ""
+"Sorted times between the stored states, included in ``t`` and evaluated by "
+"Hermite interpolation of the states."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/solution.py:docstring
+#: of pybamm.solvers.solution.Solution:56
 msgid "**Extends:** :class:`pybamm.solvers.solution.SolutionBase`"
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/solution.py:docstring
+#: of pybamm.solvers.solution.Solution.__getitem__:1
+msgid ""
+"Read a variable from the solution. Variables are created 'just in time', "
+"i.e. only when they are called."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/solution.py:docstring
+#: of pybamm.solvers.solution.Solution.__getitem__:4
+msgid "The name of the variable"
+msgstr ""
+
+#: ../../../source/api/solvers/solution.rst:0
+msgid "Returns"
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/solution.py:docstring
+#: of pybamm.solvers.solution.Solution.__getitem__:7
+msgid ""
+"A variable that can be evaluated at any time or spatial point. The "
+"underlying data for this variable is available in its attribute \".data\""
+msgstr ""
+
+#: ../../../source/api/solvers/solution.rst:0
+msgid "Return type"
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/solution.py:docstring
+#: of pybamm.solvers.solution.Solution.__getitem__:9
+msgid ""
+":class:`pybamm.ProcessedVariable` "
+"or :class:`pybamm.ProcessedVariableComputed`"
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/solution.py:docstring
@@ -187,17 +237,9 @@ msgstr ""
 msgid "Whether to include the cycle numbers and step numbers in the dictionary"
 msgstr ""
 
-#: ../../../source/api/solvers/solution.rst:0
-msgid "Returns"
-msgstr ""
-
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/solution.py:docstring
 #: of pybamm.solvers.solution.Solution.get_data_dict:16
 msgid "A dictionary of the solution data"
-msgstr ""
-
-#: ../../../source/api/solvers/solution.rst:0
-msgid "Return type"
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/solution.py:docstring
@@ -231,9 +273,9 @@ msgstr ""
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/solution.py:docstring
 #: of pybamm.solvers.solution.Solution.plot:1
 msgid ""
-"A method to quickly plot the outputs of the solution. Creates a :class:"
-"`pybamm.QuickPlot` object (with keyword arguments 'kwargs') and then calls :"
-"meth:`pybamm.QuickPlot.dynamic_plot`."
+"A method to quickly plot the outputs of the solution. Creates "
+"a :class:`pybamm.QuickPlot` object (with keyword arguments 'kwargs') and "
+"then calls :meth:`pybamm.QuickPlot.dynamic_plot`."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/solution.py:docstring
@@ -244,9 +286,9 @@ msgstr ""
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/solution.py:docstring
 #: of pybamm.solvers.solution.Solution.plot:7
 msgid ""
-"Additional keyword arguments passed to :meth:`pybamm.QuickPlot."
-"dynamic_plot`. For a list of all possible keyword arguments see :class:"
-"`pybamm.QuickPlot`."
+"Additional keyword arguments passed "
+"to :meth:`pybamm.QuickPlot.dynamic_plot`. For a list of all possible keyword "
+"arguments see :class:`pybamm.QuickPlot`."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/solution.py:docstring
@@ -353,18 +395,66 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/solution.py:docstring
+#: of pybamm.solvers.solution.Solution.save_vtu:1
+msgid ""
+"Save variables on an unstructured mesh as a VTK time series for ParaView."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/solution.py:docstring
+#: of pybamm.solvers.solution.Solution.save_vtu:3
+msgid ""
+"Writes ``<stem>/<stem>_NNNN.vtu`` per output time and a ``<stem>.pvd`` "
+"collection indexing them; requires ``vtk``. Variables are cell data on the "
+"union of their meshes (NaN where undefined), vector fields have 3 components "
+"and 0D variables are field data beside ``\"TimeValue\"``. Re-exporting fewer "
+"times leaves older ``.vtu`` files in place."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/solution.py:docstring
+#: of pybamm.solvers.solution.Solution.save_vtu:9
+msgid "Path of the ``.pvd`` file; ``.pvd`` is appended if missing."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/solution.py:docstring
+#: of pybamm.solvers.solution.Solution.save_vtu:11
+msgid ""
+"Names of the variables to export. At least one must live on an unstructured "
+"mesh."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/solution.py:docstring
+#: of pybamm.solvers.solution.Solution.save_vtu:14
+msgid ""
+"Strictly increasing output times [s], within the solution's time range. "
+"Defaults to the solution's (unique) times."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/solution.py:docstring
+#: of pybamm.solvers.solution.Solution.save_vtu:18
+msgid "Path of the written ``.pvd`` file."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/solution.py:docstring
 #: of pybamm.Solution.sensitivities:1
 msgid "np_array"
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/solution.py:docstring
 #: of pybamm.Solution.sensitivities:0
+#: pybamm.solvers.solution.SolverStatistics:0
 msgid "type"
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/solution.py:docstring
 #: of pybamm.Solution.sensitivities:3
 msgid "Values of the sensitivities. Returns a dict of param_name"
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/solution.py:docstring
+#: of pybamm.Solution.sensitivity_names:1
+msgid ""
+"Names of the inputs this solution has sensitivities for, in the column order "
+"of ``sensitivities[\"all\"]``."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/solution.py:docstring
@@ -375,7 +465,14 @@ msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/solution.py:docstring
 #: of pybamm.Solution.t:1
-msgid "Times at which the solution is evaluated"
+msgid "Times at which the solution is evaluated, including ``t_additive``"
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/solution.py:docstring
+#: of pybamm.Solution.t_additive:1
+msgid ""
+"Times between the stored states that resolve the solver's upsampled output "
+"variable, or None if the solver did not upsample"
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/solution.py:docstring
@@ -395,12 +492,19 @@ msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/solution.py:docstring
 #: of pybamm.solvers.solution.Solution.update:1
-msgid "Add ProcessedVariables to the dictionary of variables in the solution"
+msgid "Add ProcessedVariables to the dictionary of variables in the solution."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/solution.py:docstring
+#: of pybamm.solvers.solution.Solution.update:3
+msgid ""
+"Every listed variable is rebuilt; a list is built as one set, and stored "
+"only once every variable in it has built."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/solution.py:docstring
 #: of pybamm.Solution.y:1
-msgid "Values of the solution"
+msgid "The stored states, concatenated (deprecated)."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/solution.py:docstring
@@ -410,5 +514,98 @@ msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/solution.py:docstring
 #: of pybamm.Solution.yp:1
-msgid "Time derivatives of the solution"
+msgid "The stored state time derivatives, concatenated (deprecated)."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/solution.py:docstring
+#: of pybamm.solvers.solution.SolverStatistics:1
+msgid "Counts of the work an integrator did to produce a solution."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/solution.py:docstring
+#: of pybamm.solvers.solution.SolverStatistics:5
+msgid "Internal time steps taken."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/solution.py:docstring
+#: of pybamm.solvers.solution.SolverStatistics:7
+#: pybamm.solvers.solution.SolverStatistics:13
+#: pybamm.solvers.solution.SolverStatistics:19
+#: pybamm.solvers.solution.SolverStatistics:25
+#: pybamm.solvers.solution.SolverStatistics:31
+#: pybamm.solvers.solution.SolverStatistics:37
+#: pybamm.solvers.solution.SolverStatistics:43
+#: pybamm.solvers.solution.SolverStatistics:49
+#: pybamm.solvers.solution.SolverStatistics:55
+#: pybamm.solvers.solution.SolverStatistics:61
+msgid "int"
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/solution.py:docstring
+#: of pybamm.solvers.solution.SolverStatistics:11
+msgid "Calls to the linear solver setup, such as Jacobian factorisations."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/solution.py:docstring
+#: of pybamm.solvers.solution.SolverStatistics:17
+msgid "Iterations of the nonlinear (Newton) solver."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/solution.py:docstring
+#: of pybamm.solvers.solution.SolverStatistics:23
+msgid "Convergence failures of the nonlinear solver."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/solution.py:docstring
+#: of pybamm.solvers.solution.SolverStatistics:29
+msgid "Steps rejected by the local error test."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/solution.py:docstring
+#: of pybamm.solvers.solution.SolverStatistics:35
+msgid "Linear solver setups triggered by a checkpoint or reinitialisation."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/solution.py:docstring
+#: of pybamm.solvers.solution.SolverStatistics:41
+msgid ""
+"Linear solver setups triggered by a first nonlinear convergence failure."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/solution.py:docstring
+#: of pybamm.solvers.solution.SolverStatistics:47
+msgid ""
+"Linear solver setups triggered by a second nonlinear convergence failure."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/solution.py:docstring
+#: of pybamm.solvers.solution.SolverStatistics:53
+msgid "Linear solver setups triggered by a local error test failure."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/solution.py:docstring
+#: of pybamm.solvers.solution.SolverStatistics:59
+msgid "Linear solver setups triggered after a successful step."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/solution.py:docstring
+#: of pybamm.solvers.solution.SolverStatistics:65
+msgid "Seconds spent building the problem, before any initialisation."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/solution.py:docstring
+#: of pybamm.solvers.solution.SolverStatistics:67
+#: pybamm.solvers.solution.SolverStatistics:73
+#: pybamm.solvers.solution.SolverStatistics:79
+msgid "float"
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/solution.py:docstring
+#: of pybamm.solvers.solution.SolverStatistics:71
+msgid "Seconds spent computing consistent initial conditions."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/solvers/solution.py:docstring
+#: of pybamm.solvers.solution.SolverStatistics:77
+msgid "Seconds spent creating the solver instance."
 msgstr ""
