@@ -8,10 +8,11 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PyBaMM latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 10:57+0000\n"
+"POT-Creation-Date: 2026-12-15 05:16+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -33,47 +34,117 @@ msgstr ""
 msgid "Base node class for the expression tree."
 msgstr ""
 
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/symbol.py:docstring
+#: of pybamm.expression_tree.symbol.Symbol:3
+msgid ""
+"Every equation is a tree of symbols. The leaves hold values or unknowns, "
+"such "
+"as :class:`pybamm.Scalar`, :class:`pybamm.Parameter`, :class:`pybamm.Variable` "
+"and :class:`pybamm.StateVector`, and every other node is an operator or a "
+"function acting on its :attr:`children`. A tree is symbolic: it is only "
+"turned into numbers by :meth:`evaluate`."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/symbol.py:docstring
+#: of pybamm.expression_tree.symbol.Symbol:9
+msgid ""
+"Trees are built by combining symbols with Python operators, each of which "
+"returns a new symbol:"
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/symbol.py:docstring
+#: of pybamm.expression_tree.symbol.Symbol:12
+msgid ""
+"``+``, ``-``, ``*``, ``/``, ``**``, ``%``, ``@`` (matrix multiplication), "
+"unary ``-`` and ``abs`` give the matching arithmetic node. Numbers on either "
+"side are converted to :class:`pybamm.Scalar`, except for ``%``, which needs "
+"the symbol on the left."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/symbol.py:docstring
+#: of pybamm.expression_tree.symbol.Symbol:16
+msgid ""
+"``<``, ``<=``, ``>`` and ``>=`` give a Heaviside step function, which is 1 "
+"where the comparison holds and 0 elsewhere."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/symbol.py:docstring
+#: of pybamm.expression_tree.symbol.Symbol:18
+msgid ""
+"Comparisons and ``abs`` are exact by default. If "
+"``pybamm.settings.heaviside_smoothing`` or ``pybamm.settings.abs_smoothing`` "
+"is set to a number, they return a smooth approximation instead."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/symbol.py:docstring
+#: of pybamm.expression_tree.symbol.Symbol:21
+msgid "``==`` is not symbolic: it returns True if the two trees are the same."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/symbol.py:docstring
+#: of pybamm.expression_tree.symbol.Symbol:23
+msgid ""
+"A symbol has no truth value, so it cannot be used in ``if``, ``and``, "
+"``or``, ``max`` or ``min``. Use :func:`pybamm.maximum` "
+"and :func:`pybamm.minimum` instead."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/symbol.py:docstring
+#: of pybamm.expression_tree.symbol.Symbol:27
+msgid ""
+"The `expression tree notebook <https://github.com/pybamm-team/PyBaMM/blob/"
+"main/docs/source/examples/notebooks/expression_tree/expression-tree.ipynb>`_ "
+"gives a longer introduction."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/symbol.py:docstring
+#: of pybamm.expression_tree.symbol.Symbol.pre_order:0
 #: ../../../source/api/expression_tree/symbol.rst:0
 msgid "Parameters"
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/symbol.py:docstring
-#: of pybamm.expression_tree.symbol.Symbol:3
+#: of pybamm.expression_tree.symbol.Symbol:31
 msgid "name for the node"
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/symbol.py:docstring
-#: of pybamm.expression_tree.symbol.Symbol:5
+#: of pybamm.expression_tree.symbol.Symbol:33
 msgid "children to attach to this node, default to an empty list"
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/symbol.py:docstring
-#: of pybamm.expression_tree.symbol.Symbol:7
+#: of pybamm.expression_tree.symbol.Symbol:35
 msgid ""
 "list of domains over which the node is valid (empty list indicates the "
 "symbol is valid over all domains)"
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/symbol.py:docstring
-#: of pybamm.expression_tree.symbol.Symbol:10
+#: of pybamm.expression_tree.symbol.Symbol:38
 msgid ""
 "dictionary of auxiliary domains over which the node is valid (empty "
 "dictionary indicates no auxiliary domains). Keys can be \"secondary\", "
 "\"tertiary\" or \"quaternary\". The symbol is broadcast over its auxiliary "
 "domains. For example, a symbol might have domain \"negative particle\", "
-"secondary domain \"separator\" and tertiary domain \"current "
-"collector\" (`domain=\"negative particle\", "
-"auxiliary_domains={\"secondary\": \"separator\", \"tertiary\": \"current "
-"collector\"}`)."
+"secondary domain \"separator\" and tertiary domain \"current collector\" "
+"(`domain=\"negative particle\", auxiliary_domains={\"secondary\": "
+"\"separator\", \"tertiary\": \"current collector\"}`)."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/symbol.py:docstring
-#: of pybamm.expression_tree.symbol.Symbol:18
+#: of pybamm.expression_tree.symbol.Symbol:46
 msgid ""
 "A dictionary equivalent to {'primary': domain, auxiliary_domains}. Either "
 "'domain' and 'auxiliary_domains', or just 'domains', should be provided (not "
 "both). In future, the 'domain' and 'auxiliary_domains' arguments may be "
 "deprecated."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/symbol.py:docstring
+#: of pybamm.expression_tree.symbol.Symbol:53
+#: pybamm.expression_tree.symbol.Symbol.pre_order:9
+msgid "Examples"
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/symbol.py:docstring
@@ -106,14 +177,26 @@ msgid "return a :class:`EqualHeaviside` object, or a smooth approximation."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/symbol.py:docstring
+#: of pybamm.expression_tree.symbol.Symbol.__getstate__:1
+msgid "Helper for pickle."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/symbol.py:docstring
 #: of pybamm.expression_tree.symbol.Symbol.__gt__:1
 #: pybamm.expression_tree.symbol.Symbol.__lt__:1
 msgid "return a :class:`NotEqualHeaviside` object, or a smooth approximation."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/symbol.py:docstring
-#: of pybamm.expression_tree.symbol.Symbol.__hash__:1
-msgid "Return hash(self)."
+#: of pybamm.Symbol.id:1 pybamm.expression_tree.symbol.Symbol.id:1
+msgid "The identity of the symbol (e.g. for identifying y_slices)."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/symbol.py:docstring
+#: of pybamm.Symbol.id:3 pybamm.expression_tree.symbol.Symbol.id:3
+msgid ""
+"Computed lazily from the class, static fields and leaves. Deprecated in-"
+"place updates invalidate cached identities, including ancestor IDs."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/symbol.py:docstring
@@ -167,35 +250,8 @@ msgid "return a string representation of the node and its children."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/symbol.py:docstring
-#: of pybamm.Symbol.__weakref__:1
-msgid "list of weak references to the object"
-msgstr ""
-
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/symbol.py:docstring
-#: of pybamm.Symbol.auxiliary_domains:1
-msgid "Returns auxiliary domains."
-msgstr ""
-
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/symbol.py:docstring
-#: of pybamm.Symbol.children:1
-msgid "returns the cached children of this node."
-msgstr ""
-
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/symbol.py:docstring
-#: of pybamm.Symbol.children:3
-msgid ""
-"Note: it is assumed that children of a node are not modified after initial "
-"creation"
-msgstr ""
-
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/symbol.py:docstring
-#: of pybamm.expression_tree.symbol.Symbol.clear_domains:1
-msgid "Clear domains, bypassing checks."
-msgstr ""
-
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/symbol.py:docstring
-#: of pybamm.expression_tree.symbol.Symbol.copy_domains:1
-msgid "Copy the domains from a given symbol, bypassing checks."
+#: of pybamm.Symbol.children:1 pybamm.Symbol.orphans:1
+msgid "The children of this node, as an immutable list."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/symbol.py:docstring
@@ -248,6 +304,11 @@ msgstr ""
 
 #: ../../../source/api/expression_tree/symbol.rst:0
 msgid "Return type"
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/symbol.py:docstring
+#: of pybamm.Symbol.domains:1
+msgid "A read-only copy of the domains of this node."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/symbol.py:docstring
@@ -383,6 +444,28 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/symbol.py:docstring
+#: of pybamm.Symbol.leaves:1
+msgid ""
+"children first, then the other symbol-valued fields (e.g. a variable's scale "
+"and bounds)."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/symbol.py:docstring
+#: of pybamm.Symbol.leaves:0
+msgid "type"
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/symbol.py:docstring
+#: of pybamm.Symbol.leaves:4
+msgid "The symbols this node directly depends on"
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/symbol.py:docstring
+#: of pybamm.Symbol.mesh:1
+msgid "Mesh of the primary domain, attached by the discretisation (else None)."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/symbol.py:docstring
 #: of pybamm.Symbol.name:1
 msgid "name of the node."
 msgstr ""
@@ -392,18 +475,6 @@ msgstr ""
 msgid ""
 "Number of dimensions of an object, found by evaluating it with appropriate t "
 "and y"
-msgstr ""
-
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/symbol.py:docstring
-#: of pybamm.expression_tree.symbol.Symbol.new_copy:1
-msgid "Deprecated alias for :meth:`create_copy`."
-msgstr ""
-
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/symbol.py:docstring
-#: of pybamm.Symbol.orphans:1
-msgid ""
-"Returning new copies of the children, with parents removed to avoid "
-"corrupting the expression tree internal data"
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/symbol.py:docstring
@@ -417,13 +488,26 @@ msgid "returns an iterable that steps through the tree in pre-order fashion."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/symbol.py:docstring
-#: of pybamm.expression_tree.symbol.Symbol.pre_order:4
-msgid "Examples"
+#: of pybamm.expression_tree.symbol.Symbol.pre_order:3
+msgid ""
+"Whether to yield each node object once, skipping its repeat occurrences and "
+"their subtrees (default False). Nodes come in the order of their first "
+"occurrence."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/symbol.py:docstring
 #: of pybamm.Symbol.quaternary_domain:1
 msgid "Helper function to get the quaternary domain of a symbol."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/symbol.py:docstring
+#: of pybamm.expression_tree.symbol.Symbol.read_domain_or_domains:1
+msgid "Combine ``domain`` and ``auxiliary_domains``, or check ``domains``."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/symbol.py:docstring
+#: of pybamm.Symbol.reference:1
+msgid "The reference value of the symbol."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/symbol.py:docstring
@@ -440,21 +524,18 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/symbol.py:docstring
+#: of pybamm.Symbol.scale:1
+msgid "The scale of the symbol."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/symbol.py:docstring
 #: of pybamm.Symbol.secondary_domain:1
 msgid "Helper function to get the secondary domain of a symbol."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/symbol.py:docstring
-#: of pybamm.expression_tree.symbol.Symbol.set_id:1
-msgid ""
-"Set the immutable \"identity\" of a variable (e.g. for identifying y_slices)."
-msgstr ""
-
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/symbol.py:docstring
-#: of pybamm.expression_tree.symbol.Symbol.set_id:3
-msgid ""
-"Hashing can be slow, so we set the id when we create the node, and hence "
-"only need to hash once."
+#: of pybamm.Symbol.secondary_mesh:1
+msgid "Mesh of the secondary domain, attached by the discretisation."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/symbol.py:docstring
@@ -483,6 +564,11 @@ msgstr ""
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/symbol.py:docstring
 #: of pybamm.Symbol.tertiary_domain:1
 msgid "Helper function to get the tertiary domain of a symbol."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/symbol.py:docstring
+#: of pybamm.Symbol.tertiary_mesh:1
+msgid "Mesh of the tertiary domain, attached by the discretisation."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/symbol.py:docstring
@@ -546,6 +632,32 @@ msgid "Method to serialise a Symbol object into JSON."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/symbol.py:docstring
+#: of pybamm.expression_tree.symbol.Symbol.to_rust:1
+msgid "Allocate this expression into a Rust expression graph."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/symbol.py:docstring
+#: of pybamm.expression_tree.symbol.Symbol.to_rust:3
+msgid "The graph to allocate nodes into."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/symbol.py:docstring
+#: of pybamm.expression_tree.symbol.Symbol.to_rust:5
+msgid ""
+"Id-to-handle cache; share one across calls on a graph to reuse subgraphs."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/symbol.py:docstring
+#: of pybamm.expression_tree.symbol.Symbol.to_rust:8
+msgid "Handle to the root node."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/symbol.py:docstring
+#: of pybamm.expression_tree.symbol.Symbol.to_rust:9
+msgid ":class:`pybamm.rust.Expr`"
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/symbol.py:docstring
 #: of pybamm.expression_tree.symbol.Symbol.visualise:1
 msgid ""
 "Produces a .png file of the tree (this node and its children) with the name "
@@ -555,4 +667,46 @@ msgstr ""
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/symbol.py:docstring
 #: of pybamm.expression_tree.symbol.Symbol.visualise:4
 msgid "filename to output, must end in \".png\""
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/symbol.py:docstring
+#: of pybamm.expression_tree.symbol.Symbol.with_domains:1
+msgid "Return a copy of this symbol carrying the validated domains."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/symbol.py:docstring
+#: of pybamm.expression_tree.symbol.Symbol.with_domains:3
+msgid "A symbol whose domains to copy, or a full domains dictionary."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/symbol.py:docstring
+#: of pybamm.expression_tree.symbol.Symbol.with_domains:6
+msgid ""
+"``self`` if the domains already match, otherwise a shallow copy sharing this "
+"symbol's children."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/symbol.py:docstring
+#: of pybamm.expression_tree.symbol.Symbol.with_domains:8
+msgid ":class:`pybamm.Symbol`"
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/symbol.py:docstring
+#: of pybamm.expression_tree.symbol.Symbol.with_mesh:1
+msgid ""
+"Return a copy carrying the given submeshes, readable as ``mesh``, "
+"``secondary_mesh`` and ``tertiary_mesh``."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/symbol.py:docstring
+#: of pybamm.expression_tree.symbol.Symbol.with_meshes:1
+msgid ""
+"Return a copy carrying the meshes of ``domains`` (default: own domains), "
+"readable as ``mesh``, ``secondary_mesh`` and ``tertiary_mesh``. ``self`` is "
+"returned unchanged if there is nothing to attach."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/expression_tree/symbol.py:docstring
+#: of pybamm.expression_tree.symbol.Symbol.without_domains:1
+msgid "Return a copy of this symbol with all domains cleared."
 msgstr ""
