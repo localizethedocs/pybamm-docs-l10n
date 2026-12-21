@@ -8,43 +8,14 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PyBaMM latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 10:57+0000\n"
+"POT-Creation-Date: 2026-12-21 18:32+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-
-#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:11
-msgid ""
-"<div class=\"admonition tip\">\n"
-"    <p class=\"admonition-title\">\n"
-"        Tip\n"
-"    </p>\n"
-"    <p>\n"
-"        An interactive online version of this notebook is available, which "
-"can be\n"
-"        accessed via\n"
-"        <a href=\"https://githubtocolab.com/pybamm-team/PyBaMM/blob/main/"
-"docs/source/examples/notebooks/simulations_and_experiments/eis-simulation."
-"ipynb\"\n"
-"        target=\"_blank\">\n"
-"        <img src=\"https://colab.research.google.com/assets/colab-badge."
-"svg\"\n"
-"        alt=\"Open this notebook in Google Colab\"/></a>\n"
-"    </p>\n"
-"        <hr>\n"
-"    <p>\n"
-"        Alternatively, you may\n"
-"        <a href=\"https://github.com/pybamm-team/PyBaMM/blob/main/docs/"
-"source/examples/notebooks/simulations_and_experiments/eis-simulation."
-"ipynb\"\n"
-"        target=\"_blank\" download>\n"
-"        download this notebook</a> and run it offline.\n"
-"    </p>\n"
-"</div>"
-msgstr ""
 
 #: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:9
 msgid "EIS Simulation"
@@ -90,23 +61,24 @@ msgstr ""
 
 #: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:-1
 msgid ""
-"%pip install \"pybamm[plot,cite]\" -q    # install PyBaMM if it is not "
-"installed\n"
+"# Install PyBaMM if it is not installed\n"
+"%pip install \"pybamm[plot,cite]\" -q\n"
 "import matplotlib.pyplot as plt\n"
 "import numpy as np\n"
 "\n"
 "import pybamm"
 msgstr ""
 
-#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:44
+#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:45
 msgid "Running a basic EIS simulation"
 msgstr ""
 
-#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:46
+#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:47
 msgid ""
 "To run an EIS simulation we need a model with the ``\"surface form\"`` "
-"option set to ``\"differential\"``. We pass the model to ``pybamm."
-"EISSimulation``, define the frequencies of interest, and call ``solve``:"
+"option set to ``\"differential\"``. We pass the model to "
+"``pybamm.EISSimulation``, define the frequencies of interest, and call "
+"``solve``:"
 msgstr ""
 
 #: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:-1
@@ -124,25 +96,25 @@ msgid ""
 "result"
 msgstr ""
 
-#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:73
+#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:74
 msgid ""
 "<pre>\n"
 "&lt;pybamm.solvers.solution.EISSolution at 0x11f379fd0&gt;\n"
 "</pre>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:79
+#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:80
 msgid ""
 "\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
 "<pybamm.solvers.solution.EISSolution at 0x11f379fd0>\n"
 "\\end{sphinxVerbatim}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:86
+#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:87
 msgid "<pybamm.solvers.solution.EISSolution at 0x11f379fd0>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:97
+#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:98
 msgid ""
 "The ``solve`` method returns an ``EISSolution`` object. Like the time-series "
 "``Solution``, it is also a ``SolutionBase`` instance, stores timing "
@@ -156,16 +128,16 @@ msgstr ""
 
 #: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:-1
 msgid ""
-"print(f\"isinstance EISSolution:  {isinstance(result, pybamm."
-"EISSolution)}\")\n"
-"print(f\"isinstance SolutionBase: {isinstance(result, pybamm."
-"SolutionBase)}\")\n"
+"print(f\"isinstance EISSolution:  {isinstance(result, pybamm.EISSolution)}"
+"\")\n"
+"print(f\"isinstance SolutionBase: {isinstance(result, pybamm.SolutionBase)}"
+"\")\n"
 "print(f\"Set-up time: {result.set_up_time}\")\n"
 "print(f\"Solve time:  {result.solve_time}\")\n"
 "print(f\"Same as eis_sim.solution: {result is eis_sim.solution}\")"
 msgstr ""
 
-#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:122
+#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:123
 msgid ""
 "<pre>\n"
 "isinstance EISSolution:  True\n"
@@ -176,7 +148,7 @@ msgid ""
 "</pre>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:132
+#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:133
 msgid ""
 "\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
 "isinstance EISSolution:  True\n"
@@ -187,7 +159,7 @@ msgid ""
 "\\end{sphinxVerbatim}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:143
+#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:144
 msgid ""
 "isinstance EISSolution:  True\n"
 "isinstance SolutionBase: True\n"
@@ -196,11 +168,11 @@ msgid ""
 "Same as eis_sim.solution: True"
 msgstr ""
 
-#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:159
+#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:160
 msgid "Accessing solution data"
 msgstr ""
 
-#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:161
+#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:162
 msgid ""
 "The ``EISSolution`` supports dict-style access, just like the time-series "
 "``Solution``. You can use ``result[\"Variable name\"]`` to get data arrays:"
@@ -222,7 +194,7 @@ msgid ""
 "print(\"\\nVia property:\", result.impedance[:3], \"...\")"
 msgstr ""
 
-#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:189
+#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:190
 msgid ""
 "<pre>\n"
 "Frequencies (Hz):\n"
@@ -274,7 +246,7 @@ msgid ""
 "</pre>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:239
+#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:240
 msgid ""
 "\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
 "Frequencies (Hz):\n"
@@ -326,7 +298,7 @@ msgid ""
 "\\end{sphinxVerbatim}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:290
+#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:291
 msgid ""
 "Frequencies (Hz):\n"
 " [1.00000000e-04 1.88739182e-04 3.56224789e-04 6.72335754e-04\n"
@@ -376,11 +348,11 @@ msgid ""
 "0.10046511-0.05376932j] ..."
 msgstr ""
 
-#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:346
+#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:347
 msgid "Nyquist plots"
 msgstr ""
 
-#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:348
+#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:349
 msgid ""
 "The standard way to visualise EIS data is a Nyquist plot, which shows the "
 "real part of impedance on the x-axis and the negative imaginary part on the "
@@ -397,7 +369,7 @@ msgid ""
 "plt.show()"
 msgstr ""
 
-#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:378
+#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:379
 msgid "You can also build custom plots directly from the solution data:"
 msgstr ""
 
@@ -427,11 +399,11 @@ msgid ""
 "plt.show()"
 msgstr ""
 
-#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:425
+#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:426
 msgid "SOC sweep"
 msgstr ""
 
-#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:427
+#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:428
 msgid ""
 "Battery impedance changes with the state of charge. We can sweep SOC by "
 "passing ``initial_soc`` to ``solve``:"
@@ -467,11 +439,11 @@ msgid ""
 "plt.show()"
 msgstr ""
 
-#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:477
+#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:478
 msgid "Comparing models"
 msgstr ""
 
-#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:479
+#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:480
 msgid ""
 "We can compare the impedance predicted by different electrochemical models. "
 "All models must use ``\"surface form\": \"differential\"`` for EIS:"
@@ -512,11 +484,11 @@ msgid ""
 "plt.show()"
 msgstr ""
 
-#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:532
+#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:533
 msgid "Saving EIS data"
 msgstr ""
 
-#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:534
+#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:535
 msgid ""
 "The ``EISSolution`` supports saving data in several formats. The ``data`` "
 "property gives a dict-like view of all variables (same interface as "
@@ -535,15 +507,15 @@ msgid ""
 "result.get_data_dict()"
 msgstr ""
 
-#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:558
+#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:559
 msgid ""
 "<pre>\n"
-"Keys in data: [&#39;Frequency [Hz]&#39;, &#39;Impedance [Ohm]&#39;, &#39;"
-"Z_re [Ohm]&#39;, &#39;Z_im [Ohm]&#39;]\n"
+"Keys in data: [&#39;Frequency [Hz]&#39;, &#39;Impedance [Ohm]&#39;, "
+"&#39;Z_re [Ohm]&#39;, &#39;Z_im [Ohm]&#39;]\n"
 "</pre>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:564
+#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:565
 msgid ""
 "\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
 "Keys in data: ['Frequency [Hz]', 'Impedance [Ohm]', 'Z\\_re [Ohm]', 'Z\\_im "
@@ -551,13 +523,13 @@ msgid ""
 "\\end{sphinxVerbatim}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:571
+#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:572
 msgid ""
 "Keys in data: ['Frequency [Hz]', 'Impedance [Ohm]', 'Z_re [Ohm]', 'Z_im "
 "[Ohm]']"
 msgstr ""
 
-#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:583
+#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:584
 msgid ""
 "<pre>\n"
 "{&#39;Frequency [Hz]&#39;: array([1.00000000e-04, 1.88739182e-04, "
@@ -586,7 +558,7 @@ msgid ""
 "</pre>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:608
+#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:609
 msgid ""
 "\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
 "\\{'Frequency [Hz]': array([1.00000000e-04, 1.88739182e-04, 3.56224789e-04, "
@@ -611,12 +583,12 @@ msgid ""
 "        -0.00285538, -0.00230256, -0.00224554, -0.00287343, -0.00460296,\n"
 "        -0.00818769, -0.01489119, -0.02600462, -0.03915515, -0.04314468,\n"
 "        -0.03328298, -0.02129734, -0.01369429, -0.00953687, -0.00701784,\n"
-"        -0.00551958, -0.00431914, -0.00323463, -0.00241477, "
-"-0.00180293])\\}\n"
+"        -0.00551958, -0.00431914, -0.00323463, -0.00241477, -0.00180293])"
+"\\}\n"
 "\\end{sphinxVerbatim}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:634
+#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:635
 msgid ""
 "{'Frequency [Hz]': array([1.00000000e-04, 1.88739182e-04, 3.56224789e-04, "
 "6.72335754e-04,\n"
@@ -643,7 +615,7 @@ msgid ""
 "        -0.00551958, -0.00431914, -0.00323463, -0.00241477, -0.00180293])}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:664
+#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:665
 msgid "Save to CSV or JSON:"
 msgstr ""
 
@@ -657,10 +629,10 @@ msgid ""
 "result.save_data(\"eis_data.json\", to_format=\"json\")"
 msgstr ""
 
-#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:686
+#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:687
 msgid ""
-"Save the entire solution object using pickle (can be reloaded with ``pybamm."
-"load``):"
+"Save the entire solution object using pickle (can be reloaded with "
+"``pybamm.load``):"
 msgstr ""
 
 #: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:-1
@@ -675,7 +647,7 @@ msgid ""
 "print(\"Loaded impedance: \", loaded.impedance[:5], \"...\")"
 msgstr ""
 
-#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:710
+#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:711
 msgid ""
 "<pre>\n"
 "Loaded frequencies: [0.0001     0.00018874 0.00035622 0.00067234 "
@@ -686,7 +658,7 @@ msgid ""
 "</pre>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:718
+#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:719
 msgid ""
 "\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
 "Loaded frequencies: [0.0001     0.00018874 0.00035622 0.00067234 0.00126896] "
@@ -697,7 +669,7 @@ msgid ""
 "\\end{sphinxVerbatim}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:727
+#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:728
 msgid ""
 "Loaded frequencies: [0.0001     0.00018874 0.00035622 0.00067234 "
 "0.00126896] ...\n"
@@ -706,7 +678,7 @@ msgid ""
 " 0.11531082-0.03043038j 0.11442335-0.01840321j] ..."
 msgstr ""
 
-#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:740
+#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:741
 msgid "Clean up the files we saved:"
 msgstr ""
 
@@ -723,11 +695,11 @@ msgid ""
 "os.remove(\"eis_solution.pkl\")"
 msgstr ""
 
-#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:766
+#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:767
 msgid "References"
 msgstr ""
 
-#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:768
+#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:769
 msgid "The relevant papers for this notebook are:"
 msgstr ""
 
@@ -739,7 +711,7 @@ msgstr ""
 msgid "pybamm.print_citations()"
 msgstr ""
 
-#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:789
+#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:790
 msgid ""
 "<pre>\n"
 "[1] Joel A. E. Andersson, Joris Gillis, Greg Horn, James B. Rawlings, and "
@@ -795,7 +767,7 @@ msgid ""
 "</pre>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:808
+#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:809
 msgid ""
 "\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
 "[1] Joel A. E. Andersson, Joris Gillis, Greg Horn, James B. Rawlings, and "
@@ -851,7 +823,7 @@ msgid ""
 "\\end{sphinxVerbatim}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:828
+#: ../../../source/examples/notebooks/simulations_and_experiments/eis-simulation.ipynb:829
 msgid ""
 "[1] Joel A. E. Andersson, Joris Gillis, Greg Horn, James B. Rawlings, and "
 "Moritz Diehl. CasADi – A software framework for nonlinear optimization and "

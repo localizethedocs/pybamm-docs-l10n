@@ -8,42 +8,14 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PyBaMM latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 10:57+0000\n"
+"POT-Creation-Date: 2026-12-21 18:32+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-
-#: ../../../source/examples/notebooks/models/compare-comsol-discharge-curve.ipynb:11
-msgid ""
-"<div class=\"admonition tip\">\n"
-"    <p class=\"admonition-title\">\n"
-"        Tip\n"
-"    </p>\n"
-"    <p>\n"
-"        An interactive online version of this notebook is available, which "
-"can be\n"
-"        accessed via\n"
-"        <a href=\"https://githubtocolab.com/pybamm-team/PyBaMM/blob/main/"
-"docs/source/examples/notebooks/models/compare-comsol-discharge-curve."
-"ipynb\"\n"
-"        target=\"_blank\">\n"
-"        <img src=\"https://colab.research.google.com/assets/colab-badge."
-"svg\"\n"
-"        alt=\"Open this notebook in Google Colab\"/></a>\n"
-"    </p>\n"
-"        <hr>\n"
-"    <p>\n"
-"        Alternatively, you may\n"
-"        <a href=\"https://github.com/pybamm-team/PyBaMM/blob/main/docs/"
-"source/examples/notebooks/models/compare-comsol-discharge-curve.ipynb\"\n"
-"        target=\"_blank\" download>\n"
-"        download this notebook</a> and run it offline.\n"
-"    </p>\n"
-"</div>"
-msgstr ""
 
 #: ../../../source/examples/notebooks/models/compare-comsol-discharge-curve.ipynb:9
 msgid "Comparison of PyBaMM and COMSOL Discharge Curves"
@@ -75,8 +47,8 @@ msgstr ""
 
 #: ../../../source/examples/notebooks/models/compare-comsol-discharge-curve.ipynb:-1
 msgid ""
-"%pip install \"pybamm[plot,cite]\" -q    # install PyBaMM if it is not "
-"installed\n"
+"# Install PyBaMM if it is not installed\n"
+"%pip install \"pybamm[plot,cite]\" -q\n"
 "import json\n"
 "import os\n"
 "\n"
@@ -89,46 +61,6 @@ msgid ""
 msgstr ""
 
 #: ../../../source/examples/notebooks/models/compare-comsol-discharge-curve.ipynb:63
-msgid ""
-"<pre>\n"
-"Note: you may need to restart the kernel to use updated packages.\n"
-"</pre>"
-msgstr ""
-
-#: ../../../source/examples/notebooks/models/compare-comsol-discharge-curve.ipynb:69
-msgid ""
-"\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
-"Note: you may need to restart the kernel to use updated packages.\n"
-"\\end{sphinxVerbatim}"
-msgstr ""
-
-#: ../../../source/examples/notebooks/models/compare-comsol-discharge-curve.ipynb:76
-msgid "Note: you may need to restart the kernel to use updated packages."
-msgstr ""
-
-#: ../../../source/examples/notebooks/models/compare-comsol-discharge-curve.ipynb:88
-msgid ""
-"<pre>\n"
-"An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is "
-"not installed. Falling back to cpu.\n"
-"</pre>"
-msgstr ""
-
-#: ../../../source/examples/notebooks/models/compare-comsol-discharge-curve.ipynb:94
-msgid ""
-"\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
-"An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is "
-"not installed. Falling back to cpu.\n"
-"\\end{sphinxVerbatim}"
-msgstr ""
-
-#: ../../../source/examples/notebooks/models/compare-comsol-discharge-curve.ipynb:101
-msgid ""
-"An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is "
-"not installed. Falling back to cpu."
-msgstr ""
-
-#: ../../../source/examples/notebooks/models/compare-comsol-discharge-curve.ipynb:112
 msgid ""
 "We then create a dictionary of the C-rates we would like to solve for and "
 "compare. Note that the repository currently only contains COMSOL results for "
@@ -143,7 +75,7 @@ msgstr ""
 msgid "C_rates = {\"01\": 0.1, \"05\": 0.5, \"1\": 1, \"2\": 2, \"3\": 3}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/compare-comsol-discharge-curve.ipynb:133
+#: ../../../source/examples/notebooks/models/compare-comsol-discharge-curve.ipynb:84
 msgid ""
 "We get the DFN model equations, geometry, and default parameters. Before "
 "processing the model, we adjust the electrode height and depth to be 1 m, "
@@ -187,7 +119,7 @@ msgid ""
 "disc.process_model(model);"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/compare-comsol-discharge-curve.ipynb:179
+#: ../../../source/examples/notebooks/models/compare-comsol-discharge-curve.ipynb:130
 msgid ""
 "We create the figure by looping over the dictionary of C-rates. In each step "
 "of the loop we load the COMSOL results from a .csv file and solve the DFN "
@@ -253,8 +185,8 @@ msgid ""
 "\n"
 "    # calculate the difference between the two solution methods\n"
 "    end_index = min(len(time_in_seconds), len(comsol_time))\n"
-"    voltage_difference = np.abs(voltage_sol[0:end_index] - comsol_voltage[0:"
-"end_index])\n"
+"    voltage_difference = np.abs(voltage_sol[0:end_index] - "
+"comsol_voltage[0:end_index])\n"
 "\n"
 "    # plot discharge curves and absolute voltage_difference\n"
 "    color = next(colors)[\"color\"]\n"
@@ -281,11 +213,11 @@ msgid ""
 "plt.show()"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/compare-comsol-discharge-curve.ipynb:281
+#: ../../../source/examples/notebooks/models/compare-comsol-discharge-curve.ipynb:232
 msgid "References"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/compare-comsol-discharge-curve.ipynb:283
+#: ../../../source/examples/notebooks/models/compare-comsol-discharge-curve.ipynb:234
 msgid "The relevant papers for this notebook are:"
 msgstr ""
 
@@ -297,7 +229,7 @@ msgstr ""
 msgid "pybamm.print_citations()"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/compare-comsol-discharge-curve.ipynb:304
+#: ../../../source/examples/notebooks/models/compare-comsol-discharge-curve.ipynb:255
 msgid ""
 "<pre>\n"
 "[1] Joel A. E. Andersson, Joris Gillis, Greg Horn, James B. Rawlings, and "
@@ -322,7 +254,7 @@ msgid ""
 "</pre>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/compare-comsol-discharge-curve.ipynb:315
+#: ../../../source/examples/notebooks/models/compare-comsol-discharge-curve.ipynb:266
 msgid ""
 "\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
 "[1] Joel A. E. Andersson, Joris Gillis, Greg Horn, James B. Rawlings, and "
@@ -347,7 +279,7 @@ msgid ""
 "\\end{sphinxVerbatim}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/compare-comsol-discharge-curve.ipynb:327
+#: ../../../source/examples/notebooks/models/compare-comsol-discharge-curve.ipynb:278
 msgid ""
 "[1] Joel A. E. Andersson, Joris Gillis, Greg Horn, James B. Rawlings, and "
 "Moritz Diehl. CasADi – A software framework for nonlinear optimization and "

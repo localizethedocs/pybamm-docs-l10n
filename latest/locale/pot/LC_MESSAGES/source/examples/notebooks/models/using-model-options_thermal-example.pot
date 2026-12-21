@@ -8,43 +8,14 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PyBaMM latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 10:57+0000\n"
+"POT-Creation-Date: 2026-12-21 18:32+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-
-#: ../../../source/examples/notebooks/models/using-model-options_thermal-example.ipynb:11
-msgid ""
-"<div class=\"admonition tip\">\n"
-"    <p class=\"admonition-title\">\n"
-"        Tip\n"
-"    </p>\n"
-"    <p>\n"
-"        An interactive online version of this notebook is available, which "
-"can be\n"
-"        accessed via\n"
-"        <a href=\"https://githubtocolab.com/pybamm-team/PyBaMM/blob/main/"
-"docs/source/examples/notebooks/models/using-model-options_thermal-example."
-"ipynb\"\n"
-"        target=\"_blank\">\n"
-"        <img src=\"https://colab.research.google.com/assets/colab-badge."
-"svg\"\n"
-"        alt=\"Open this notebook in Google Colab\"/></a>\n"
-"    </p>\n"
-"        <hr>\n"
-"    <p>\n"
-"        Alternatively, you may\n"
-"        <a href=\"https://github.com/pybamm-team/PyBaMM/blob/main/docs/"
-"source/examples/notebooks/models/using-model-options_thermal-example."
-"ipynb\"\n"
-"        target=\"_blank\" download>\n"
-"        download this notebook</a> and run it offline.\n"
-"    </p>\n"
-"</div>"
-msgstr ""
 
 #: ../../../source/examples/notebooks/models/using-model-options_thermal-example.ipynb:9
 msgid "Using model options in PyBaMM"
@@ -81,8 +52,8 @@ msgstr ""
 
 #: ../../../source/examples/notebooks/models/using-model-options_thermal-example.ipynb:-1
 msgid ""
-"%pip install \"pybamm[plot,cite]\" -q    # install PyBaMM if it is not "
-"installed\n"
+"# Install PyBaMM if it is not installed\n"
+"%pip install \"pybamm[plot,cite]\" -q\n"
 "import os\n"
 "\n"
 "import pybamm\n"
@@ -90,25 +61,7 @@ msgid ""
 "os.chdir(pybamm.__path__[0] + \"/..\")"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/using-model-options_thermal-example.ipynb:51
-msgid ""
-"<pre>\n"
-"Note: you may need to restart the kernel to use updated packages.\n"
-"</pre>"
-msgstr ""
-
-#: ../../../source/examples/notebooks/models/using-model-options_thermal-example.ipynb:57
-msgid ""
-"\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
-"Note: you may need to restart the kernel to use updated packages.\n"
-"\\end{sphinxVerbatim}"
-msgstr ""
-
-#: ../../../source/examples/notebooks/models/using-model-options_thermal-example.ipynb:64
-msgid "Note: you may need to restart the kernel to use updated packages."
-msgstr ""
-
-#: ../../../source/examples/notebooks/models/using-model-options_thermal-example.ipynb:75
+#: ../../../source/examples/notebooks/models/using-model-options_thermal-example.ipynb:52
 msgid ""
 "We then choose out model options, which a set as a dictionary. We choose to "
 "model the behaviour in the particle by assuming the concentration profile is "
@@ -123,7 +76,7 @@ msgid ""
 "options = {\"particle\": \"quadratic profile\", \"thermal\": \"lumped\"}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/using-model-options_thermal-example.ipynb:95
+#: ../../../source/examples/notebooks/models/using-model-options_thermal-example.ipynb:72
 msgid "We then pass our options to the model"
 msgstr ""
 
@@ -135,7 +88,7 @@ msgstr ""
 msgid "model = pybamm.lithium_ion.SPMe(options)"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/using-model-options_thermal-example.ipynb:116
+#: ../../../source/examples/notebooks/models/using-model-options_thermal-example.ipynb:93
 msgid "We choose to use the parameters from Chen2020."
 msgstr ""
 
@@ -147,7 +100,7 @@ msgstr ""
 msgid "param = pybamm.ParameterValues(\"Chen2020\")"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/using-model-options_thermal-example.ipynb:137
+#: ../../../source/examples/notebooks/models/using-model-options_thermal-example.ipynb:114
 msgid ""
 "We then create and solve a simulation, making sure we pass in our updated "
 "parameter values"
@@ -163,25 +116,25 @@ msgid ""
 "simulation.solve([0, 3600])"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/using-model-options_thermal-example.ipynb:160
+#: ../../../source/examples/notebooks/models/using-model-options_thermal-example.ipynb:137
 msgid ""
 "<pre>\n"
 "&lt;pybamm.solvers.solution.Solution at 0x7f6169de4690&gt;\n"
 "</pre>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/using-model-options_thermal-example.ipynb:166
+#: ../../../source/examples/notebooks/models/using-model-options_thermal-example.ipynb:143
 msgid ""
 "\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
 "<pybamm.solvers.solution.Solution at 0x7f6169de4690>\n"
 "\\end{sphinxVerbatim}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/using-model-options_thermal-example.ipynb:173
+#: ../../../source/examples/notebooks/models/using-model-options_thermal-example.ipynb:150
 msgid "<pybamm.solvers.solution.Solution at 0x7f6169de4690>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/using-model-options_thermal-example.ipynb:184
+#: ../../../source/examples/notebooks/models/using-model-options_thermal-example.ipynb:161
 msgid "Finally we plot the voltage and the cell temperature"
 msgstr ""
 
@@ -199,14 +152,14 @@ msgid ""
 ")"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/using-model-options_thermal-example.ipynb:211
+#: ../../../source/examples/notebooks/models/using-model-options_thermal-example.ipynb:188
 msgid ""
 "<script type=\"application/vnd.jupyter.widget-view+json\">{\"model_id\": "
 "\"449fc9b518774804bf0d4367bb914744\", \"version_major\": 2, "
 "\"version_minor\": 0}</script>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/using-model-options_thermal-example.ipynb:221
+#: ../../../source/examples/notebooks/models/using-model-options_thermal-example.ipynb:198
 msgid ""
 "<pre>\n"
 "interactive(children=(FloatSlider(value=0.0, description=&#39;t&#39;, "
@@ -214,7 +167,7 @@ msgid ""
 "</pre>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/using-model-options_thermal-example.ipynb:227
+#: ../../../source/examples/notebooks/models/using-model-options_thermal-example.ipynb:204
 msgid ""
 "\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
 "interactive(children=(FloatSlider(value=0.0, description='t', "
@@ -222,13 +175,13 @@ msgid ""
 "\\end{sphinxVerbatim}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/using-model-options_thermal-example.ipynb:234
+#: ../../../source/examples/notebooks/models/using-model-options_thermal-example.ipynb:211
 msgid ""
 "interactive(children=(FloatSlider(value=0.0, description='t', "
 "max=1163.6363636363637, step=11.636363636363637)…"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/using-model-options_thermal-example.ipynb:245
+#: ../../../source/examples/notebooks/models/using-model-options_thermal-example.ipynb:222
 msgid ""
 "Note that the variable \"X-averaged cell temperature [K]\" is the scalar-"
 "valued lumped temperature, whereas the variable \"Cell temperature [K]\" is "
@@ -242,11 +195,11 @@ msgid ""
 "cell."
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/using-model-options_thermal-example.ipynb:258
+#: ../../../source/examples/notebooks/models/using-model-options_thermal-example.ipynb:235
 msgid "References"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/using-model-options_thermal-example.ipynb:260
+#: ../../../source/examples/notebooks/models/using-model-options_thermal-example.ipynb:237
 msgid "The relevant papers for this notebook are:"
 msgstr ""
 
@@ -258,7 +211,7 @@ msgstr ""
 msgid "pybamm.print_citations()"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/using-model-options_thermal-example.ipynb:281
+#: ../../../source/examples/notebooks/models/using-model-options_thermal-example.ipynb:258
 msgid ""
 "<pre>\n"
 "[1] Joel A. E. Andersson, Joris Gillis, Greg Horn, James B. Rawlings, and "
@@ -283,7 +236,7 @@ msgid ""
 "</pre>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/using-model-options_thermal-example.ipynb:292
+#: ../../../source/examples/notebooks/models/using-model-options_thermal-example.ipynb:269
 msgid ""
 "\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
 "[1] Joel A. E. Andersson, Joris Gillis, Greg Horn, James B. Rawlings, and "
@@ -308,7 +261,7 @@ msgid ""
 "\\end{sphinxVerbatim}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/using-model-options_thermal-example.ipynb:304
+#: ../../../source/examples/notebooks/models/using-model-options_thermal-example.ipynb:281
 msgid ""
 "[1] Joel A. E. Andersson, Joris Gillis, Greg Horn, James B. Rawlings, and "
 "Moritz Diehl. CasADi – A software framework for nonlinear optimization and "

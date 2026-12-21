@@ -8,41 +8,14 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PyBaMM latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 10:57+0000\n"
+"POT-Creation-Date: 2026-12-21 18:32+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-
-#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:11
-msgid ""
-"<div class=\"admonition tip\">\n"
-"    <p class=\"admonition-title\">\n"
-"        Tip\n"
-"    </p>\n"
-"    <p>\n"
-"        An interactive online version of this notebook is available, which "
-"can be\n"
-"        accessed via\n"
-"        <a href=\"https://githubtocolab.com/pybamm-team/PyBaMM/blob/main/"
-"docs/source/examples/notebooks/models/compare-lithium-ion.ipynb\"\n"
-"        target=\"_blank\">\n"
-"        <img src=\"https://colab.research.google.com/assets/colab-badge."
-"svg\"\n"
-"        alt=\"Open this notebook in Google Colab\"/></a>\n"
-"    </p>\n"
-"        <hr>\n"
-"    <p>\n"
-"        Alternatively, you may\n"
-"        <a href=\"https://github.com/pybamm-team/PyBaMM/blob/main/docs/"
-"source/examples/notebooks/models/compare-lithium-ion.ipynb\"\n"
-"        target=\"_blank\" download>\n"
-"        download this notebook</a> and run it offline.\n"
-"    </p>\n"
-"</div>"
-msgstr ""
 
 #: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:9
 msgid "Compare lithium-ion battery models"
@@ -99,8 +72,8 @@ msgstr ""
 
 #: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:-1
 msgid ""
-"%pip install \"pybamm[plot,cite]\" -q    # install PyBaMM if it is not "
-"installed\n"
+"# Install PyBaMM if it is not installed\n"
+"%pip install \"pybamm[plot,cite]\" -q\n"
 "import os\n"
 "\n"
 "import pybamm\n"
@@ -111,29 +84,11 @@ msgid ""
 "import numpy as np"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:72
-msgid ""
-"<pre>\n"
-"Note: you may need to restart the kernel to use updated packages.\n"
-"</pre>"
-msgstr ""
-
-#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:78
-msgid ""
-"\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
-"Note: you may need to restart the kernel to use updated packages.\n"
-"\\end{sphinxVerbatim}"
-msgstr ""
-
-#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:85
-msgid "Note: you may need to restart the kernel to use updated packages."
-msgstr ""
-
-#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:97
+#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:74
 msgid "1. Load models"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:108
+#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:85
 msgid ""
 "Since the three models we want to compare are already implemented in PyBaMM, "
 "they can be easy loaded using:"
@@ -150,7 +105,7 @@ msgid ""
 "spm = pybamm.lithium_ion.SPM()"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:131
+#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:108
 msgid ""
 "To allow us to perform the same operations on each model easily, we create a "
 "dictionary of these three models:"
@@ -164,7 +119,7 @@ msgstr ""
 msgid "models = {\"DFN\": dfn, \"SPM\": spm, \"SPMe\": spme}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:152
+#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:129
 msgid "Each model can then be accessed using:"
 msgstr ""
 
@@ -176,7 +131,7 @@ msgstr ""
 msgid "models[\"DFN\"]"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:174
+#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:151
 msgid ""
 "<pre>\n"
 "&lt;pybamm.models.full_battery_models.lithium_ion.dfn.DFN at "
@@ -184,7 +139,7 @@ msgid ""
 "</pre>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:180
+#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:157
 msgid ""
 "\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
 "<pybamm.models.full\\_battery\\_models.lithium\\_ion.dfn.DFN at "
@@ -192,11 +147,11 @@ msgid ""
 "\\end{sphinxVerbatim}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:187
+#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:164
 msgid "<pybamm.models.full_battery_models.lithium_ion.dfn.DFN at 0x1208c3380>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:198
+#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:175
 msgid ""
 "For each model, we must also provide a cell geometry. The geometry is "
 "different for different models; for example, the SPM has solves for a single "
@@ -218,11 +173,11 @@ msgid ""
 "}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:224
+#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:201
 msgid "2. Process parameters"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:235
+#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:212
 msgid ""
 "For simplicity, we use the default parameters values associated with the DFN "
 "model, but change the current function to be an input so that we can quickly "
@@ -239,11 +194,11 @@ msgid ""
 "param[\"Current function [A]\"] = \"[input]\""
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:257
+#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:234
 msgid "It is simple to change this to a different parameter set if desired."
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:259
+#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:236
 msgid ""
 "We then process the parameters in each of the models and geometries using "
 "this parameter set:"
@@ -260,11 +215,11 @@ msgid ""
 "    param.process_geometry(geometry[model_name])"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:283
+#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:260
 msgid "3. Mesh geometry"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:294
+#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:271
 msgid ""
 "We use the defaults mesh properties (the types of meshes and number of "
 "points to be used) for simplicity to generate a mesh of each model geometry. "
@@ -281,16 +236,16 @@ msgid ""
 "mesh = {}\n"
 "for model_name, model in models.items():\n"
 "    mesh[model_name] = pybamm.Mesh(\n"
-"        geometry[model_name], model.default_submesh_types, model."
-"default_var_pts\n"
+"        geometry[model_name], model.default_submesh_types, "
+"model.default_var_pts\n"
 "    )"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:320
+#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:297
 msgid "4. Discretise model"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:331
+#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:308
 msgid ""
 "We now discretise each model using its associated mesh and the default "
 "spatial method associated with the model:"
@@ -303,16 +258,16 @@ msgstr ""
 #: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:-1
 msgid ""
 "for model_name, model in models.items():\n"
-"    disc = pybamm.Discretisation(mesh[model_name], model."
-"default_spatial_methods)\n"
+"    disc = pybamm.Discretisation(mesh[model_name], "
+"model.default_spatial_methods)\n"
 "    disc.process_model(model)"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:355
+#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:332
 msgid "5. Solve model"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:366
+#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:343
 msgid ""
 "We now solve each model using the default solver associated with each model:"
 msgstr ""
@@ -335,7 +290,7 @@ msgid ""
 "    solutions[model_name] = solution"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:395
+#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:372
 msgid ""
 "<pre>\n"
 "Solved the Doyle-Fuller-Newman model in 68.203 ms\n"
@@ -344,7 +299,7 @@ msgid ""
 "</pre>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:403
+#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:380
 msgid ""
 "\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
 "Solved the Doyle-Fuller-Newman model in 68.203 ms\n"
@@ -353,18 +308,18 @@ msgid ""
 "\\end{sphinxVerbatim}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:412
+#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:389
 msgid ""
 "Solved the Doyle-Fuller-Newman model in 68.203 ms\n"
 "Solved the Single Particle Model in 15.638 ms\n"
 "Solved the Single Particle Model with electrolyte in 32.645 ms"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:426
+#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:403
 msgid "6. Plot results"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:437
+#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:414
 msgid ""
 "To plot results, we extract the variables from the solutions dictionary. "
 "Matplotlib can then be used to plot the voltage predictions of each models "
@@ -388,7 +343,7 @@ msgid ""
 "plt.show()"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:474
+#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:451
 msgid ""
 "Alternatively the inbuilt ``QuickPlot`` functionality can be employed to "
 "compare a set of variables over the discharge. We must first create a list "
@@ -403,7 +358,7 @@ msgstr ""
 msgid "list_of_solutions = list(solutions.values())"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:495
+#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:472
 msgid "And then employ ``QuickPlot``:"
 msgstr ""
 
@@ -417,14 +372,14 @@ msgid ""
 "quick_plot.dynamic_plot();"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:518
+#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:495
 msgid ""
 "<script type=\"application/vnd.jupyter.widget-view+json\">{\"model_id\": "
 "\"1365f895ede14450957eee9069ed8dc1\", \"version_major\": 2, "
 "\"version_minor\": 0}</script>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:528
+#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:505
 msgid ""
 "<pre>\n"
 "interactive(children=(FloatSlider(value=0.0, description=&#39;t&#39;, "
@@ -432,7 +387,7 @@ msgid ""
 "</pre>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:534
+#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:511
 msgid ""
 "\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
 "interactive(children=(FloatSlider(value=0.0, description='t', "
@@ -440,17 +395,17 @@ msgid ""
 "\\end{sphinxVerbatim}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:541
+#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:518
 msgid ""
 "interactive(children=(FloatSlider(value=0.0, description='t', "
 "max=2439.957097927674, step=24.399570979276742),…"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:553
+#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:530
 msgid "Changing parameters"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:564
+#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:541
 msgid ""
 "Since we have made current an input, it is easy to change it and then "
 "perform the calculations again:"
@@ -476,14 +431,14 @@ msgid ""
 "quick_plot.dynamic_plot();"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:597
+#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:574
 msgid ""
 "<script type=\"application/vnd.jupyter.widget-view+json\">{\"model_id\": "
 "\"20ddc102548e42c48eb00eecfbf2178f\", \"version_major\": 2, "
 "\"version_minor\": 0}</script>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:607
+#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:584
 msgid ""
 "<pre>\n"
 "interactive(children=(FloatSlider(value=0.0, description=&#39;t&#39;, "
@@ -491,7 +446,7 @@ msgid ""
 "</pre>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:613
+#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:590
 msgid ""
 "\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
 "interactive(children=(FloatSlider(value=0.0, description='t', "
@@ -499,23 +454,23 @@ msgid ""
 "\\end{sphinxVerbatim}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:620
+#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:597
 msgid ""
 "interactive(children=(FloatSlider(value=0.0, description='t', "
 "max=761.7791004203578, step=7.617791004203578), …"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:631
+#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:608
 msgid ""
 "By increasing the current we observe less agreement between the models, as "
 "expected."
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:643
+#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:620
 msgid "References"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:645
+#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:622
 msgid "The relevant papers for this notebook are:"
 msgstr ""
 
@@ -527,7 +482,7 @@ msgstr ""
 msgid "pybamm.print_citations()"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:666
+#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:643
 msgid ""
 "<pre>\n"
 "[1] Joel A. E. Andersson, Joris Gillis, Greg Horn, James B. Rawlings, and "
@@ -563,7 +518,7 @@ msgid ""
 "</pre>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:680
+#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:657
 msgid ""
 "\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
 "[1] Joel A. E. Andersson, Joris Gillis, Greg Horn, James B. Rawlings, and "
@@ -599,7 +554,7 @@ msgid ""
 "\\end{sphinxVerbatim}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:695
+#: ../../../source/examples/notebooks/models/compare-lithium-ion.ipynb:672
 msgid ""
 "[1] Joel A. E. Andersson, Joris Gillis, Greg Horn, James B. Rawlings, and "
 "Moritz Diehl. CasADi – A software framework for nonlinear optimization and "

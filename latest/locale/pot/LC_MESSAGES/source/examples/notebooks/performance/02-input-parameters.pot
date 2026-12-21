@@ -8,41 +8,14 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PyBaMM latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 10:57+0000\n"
+"POT-Creation-Date: 2026-12-21 18:32+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-
-#: ../../../source/examples/notebooks/performance/02-input-parameters.ipynb:11
-msgid ""
-"<div class=\"admonition tip\">\n"
-"    <p class=\"admonition-title\">\n"
-"        Tip\n"
-"    </p>\n"
-"    <p>\n"
-"        An interactive online version of this notebook is available, which "
-"can be\n"
-"        accessed via\n"
-"        <a href=\"https://githubtocolab.com/pybamm-team/PyBaMM/blob/main/"
-"docs/source/examples/notebooks/performance/02-input-parameters.ipynb\"\n"
-"        target=\"_blank\">\n"
-"        <img src=\"https://colab.research.google.com/assets/colab-badge."
-"svg\"\n"
-"        alt=\"Open this notebook in Google Colab\"/></a>\n"
-"    </p>\n"
-"        <hr>\n"
-"    <p>\n"
-"        Alternatively, you may\n"
-"        <a href=\"https://github.com/pybamm-team/PyBaMM/blob/main/docs/"
-"source/examples/notebooks/performance/02-input-parameters.ipynb\"\n"
-"        target=\"_blank\" download>\n"
-"        download this notebook</a> and run it offline.\n"
-"    </p>\n"
-"</div>"
-msgstr ""
 
 #: ../../../source/examples/notebooks/performance/02-input-parameters.ipynb:9
 msgid ""
@@ -91,38 +64,20 @@ msgstr ""
 
 #: ../../../source/examples/notebooks/performance/02-input-parameters.ipynb:-1
 msgid ""
-"%pip install \"pybamm[plot,cite]\" -q    # install PyBaMM if it is not "
-"installed\n"
+"# Install PyBaMM if it is not installed\n"
+"%pip install \"pybamm[plot,cite]\" -q\n"
 "import numpy as np\n"
 "\n"
 "import pybamm"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/02-input-parameters.ipynb:43
-msgid ""
-"<pre>\n"
-"Note: you may need to restart the kernel to use updated packages.\n"
-"</pre>"
-msgstr ""
-
-#: ../../../source/examples/notebooks/performance/02-input-parameters.ipynb:49
-msgid ""
-"\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
-"Note: you may need to restart the kernel to use updated packages.\n"
-"\\end{sphinxVerbatim}"
-msgstr ""
-
-#: ../../../source/examples/notebooks/performance/02-input-parameters.ipynb:56
-msgid "Note: you may need to restart the kernel to use updated packages."
-msgstr ""
-
-#: ../../../source/examples/notebooks/performance/02-input-parameters.ipynb:68
+#: ../../../source/examples/notebooks/performance/02-input-parameters.ipynb:45
 msgid "Using Input Parameters"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/02-input-parameters.ipynb:70
+#: ../../../source/examples/notebooks/performance/02-input-parameters.ipynb:47
 msgid ""
-"The answer is to use input parameters and the ```pybamm.InputParameter`` "
+"The answer is to use input parameters and the `pybamm.InputParameter "
 "<https://docs.pybamm.org/en/stable/source/api/expression_tree/"
 "input_parameter.html>`__ class. Input parameters are a special type of "
 "parameter that is *not* replaced by a value during step 1 of the pipeline, "
@@ -130,7 +85,7 @@ msgid ""
 "later this does not apply to some geometric parameters)."
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/02-input-parameters.ipynb:72
+#: ../../../source/examples/notebooks/performance/02-input-parameters.ipynb:49
 msgid ""
 "If you use the ``pybamm.ParameterVariables`` class to set the parameters of "
 "your model, you can set any parameter in the model to be an input parameter "
@@ -150,12 +105,12 @@ msgid ""
 "parameter_values[\"Current function [A]\"] = \"[input]\""
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/02-input-parameters.ipynb:95
+#: ../../../source/examples/notebooks/performance/02-input-parameters.ipynb:72
 msgid ""
-"If you are building up a model from scratch, you can also use ``pybamm."
-"InputParameter`` directly to create an input parameter. For example, the "
-"code below creates an exponential decay model with a decay constant as an "
-"input parameter:"
+"If you are building up a model from scratch, you can also use "
+"``pybamm.InputParameter`` directly to create an input parameter. For "
+"example, the code below creates an exponential decay model with a decay "
+"constant as an input parameter:"
 msgstr ""
 
 #: ../../../source/examples/notebooks/performance/02-input-parameters.ipynb:-1
@@ -170,11 +125,11 @@ msgid ""
 "model.rhs = {x: -k * x}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/02-input-parameters.ipynb:120
+#: ../../../source/examples/notebooks/performance/02-input-parameters.ipynb:97
 msgid "Example"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/02-input-parameters.ipynb:122
+#: ../../../source/examples/notebooks/performance/02-input-parameters.ipynb:99
 msgid ""
 "Let's see how we can use input parameters to efficiently re-run simulations "
 "with different parameters. We'll start with a script that loops over the "
@@ -207,25 +162,25 @@ msgid ""
 "print(f\"Average time taken: {average_time / n:.3f} seconds\")"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/02-input-parameters.ipynb:159
+#: ../../../source/examples/notebooks/performance/02-input-parameters.ipynb:136
 msgid ""
 "<pre>\n"
 "Average time taken: 0.193 seconds\n"
 "</pre>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/02-input-parameters.ipynb:165
+#: ../../../source/examples/notebooks/performance/02-input-parameters.ipynb:142
 msgid ""
 "\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
 "Average time taken: 0.193 seconds\n"
 "\\end{sphinxVerbatim}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/02-input-parameters.ipynb:172
+#: ../../../source/examples/notebooks/performance/02-input-parameters.ipynb:149
 msgid "Average time taken: 0.193 seconds"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/02-input-parameters.ipynb:183
+#: ../../../source/examples/notebooks/performance/02-input-parameters.ipynb:160
 msgid ""
 "The most important thing to note about this script is that we are creating "
 "the simulation object on every iteration of this loop. This means we are "
@@ -237,7 +192,7 @@ msgid ""
 "the pipeline, so we'd like to avoid repeating it if possible."
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/02-input-parameters.ipynb:186
+#: ../../../source/examples/notebooks/performance/02-input-parameters.ipynb:163
 msgid ""
 "Now let's see how we will use input parameters to do this more efficiently. "
 "To do this we will move the simulation object creation outside of the loop, "
@@ -267,40 +222,40 @@ msgid ""
 "print(f\"Average time taken: {average_time / n:.3f} seconds\")"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/02-input-parameters.ipynb:221
+#: ../../../source/examples/notebooks/performance/02-input-parameters.ipynb:198
 msgid ""
 "<pre>\n"
 "Average time taken: 0.033 seconds\n"
 "</pre>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/02-input-parameters.ipynb:227
+#: ../../../source/examples/notebooks/performance/02-input-parameters.ipynb:204
 msgid ""
 "\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
 "Average time taken: 0.033 seconds\n"
 "\\end{sphinxVerbatim}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/02-input-parameters.ipynb:234
+#: ../../../source/examples/notebooks/performance/02-input-parameters.ipynb:211
 msgid "Average time taken: 0.033 seconds"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/02-input-parameters.ipynb:245
+#: ../../../source/examples/notebooks/performance/02-input-parameters.ipynb:222
 msgid ""
 "You can see that we've improved the performance of our loop significantly by "
 "moving the creation of the simulation object outside of the loop, thus "
 "avoiding the need to rebuild the model from scratch at each iteration."
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/02-input-parameters.ipynb:257
+#: ../../../source/examples/notebooks/performance/02-input-parameters.ipynb:234
 msgid "Limitations"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/02-input-parameters.ipynb:269
+#: ../../../source/examples/notebooks/performance/02-input-parameters.ipynb:246
 msgid "Geometric parameters cannot be input parameters"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/02-input-parameters.ipynb:271
+#: ../../../source/examples/notebooks/performance/02-input-parameters.ipynb:248
 msgid ""
 "Input parameters cannot be used for parameters that are used during the "
 "descretisation step. These are generally parameters affecting the geometry, "
@@ -335,23 +290,23 @@ msgid ""
 "            print(tb)"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/02-input-parameters.ipynb:307
+#: ../../../source/examples/notebooks/performance/02-input-parameters.ipynb:284
 msgid ""
 "<pre>\n"
 "Failed for parameter Separator thickness [m]. Error was Cannot interpret "
-"&#39;Addition(-0x1e5235efb4a04db1, +, children=[&#39;0.0001&#39;, &#39;"
-"Separator thickness [m]&#39;], domains={})&#39; as a data type\n"
+"&#39;Addition(-0x1e5235efb4a04db1, +, children=[&#39;0.0001&#39;, "
+"&#39;Separator thickness [m]&#39;], domains={})&#39; as a data type\n"
 "Traceback (most recent call last):\n"
-"  File &#34;/tmp/ipykernel_1968898/3514874421.py&#34;, line 12, in &lt;"
-"module&gt;\n"
+"  File &#34;/tmp/ipykernel_1968898/3514874421.py&#34;, line 12, in "
+"&lt;module&gt;\n"
 "    sim.solve([0, 3600], inputs={param: original_param})\n"
 "  File &#34;/home/mrobins/git/PyBaMM/src/pybamm/simulation.py&#34;, line "
 "472, in solve\n"
 "    self.build(initial_soc=initial_soc, inputs=inputs)\n"
 "  File &#34;/home/mrobins/git/PyBaMM/src/pybamm/simulation.py&#34;, line "
 "328, in build\n"
-"    self._mesh = pybamm.Mesh(self._geometry, self._submesh_types, self."
-"_var_pts)\n"
+"    self._mesh = pybamm.Mesh(self._geometry, self._submesh_types, "
+"self._var_pts)\n"
 "  File &#34;/home/mrobins/git/PyBaMM/src/pybamm/meshes/meshes.py&#34;, line "
 "117, in __init__\n"
 "    self[domain] = submesh_types[domain](geometry[domain], "
@@ -361,8 +316,8 @@ msgid ""
 "    return self.submesh_type(lims, npts, **self.submesh_params)\n"
 "  File &#34;/home/mrobins/git/PyBaMM/src/pybamm/meshes/"
 "one_dimensional_submeshes.py&#34;, line 130, in __init__\n"
-"    edges = np.linspace(spatial_lims[&#34;min&#34;], spatial_lims[&#34;"
-"max&#34;], npts + 1)\n"
+"    edges = np.linspace(spatial_lims[&#34;min&#34;], "
+"spatial_lims[&#34;max&#34;], npts + 1)\n"
 "  File &#34;/home/mrobins/git/PyBaMM/env/lib/python3.10/site-packages/numpy/"
 "core/function_base.py&#34;, line 132, in linspace\n"
 "    dt = result_type(start, stop, float(num))\n"
@@ -374,16 +329,16 @@ msgid ""
 "interpret &#39;InputParameter(0x6c630c7d1f75ef82, Negative electrode "
 "thickness [m], children=[], domains={})&#39; as a data type\n"
 "Traceback (most recent call last):\n"
-"  File &#34;/tmp/ipykernel_1968898/3514874421.py&#34;, line 12, in &lt;"
-"module&gt;\n"
+"  File &#34;/tmp/ipykernel_1968898/3514874421.py&#34;, line 12, in "
+"&lt;module&gt;\n"
 "    sim.solve([0, 3600], inputs={param: original_param})\n"
 "  File &#34;/home/mrobins/git/PyBaMM/src/pybamm/simulation.py&#34;, line "
 "472, in solve\n"
 "    self.build(initial_soc=initial_soc, inputs=inputs)\n"
 "  File &#34;/home/mrobins/git/PyBaMM/src/pybamm/simulation.py&#34;, line "
 "328, in build\n"
-"    self._mesh = pybamm.Mesh(self._geometry, self._submesh_types, self."
-"_var_pts)\n"
+"    self._mesh = pybamm.Mesh(self._geometry, self._submesh_types, "
+"self._var_pts)\n"
 "  File &#34;/home/mrobins/git/PyBaMM/src/pybamm/meshes/meshes.py&#34;, line "
 "117, in __init__\n"
 "    self[domain] = submesh_types[domain](geometry[domain], "
@@ -393,8 +348,8 @@ msgid ""
 "    return self.submesh_type(lims, npts, **self.submesh_params)\n"
 "  File &#34;/home/mrobins/git/PyBaMM/src/pybamm/meshes/"
 "one_dimensional_submeshes.py&#34;, line 130, in __init__\n"
-"    edges = np.linspace(spatial_lims[&#34;min&#34;], spatial_lims[&#34;"
-"max&#34;], npts + 1)\n"
+"    edges = np.linspace(spatial_lims[&#34;min&#34;], "
+"spatial_lims[&#34;max&#34;], npts + 1)\n"
 "  File &#34;/home/mrobins/git/PyBaMM/env/lib/python3.10/site-packages/numpy/"
 "core/function_base.py&#34;, line 132, in linspace\n"
 "    dt = result_type(start, stop, float(num))\n"
@@ -406,16 +361,16 @@ msgid ""
 "children=[&#39;0.000125&#39;, &#39;Positive electrode thickness [m]&#39;], "
 "domains={})&#39; as a data type\n"
 "Traceback (most recent call last):\n"
-"  File &#34;/tmp/ipykernel_1968898/3514874421.py&#34;, line 12, in &lt;"
-"module&gt;\n"
+"  File &#34;/tmp/ipykernel_1968898/3514874421.py&#34;, line 12, in "
+"&lt;module&gt;\n"
 "    sim.solve([0, 3600], inputs={param: original_param})\n"
 "  File &#34;/home/mrobins/git/PyBaMM/src/pybamm/simulation.py&#34;, line "
 "472, in solve\n"
 "    self.build(initial_soc=initial_soc, inputs=inputs)\n"
 "  File &#34;/home/mrobins/git/PyBaMM/src/pybamm/simulation.py&#34;, line "
 "328, in build\n"
-"    self._mesh = pybamm.Mesh(self._geometry, self._submesh_types, self."
-"_var_pts)\n"
+"    self._mesh = pybamm.Mesh(self._geometry, self._submesh_types, "
+"self._var_pts)\n"
 "  File &#34;/home/mrobins/git/PyBaMM/src/pybamm/meshes/meshes.py&#34;, line "
 "117, in __init__\n"
 "    self[domain] = submesh_types[domain](geometry[domain], "
@@ -425,8 +380,8 @@ msgid ""
 "    return self.submesh_type(lims, npts, **self.submesh_params)\n"
 "  File &#34;/home/mrobins/git/PyBaMM/src/pybamm/meshes/"
 "one_dimensional_submeshes.py&#34;, line 130, in __init__\n"
-"    edges = np.linspace(spatial_lims[&#34;min&#34;], spatial_lims[&#34;"
-"max&#34;], npts + 1)\n"
+"    edges = np.linspace(spatial_lims[&#34;min&#34;], "
+"spatial_lims[&#34;max&#34;], npts + 1)\n"
 "  File &#34;/home/mrobins/git/PyBaMM/env/lib/python3.10/site-packages/numpy/"
 "core/function_base.py&#34;, line 132, in linspace\n"
 "    dt = result_type(start, stop, float(num))\n"
@@ -437,7 +392,7 @@ msgid ""
 "</pre>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/02-input-parameters.ipynb:366
+#: ../../../source/examples/notebooks/performance/02-input-parameters.ipynb:343
 msgid ""
 "\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
 "Failed for parameter Separator thickness [m]. Error was Cannot interpret "
@@ -535,7 +490,7 @@ msgid ""
 "\\end{sphinxVerbatim}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/02-input-parameters.ipynb:426
+#: ../../../source/examples/notebooks/performance/02-input-parameters.ipynb:403
 msgid ""
 "Failed for parameter Separator thickness [m]. Error was Cannot interpret "
 "'Addition(-0x1e5235efb4a04db1, +, children=['0.0001', 'Separator thickness "
@@ -548,8 +503,8 @@ msgid ""
 "    self.build(initial_soc=initial_soc, inputs=inputs)\n"
 "  File \"/home/mrobins/git/PyBaMM/src/pybamm/simulation.py\", line 328, in "
 "build\n"
-"    self._mesh = pybamm.Mesh(self._geometry, self._submesh_types, self."
-"_var_pts)\n"
+"    self._mesh = pybamm.Mesh(self._geometry, self._submesh_types, "
+"self._var_pts)\n"
 "  File \"/home/mrobins/git/PyBaMM/src/pybamm/meshes/meshes.py\", line 117, "
 "in __init__\n"
 "    self[domain] = submesh_types[domain](geometry[domain], "
@@ -578,8 +533,8 @@ msgid ""
 "    self.build(initial_soc=initial_soc, inputs=inputs)\n"
 "  File \"/home/mrobins/git/PyBaMM/src/pybamm/simulation.py\", line 328, in "
 "build\n"
-"    self._mesh = pybamm.Mesh(self._geometry, self._submesh_types, self."
-"_var_pts)\n"
+"    self._mesh = pybamm.Mesh(self._geometry, self._submesh_types, "
+"self._var_pts)\n"
 "  File \"/home/mrobins/git/PyBaMM/src/pybamm/meshes/meshes.py\", line 117, "
 "in __init__\n"
 "    self[domain] = submesh_types[domain](geometry[domain], "
@@ -608,8 +563,8 @@ msgid ""
 "    self.build(initial_soc=initial_soc, inputs=inputs)\n"
 "  File \"/home/mrobins/git/PyBaMM/src/pybamm/simulation.py\", line 328, in "
 "build\n"
-"    self._mesh = pybamm.Mesh(self._geometry, self._submesh_types, self."
-"_var_pts)\n"
+"    self._mesh = pybamm.Mesh(self._geometry, self._submesh_types, "
+"self._var_pts)\n"
 "  File \"/home/mrobins/git/PyBaMM/src/pybamm/meshes/meshes.py\", line 117, "
 "in __init__\n"
 "    self[domain] = submesh_types[domain](geometry[domain], "

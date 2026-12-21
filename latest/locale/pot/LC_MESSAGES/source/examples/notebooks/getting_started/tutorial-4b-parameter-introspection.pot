@@ -8,43 +8,14 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PyBaMM latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 10:57+0000\n"
+"POT-Creation-Date: 2026-12-21 18:32+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-
-#: ../../../source/examples/notebooks/getting_started/tutorial-4b-parameter-introspection.ipynb:11
-msgid ""
-"<div class=\"admonition tip\">\n"
-"    <p class=\"admonition-title\">\n"
-"        Tip\n"
-"    </p>\n"
-"    <p>\n"
-"        An interactive online version of this notebook is available, which "
-"can be\n"
-"        accessed via\n"
-"        <a href=\"https://githubtocolab.com/pybamm-team/PyBaMM/blob/main/"
-"docs/source/examples/notebooks/getting_started/tutorial-4b-parameter-"
-"introspection.ipynb\"\n"
-"        target=\"_blank\">\n"
-"        <img src=\"https://colab.research.google.com/assets/colab-badge."
-"svg\"\n"
-"        alt=\"Open this notebook in Google Colab\"/></a>\n"
-"    </p>\n"
-"        <hr>\n"
-"    <p>\n"
-"        Alternatively, you may\n"
-"        <a href=\"https://github.com/pybamm-team/PyBaMM/blob/main/docs/"
-"source/examples/notebooks/getting_started/tutorial-4b-parameter-"
-"introspection.ipynb\"\n"
-"        target=\"_blank\" download>\n"
-"        download this notebook</a> and run it offline.\n"
-"    </p>\n"
-"</div>"
-msgstr ""
 
 #: ../../../source/examples/notebooks/getting_started/tutorial-4b-parameter-introspection.ipynb:9
 msgid "Tutorial 4b: Parameter Introspection and Comparison"
@@ -53,7 +24,8 @@ msgstr ""
 #: ../../../source/examples/notebooks/getting_started/tutorial-4b-parameter-introspection.ipynb:11
 msgid ""
 "This tutorial introduces the parameter introspection features in PyBaMM's "
-"``ParameterValues`` class. These features help you:"
+"`ParameterValues <https://docs.pybamm.org/en/latest/source/api/parameters/"
+"parameter_values.html>`__ class. These features help you:"
 msgstr ""
 
 #: ../../../source/examples/notebooks/getting_started/tutorial-4b-parameter-introspection.ipynb:13
@@ -75,16 +47,18 @@ msgstr ""
 
 #: ../../../source/examples/notebooks/getting_started/tutorial-4b-parameter-introspection.ipynb:-1
 msgid ""
+"# Install PyBaMM if it is not installed\n"
+"%pip install \"pybamm[plot,cite]\" -q\n"
 "import pybamm\n"
 "\n"
 "pybamm.set_logging_level(\"WARNING\")"
 msgstr ""
 
-#: ../../../source/examples/notebooks/getting_started/tutorial-4b-parameter-introspection.ipynb:39
+#: ../../../source/examples/notebooks/getting_started/tutorial-4b-parameter-introspection.ipynb:41
 msgid "1. Getting Parameter Information"
 msgstr ""
 
-#: ../../../source/examples/notebooks/getting_started/tutorial-4b-parameter-introspection.ipynb:41
+#: ../../../source/examples/notebooks/getting_started/tutorial-4b-parameter-introspection.ipynb:43
 msgid ""
 "The ``get_info()`` method returns metadata about a parameter including its "
 "value, units, and category."
@@ -100,8 +74,8 @@ msgid ""
 "params = pybamm.ParameterValues(\"Chen2020\")\n"
 "\n"
 "# Get information about a specific parameter\n"
-"info = params.get_info(\"Maximum concentration in negative electrode [mol."
-"m-3]\")\n"
+"info = params.get_info(\"Maximum concentration in negative electrode "
+"[mol.m-3]\")\n"
 "\n"
 "print(f\"Parameter: {info.name}\")\n"
 "print(f\"Value: {info.value}\")\n"
@@ -111,7 +85,7 @@ msgid ""
 "print(f\"Is input parameter: {info.is_input}\")"
 msgstr ""
 
-#: ../../../source/examples/notebooks/getting_started/tutorial-4b-parameter-introspection.ipynb:73
+#: ../../../source/examples/notebooks/getting_started/tutorial-4b-parameter-introspection.ipynb:75
 msgid ""
 "<pre>\n"
 "Parameter: Maximum concentration in negative electrode [mol.m-3]\n"
@@ -123,7 +97,7 @@ msgid ""
 "</pre>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/getting_started/tutorial-4b-parameter-introspection.ipynb:84
+#: ../../../source/examples/notebooks/getting_started/tutorial-4b-parameter-introspection.ipynb:86
 msgid ""
 "\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
 "Parameter: Maximum concentration in negative electrode [mol.m-3]\n"
@@ -135,7 +109,7 @@ msgid ""
 "\\end{sphinxVerbatim}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/getting_started/tutorial-4b-parameter-introspection.ipynb:96
+#: ../../../source/examples/notebooks/getting_started/tutorial-4b-parameter-introspection.ipynb:98
 msgid ""
 "Parameter: Maximum concentration in negative electrode [mol.m-3]\n"
 "Value: 33133.0\n"
@@ -145,11 +119,11 @@ msgid ""
 "Is input parameter: False"
 msgstr ""
 
-#: ../../../source/examples/notebooks/getting_started/tutorial-4b-parameter-introspection.ipynb:113
+#: ../../../source/examples/notebooks/getting_started/tutorial-4b-parameter-introspection.ipynb:115
 msgid "2. Browsing Parameters by Category"
 msgstr ""
 
-#: ../../../source/examples/notebooks/getting_started/tutorial-4b-parameter-introspection.ipynb:115
+#: ../../../source/examples/notebooks/getting_started/tutorial-4b-parameter-introspection.ipynb:117
 msgid ""
 "Use ``list_by_category()`` to find all parameters in a specific category, or "
 "``categories()`` to see all parameters grouped by category."
@@ -170,7 +144,7 @@ msgid ""
 "print(\"  ...\")"
 msgstr ""
 
-#: ../../../source/examples/notebooks/getting_started/tutorial-4b-parameter-introspection.ipynb:141
+#: ../../../source/examples/notebooks/getting_started/tutorial-4b-parameter-introspection.ipynb:143
 msgid ""
 "<pre>\n"
 "Found 19 negative electrode parameters:\n"
@@ -183,7 +157,7 @@ msgid ""
 "</pre>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/getting_started/tutorial-4b-parameter-introspection.ipynb:153
+#: ../../../source/examples/notebooks/getting_started/tutorial-4b-parameter-introspection.ipynb:155
 msgid ""
 "\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
 "Found 19 negative electrode parameters:\n"
@@ -196,7 +170,7 @@ msgid ""
 "\\end{sphinxVerbatim}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/getting_started/tutorial-4b-parameter-introspection.ipynb:166
+#: ../../../source/examples/notebooks/getting_started/tutorial-4b-parameter-introspection.ipynb:168
 msgid ""
 "Found 19 negative electrode parameters:\n"
 "  - Negative electrode reaction-driven LAM factor [m3.mol-1]\n"
@@ -220,7 +194,7 @@ msgid ""
 "    print(f\"  {category}: {len(param_list)} parameters\")"
 msgstr ""
 
-#: ../../../source/examples/notebooks/getting_started/tutorial-4b-parameter-introspection.ipynb:197
+#: ../../../source/examples/notebooks/getting_started/tutorial-4b-parameter-introspection.ipynb:199
 msgid ""
 "<pre>\n"
 "Parameters by category:\n"
@@ -236,7 +210,7 @@ msgid ""
 "</pre>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/getting_started/tutorial-4b-parameter-introspection.ipynb:212
+#: ../../../source/examples/notebooks/getting_started/tutorial-4b-parameter-introspection.ipynb:214
 msgid ""
 "\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
 "Parameters by category:\n"
@@ -252,7 +226,7 @@ msgid ""
 "\\end{sphinxVerbatim}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/getting_started/tutorial-4b-parameter-introspection.ipynb:228
+#: ../../../source/examples/notebooks/getting_started/tutorial-4b-parameter-introspection.ipynb:230
 msgid ""
 "Parameters by category:\n"
 "  other: 14 parameters\n"
@@ -274,7 +248,7 @@ msgstr ""
 msgid "neg_electrode_params"
 msgstr ""
 
-#: ../../../source/examples/notebooks/getting_started/tutorial-4b-parameter-introspection.ipynb:259
+#: ../../../source/examples/notebooks/getting_started/tutorial-4b-parameter-introspection.ipynb:261
 msgid ""
 "<pre>\n"
 "[&#39;Negative electrode reaction-driven LAM factor [m3.mol-1]&#39;,\n"
@@ -299,7 +273,7 @@ msgid ""
 "</pre>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/getting_started/tutorial-4b-parameter-introspection.ipynb:283
+#: ../../../source/examples/notebooks/getting_started/tutorial-4b-parameter-introspection.ipynb:285
 msgid ""
 "\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
 "['Negative electrode reaction-driven LAM factor [m3.mol-1]',\n"
@@ -324,7 +298,7 @@ msgid ""
 "\\end{sphinxVerbatim}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/getting_started/tutorial-4b-parameter-introspection.ipynb:308
+#: ../../../source/examples/notebooks/getting_started/tutorial-4b-parameter-introspection.ipynb:310
 msgid ""
 "['Negative electrode reaction-driven LAM factor [m3.mol-1]',\n"
 " 'Negative electrode thickness [m]',\n"
@@ -347,11 +321,11 @@ msgid ""
 " 'Initial concentration in negative electrode [mol.m-3]']"
 msgstr ""
 
-#: ../../../source/examples/notebooks/getting_started/tutorial-4b-parameter-introspection.ipynb:338
+#: ../../../source/examples/notebooks/getting_started/tutorial-4b-parameter-introspection.ipynb:340
 msgid "3. Comparing Parameter Sets"
 msgstr ""
 
-#: ../../../source/examples/notebooks/getting_started/tutorial-4b-parameter-introspection.ipynb:340
+#: ../../../source/examples/notebooks/getting_started/tutorial-4b-parameter-introspection.ipynb:342
 msgid "Use ``diff()`` to compare two parameter sets and see what's different."
 msgstr ""
 
@@ -373,7 +347,7 @@ msgid ""
 "print(f\"Parameters with different values: {len(diff.changed)}\")"
 msgstr ""
 
-#: ../../../source/examples/notebooks/getting_started/tutorial-4b-parameter-introspection.ipynb:370
+#: ../../../source/examples/notebooks/getting_started/tutorial-4b-parameter-introspection.ipynb:372
 msgid ""
 "<pre>\n"
 "Parameters only in Chen2020: 1\n"
@@ -382,7 +356,7 @@ msgid ""
 "</pre>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/getting_started/tutorial-4b-parameter-introspection.ipynb:378
+#: ../../../source/examples/notebooks/getting_started/tutorial-4b-parameter-introspection.ipynb:380
 msgid ""
 "\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
 "Parameters only in Chen2020: 1\n"
@@ -391,7 +365,7 @@ msgid ""
 "\\end{sphinxVerbatim}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/getting_started/tutorial-4b-parameter-introspection.ipynb:387
+#: ../../../source/examples/notebooks/getting_started/tutorial-4b-parameter-introspection.ipynb:389
 msgid ""
 "Parameters only in Chen2020: 1\n"
 "Parameters only in Marquis2019: 12\n"
@@ -413,7 +387,7 @@ msgid ""
 "        print(f\"    Marquis2019: {marquis_val}\")"
 msgstr ""
 
-#: ../../../source/examples/notebooks/getting_started/tutorial-4b-parameter-introspection.ipynb:416
+#: ../../../source/examples/notebooks/getting_started/tutorial-4b-parameter-introspection.ipynb:418
 msgid ""
 "<pre>\n"
 "\n"
@@ -430,7 +404,7 @@ msgid ""
 "</pre>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/getting_started/tutorial-4b-parameter-introspection.ipynb:432
+#: ../../../source/examples/notebooks/getting_started/tutorial-4b-parameter-introspection.ipynb:434
 msgid ""
 "\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
 "\n"
@@ -447,7 +421,7 @@ msgid ""
 "\\end{sphinxVerbatim}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/getting_started/tutorial-4b-parameter-introspection.ipynb:449
+#: ../../../source/examples/notebooks/getting_started/tutorial-4b-parameter-introspection.ipynb:451
 msgid ""
 "Some parameters with different values:\n"
 "  Positive electrode Bruggeman coefficient (electrode):\n"

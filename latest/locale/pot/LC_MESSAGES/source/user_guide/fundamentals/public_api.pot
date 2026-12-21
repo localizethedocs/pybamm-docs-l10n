@@ -8,170 +8,348 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PyBaMM latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 10:57+0000\n"
+"POT-Creation-Date: 2026-12-21 18:32+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: ../../../source/user_guide/fundamentals/public_api.rst:3
-msgid "Public API"
+#: ../../../source/user_guide/fundamentals/public_api.rst:5
+msgid "Common tasks"
 msgstr ""
 
-#: ../../../source/user_guide/fundamentals/public_api.rst:8
+#: ../../../source/user_guide/fundamentals/public_api.rst:7
 msgid ""
-"PyBaMM is a Python package for mathematical modelling and simulation of "
-"battery systems. The main classes and functions that are intended to be used "
-"by the user are described in this document. For a more detailed description "
-"of the classes and methods, see the :doc:`API reference </source/api/index>`."
+"The call for each everyday task, with the notebook that shows it. Every "
+"class is documented in the :doc:`API reference </source/api/index>`."
 msgstr ""
 
-#: ../../../source/user_guide/fundamentals/public_api.rst:12
-msgid "Available PyBaMM models"
-msgstr ""
-
-#: ../../../source/user_guide/fundamentals/public_api.rst:14
-msgid ""
-"PyBaMM includes a number of pre-implemented models, which can be used as "
-"they are or modified to suit your needs. The main models are:"
-msgstr ""
-
-#: ../../../source/user_guide/fundamentals/public_api.rst:16
-msgid ":class:`lithium_ion.SPM`: Single Particle Model"
+#: ../../../source/user_guide/fundamentals/public_api.rst:11
+msgid "Models and parameters"
 msgstr ""
 
 #: ../../../source/user_guide/fundamentals/public_api.rst:17
-msgid ":class:`lithium_ion.SPMe`: Single Particle Model with Electrolyte"
+#: ../../../source/user_guide/fundamentals/public_api.rst:49
+#: ../../../source/user_guide/fundamentals/public_api.rst:81
+#: ../../../source/user_guide/fundamentals/public_api.rst:110
+msgid "Task"
 msgstr ""
 
 #: ../../../source/user_guide/fundamentals/public_api.rst:18
-msgid ":class:`lithium_ion.DFN`: Doyle-Fuller-Newman"
+#: ../../../source/user_guide/fundamentals/public_api.rst:50
+#: ../../../source/user_guide/fundamentals/public_api.rst:82
+#: ../../../source/user_guide/fundamentals/public_api.rst:111
+msgid "Call"
+msgstr ""
+
+#: ../../../source/user_guide/fundamentals/public_api.rst:19
+#: ../../../source/user_guide/fundamentals/public_api.rst:51
+#: ../../../source/user_guide/fundamentals/public_api.rst:83
+#: ../../../source/user_guide/fundamentals/public_api.rst:112
+msgid "Shown in"
 msgstr ""
 
 #: ../../../source/user_guide/fundamentals/public_api.rst:20
+msgid "Choose a model"
+msgstr ""
+
+#: ../../../source/user_guide/fundamentals/public_api.rst:21
 msgid ""
-"The behaviour of the models can be modified by passing in an :class:"
-"`BatteryModelOptions` object when creating the model."
+"``pybamm.lithium_ion.DFN()``, ``SPMe()`` or ``SPM()``; "
+"see :doc:`battery_models`"
+msgstr ""
+
+#: ../../../source/user_guide/fundamentals/public_api.rst:22
+#: ../../../source/user_guide/fundamentals/public_api.rst:95
+msgid ""
+":doc:`/source/examples/notebooks/getting_started/tutorial-2-compare-models`"
 msgstr ""
 
 #: ../../../source/user_guide/fundamentals/public_api.rst:23
-msgid "Simulations"
+msgid "Add physics, such as SEI growth"
 msgstr ""
 
-#: ../../../source/user_guide/fundamentals/public_api.rst:25
+#: ../../../source/user_guide/fundamentals/public_api.rst:24
 msgid ""
-":class:`Simulation` is a class that automates the process of setting up a "
-"model and solving it, and acts as the highest-level API to PyBaMM. Pass at "
-"least a :class:`BaseModel` object, and optionally the experiment, solver, "
-"parameter values, and geometry objects described below to the :class:"
-"`Simulation` object. Any of these optional arguments not provided will be "
-"supplied by the defaults specified in the model."
+"``pybamm.lithium_ion.DFN({\"SEI\": \"solvent-diffusion limited\"})``; every "
+"option is in :class:`BatteryModelOptions`"
+msgstr ""
+
+#: ../../../source/user_guide/fundamentals/public_api.rst:26
+msgid ""
+":doc:`/source/examples/notebooks/getting_started/tutorial-7-model-options`"
+msgstr ""
+
+#: ../../../source/user_guide/fundamentals/public_api.rst:27
+msgid "Use a parameter set"
+msgstr ""
+
+#: ../../../source/user_guide/fundamentals/public_api.rst:28
+msgid ""
+"``pybamm.ParameterValues(\"Chen2020\")``; see the :ref:`parameter sets "
+"<parameter_sets>`"
+msgstr ""
+
+#: ../../../source/user_guide/fundamentals/public_api.rst:29
+#: ../../../source/user_guide/fundamentals/public_api.rst:33
+msgid ""
+":doc:`/source/examples/notebooks/getting_started/tutorial-4-setting-"
+"parameter-values`"
 msgstr ""
 
 #: ../../../source/user_guide/fundamentals/public_api.rst:30
-msgid "Parameters"
+msgid "Change a parameter"
 msgstr ""
 
-#: ../../../source/user_guide/fundamentals/public_api.rst:32
+#: ../../../source/user_guide/fundamentals/public_api.rst:31
 msgid ""
-"PyBaMM models are parameterised by a set of parameters, which are stored in "
-"a :class:`ParameterValues` object. This object acts like a Python dictionary "
-"with a few extra PyBaMM specific features and methods. Parameters in a model "
-"are represented as either :class:`Parameter` objects or :class:"
-"`FunctionParameter` objects, and the values in the :class:`ParameterValues` "
-"object replace these objects in the model before it is solved. The values in "
-"the :class:`ParameterValues` object can be scalars, Python functions or "
-"expressions of type :class:`Symbol`."
+"``parameter_values[\"Current function [A]\"] = 2.5``, "
+"or :meth:`~ParameterValues.update` for several"
+msgstr ""
+
+#: ../../../source/user_guide/fundamentals/public_api.rst:34
+msgid "Find a parameter, and what it means"
+msgstr ""
+
+#: ../../../source/user_guide/fundamentals/public_api.rst:35
+msgid ""
+"``parameter_values.search(\"diffusivity\")``, then "
+"``parameter_values.get_info(name)``"
+msgstr ""
+
+#: ../../../source/user_guide/fundamentals/public_api.rst:36
+msgid ""
+":doc:`/source/examples/notebooks/getting_started/tutorial-4b-parameter-"
+"introspection`"
 msgstr ""
 
 #: ../../../source/user_guide/fundamentals/public_api.rst:37
-msgid "Experiments"
+msgid "Solve again with a new value, without rebuilding"
 msgstr ""
 
-#: ../../../source/user_guide/fundamentals/public_api.rst:39
+#: ../../../source/user_guide/fundamentals/public_api.rst:38
 msgid ""
-"An :class:`Experiment` object represents an experimental protocol that can "
-"be used to simulate the behaviour of a battery. The particular protocol can "
-"be provided as a Python string, or as a sequences of :class:`step.BaseStep` "
-"objects."
+"Set the parameter to ``\"[input]\"``, then ``sim.solve([0, 3600], "
+"inputs={\"Current function [A]\": 2})``"
+msgstr ""
+
+#: ../../../source/user_guide/fundamentals/public_api.rst:40
+msgid ":doc:`/source/examples/notebooks/performance/02-input-parameters`"
 msgstr ""
 
 #: ../../../source/user_guide/fundamentals/public_api.rst:43
-msgid "Solvers"
+msgid "Simulations and experiments"
 msgstr ""
 
-#: ../../../source/user_guide/fundamentals/public_api.rst:45
-msgid ""
-"The recommended solver in PyBaMM is the :class:`IDAKLUSolver`, a PyBaMM-"
-"specific wrapper around the Sundials suite of solvers. It is the default "
-"solver for all models and has many options that can be set to control its "
-"behaviour, see its documentation for more details."
-msgstr ""
-
-#: ../../../source/user_guide/fundamentals/public_api.rst:48
-msgid ""
-"When a model is solved, the solution is returned as a :class:`Solution` "
-"object."
-msgstr ""
-
-#: ../../../source/user_guide/fundamentals/public_api.rst:51
-msgid "Plotting"
+#: ../../../source/user_guide/fundamentals/public_api.rst:52
+msgid "Run a simulation"
 msgstr ""
 
 #: ../../../source/user_guide/fundamentals/public_api.rst:53
 msgid ""
-"A solution object can be plotted using the :meth:`Solution.plot` or :meth:"
-"`Simulation.plot` methods, which returns a :class:`QuickPlot` object. Note "
-"that the arguments to the plotting methods of both classes are the same as :"
-"class:`QuickPlot`."
+"``sim = pybamm.Simulation(model, parameter_values=parameter_values)``, then "
+"``sim.solve([0, 3600])``"
+msgstr ""
+
+#: ../../../source/user_guide/fundamentals/public_api.rst:55
+#: ../../../source/user_guide/fundamentals/public_api.rst:101
+msgid ""
+":doc:`/source/examples/notebooks/getting_started/tutorial-1-how-to-run-a-"
+"model`"
 msgstr ""
 
 #: ../../../source/user_guide/fundamentals/public_api.rst:56
+msgid "Run a cycling protocol"
+msgstr ""
+
+#: ../../../source/user_guide/fundamentals/public_api.rst:57
 msgid ""
-"Other plotting functions are the :func:`plot_voltage_components` and :func:"
-"`plot_summary_variables` functions, which correspond to the similarly named "
-"methods of the :class:`Solution` and :class:`Simulation` classes."
+"``pybamm.Experiment([\"Discharge at 1C until 3 V\", \"Rest for 1 hour\"])``, "
+"passed to the simulation as ``experiment=``"
 msgstr ""
 
 #: ../../../source/user_guide/fundamentals/public_api.rst:59
-msgid "Writing PyBaMM models"
+#: ../../../source/user_guide/fundamentals/public_api.rst:63
+msgid ""
+":doc:`/source/examples/notebooks/getting_started/tutorial-5-run-experiments`"
+msgstr ""
+
+#: ../../../source/user_guide/fundamentals/public_api.rst:60
+msgid "Run a drive cycle"
 msgstr ""
 
 #: ../../../source/user_guide/fundamentals/public_api.rst:61
 msgid ""
-"Each PyBaMM model, and the custom models written by users, are written as a "
-"set of expressions that describe the model. Each of the expressions is a "
-"subclass of the :class:`Symbol` class, which represents a mathematical "
-"expression."
+"``pybamm.step.current(data)``, where ``data`` has a column of times and one "
+"of currents"
 msgstr ""
 
-#: ../../../source/user_guide/fundamentals/public_api.rst:63
+#: ../../../source/user_guide/fundamentals/public_api.rst:64
+msgid "Start from a state of charge"
+msgstr ""
+
+#: ../../../source/user_guide/fundamentals/public_api.rst:65
+msgid "``sim.solve([0, 3600], initial_soc=0.5)``"
+msgstr ""
+
+#: ../../../source/user_guide/fundamentals/public_api.rst:66
 msgid ""
-"If you wish to create a custom model, you can use the :class:`BaseModel` "
-"class as a starting point."
+":doc:`/source/examples/notebooks/simulations_and_experiments/custom-"
+"experiments`"
 msgstr ""
 
 #: ../../../source/user_guide/fundamentals/public_api.rst:67
-msgid "Discretisation"
+msgid "Simulate hundreds of cycles"
+msgstr ""
+
+#: ../../../source/user_guide/fundamentals/public_api.rst:68
+msgid ""
+"An experiment repeated with ``* 500``; read ``solution.summary_variables``"
 msgstr ""
 
 #: ../../../source/user_guide/fundamentals/public_api.rst:69
 msgid ""
-"Each PyBaMM model contains continuous operators that must be discretised "
-"before they can be solved. This is done using a :class:`Discretisation` "
-"object, which takes a :class:`Mesh` object and a dictionary of :class:"
-"`SpatialMethod` objects."
+":doc:`/source/examples/notebooks/simulations_and_experiments/simulating-long-"
+"experiments`"
+msgstr ""
+
+#: ../../../source/user_guide/fundamentals/public_api.rst:70
+msgid "Run many simulations at once"
+msgstr ""
+
+#: ../../../source/user_guide/fundamentals/public_api.rst:71
+msgid ":class:`BatchStudy`"
 msgstr ""
 
 #: ../../../source/user_guide/fundamentals/public_api.rst:72
-msgid "Logging"
+msgid ":doc:`/source/examples/notebooks/batch_study`"
 msgstr ""
 
-#: ../../../source/user_guide/fundamentals/public_api.rst:74
+#: ../../../source/user_guide/fundamentals/public_api.rst:75
+msgid "Outputs"
+msgstr ""
+
+#: ../../../source/user_guide/fundamentals/public_api.rst:84
+msgid "Read a variable at given times"
+msgstr ""
+
+#: ../../../source/user_guide/fundamentals/public_api.rst:85
+msgid "``solution[\"Voltage [V]\"](t)``"
+msgstr ""
+
+#: ../../../source/user_guide/fundamentals/public_api.rst:86
+#: ../../../source/user_guide/fundamentals/public_api.rst:98
 msgid ""
-"PyBaMM uses the Python logging module to log messages at different levels of "
-"severity. Use the :func:`pybamm.set_logging_level` function to set the "
-"logging level for PyBaMM."
+":doc:`/source/examples/notebooks/getting_started/tutorial-6-managing-"
+"simulation-outputs`"
+msgstr ""
+
+#: ../../../source/user_guide/fundamentals/public_api.rst:87
+msgid "Find a variable by name"
+msgstr ""
+
+#: ../../../source/user_guide/fundamentals/public_api.rst:88
+msgid "``model.variables.search(\"voltage\")``"
+msgstr ""
+
+#: ../../../source/user_guide/fundamentals/public_api.rst:89
+#: ../../../source/user_guide/fundamentals/public_api.rst:92
+msgid ""
+":doc:`/source/examples/notebooks/getting_started/tutorial-3-basic-plotting`"
+msgstr ""
+
+#: ../../../source/user_guide/fundamentals/public_api.rst:90
+msgid "Plot the results"
+msgstr ""
+
+#: ../../../source/user_guide/fundamentals/public_api.rst:91
+msgid "``sim.plot()``, or ``sim.plot([\"Voltage [V]\", \"Current [A]\"])``"
+msgstr ""
+
+#: ../../../source/user_guide/fundamentals/public_api.rst:93
+msgid "Compare solutions"
+msgstr ""
+
+#: ../../../source/user_guide/fundamentals/public_api.rst:94
+msgid "``pybamm.dynamic_plot([solution_1, solution_2])``"
+msgstr ""
+
+#: ../../../source/user_guide/fundamentals/public_api.rst:96
+msgid "Save variables to a file"
+msgstr ""
+
+#: ../../../source/user_guide/fundamentals/public_api.rst:97
+msgid ""
+"``solution.save_data(\"out.csv\", [\"Time [s]\", \"Voltage [V]\"], "
+"to_format=\"csv\")``"
+msgstr ""
+
+#: ../../../source/user_guide/fundamentals/public_api.rst:99
+msgid "List the papers to cite"
+msgstr ""
+
+#: ../../../source/user_guide/fundamentals/public_api.rst:100
+msgid "``pybamm.print_citations()``"
+msgstr ""
+
+#: ../../../source/user_guide/fundamentals/public_api.rst:104
+msgid "Accuracy and speed"
+msgstr ""
+
+#: ../../../source/user_guide/fundamentals/public_api.rst:113
+msgid "Change the number of mesh points"
+msgstr ""
+
+#: ../../../source/user_guide/fundamentals/public_api.rst:114
+msgid ""
+"``var_pts = {**model.default_var_pts, \"x_n\": 40}``, then "
+"``pybamm.Simulation(model, var_pts=var_pts)``"
+msgstr ""
+
+#: ../../../source/user_guide/fundamentals/public_api.rst:116
+msgid ""
+":doc:`/source/examples/notebooks/getting_started/tutorial-9-changing-the-"
+"mesh`"
+msgstr ""
+
+#: ../../../source/user_guide/fundamentals/public_api.rst:117
+msgid "Change the solver tolerances"
+msgstr ""
+
+#: ../../../source/user_guide/fundamentals/public_api.rst:118
+msgid ""
+"``pybamm.Simulation(model, solver=pybamm.IDAKLUSolver(rtol=1e-6, "
+"atol=1e-8))``"
+msgstr ""
+
+#: ../../../source/user_guide/fundamentals/public_api.rst:119
+msgid ""
+":doc:`/source/examples/notebooks/getting_started/tutorial-8-solver-options`"
+msgstr ""
+
+#: ../../../source/user_guide/fundamentals/public_api.rst:120
+msgid "Make simulations faster"
+msgstr ""
+
+#: ../../../source/user_guide/fundamentals/public_api.rst:121
+msgid "Input parameters, fewer output points and only the variables you need"
+msgstr ""
+
+#: ../../../source/user_guide/fundamentals/public_api.rst:122
+msgid ":doc:`/source/examples/notebooks/performance/01-simulation-pipeline`"
+msgstr ""
+
+#: ../../../source/user_guide/fundamentals/public_api.rst:123
+msgid "See what the solver is doing"
+msgstr ""
+
+#: ../../../source/user_guide/fundamentals/public_api.rst:124
+msgid "``pybamm.set_logging_level(\"INFO\")``"
+msgstr ""
+
+#: ../../../source/user_guide/fundamentals/public_api.rst:125
+msgid ":doc:`/source/examples/notebooks/simulations_and_experiments/callbacks`"
 msgstr ""

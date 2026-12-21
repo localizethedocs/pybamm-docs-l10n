@@ -8,41 +8,14 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PyBaMM latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 10:57+0000\n"
+"POT-Creation-Date: 2026-12-21 18:32+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-
-#: ../../../source/examples/notebooks/performance/01-simulation-pipeline.ipynb:11
-msgid ""
-"<div class=\"admonition tip\">\n"
-"    <p class=\"admonition-title\">\n"
-"        Tip\n"
-"    </p>\n"
-"    <p>\n"
-"        An interactive online version of this notebook is available, which "
-"can be\n"
-"        accessed via\n"
-"        <a href=\"https://githubtocolab.com/pybamm-team/PyBaMM/blob/main/"
-"docs/source/examples/notebooks/performance/01-simulation-pipeline.ipynb\"\n"
-"        target=\"_blank\">\n"
-"        <img src=\"https://colab.research.google.com/assets/colab-badge."
-"svg\"\n"
-"        alt=\"Open this notebook in Google Colab\"/></a>\n"
-"    </p>\n"
-"        <hr>\n"
-"    <p>\n"
-"        Alternatively, you may\n"
-"        <a href=\"https://github.com/pybamm-team/PyBaMM/blob/main/docs/"
-"source/examples/notebooks/performance/01-simulation-pipeline.ipynb\"\n"
-"        target=\"_blank\" download>\n"
-"        download this notebook</a> and run it offline.\n"
-"    </p>\n"
-"</div>"
-msgstr ""
 
 #: ../../../source/examples/notebooks/performance/01-simulation-pipeline.ipynb:9
 msgid ""
@@ -68,88 +41,70 @@ msgstr ""
 
 #: ../../../source/examples/notebooks/performance/01-simulation-pipeline.ipynb:-1
 msgid ""
-"%pip install \"pybamm[plot,cite]\" -q    # install PyBaMM if it is not "
-"installed\n"
+"# Install PyBaMM if it is not installed\n"
+"%pip install \"pybamm[plot,cite]\" -q\n"
 "import numpy as np\n"
 "\n"
 "import pybamm"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/01-simulation-pipeline.ipynb:36
-msgid ""
-"<pre>\n"
-"Note: you may need to restart the kernel to use updated packages.\n"
-"</pre>"
-msgstr ""
-
-#: ../../../source/examples/notebooks/performance/01-simulation-pipeline.ipynb:42
-msgid ""
-"\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
-"Note: you may need to restart the kernel to use updated packages.\n"
-"\\end{sphinxVerbatim}"
-msgstr ""
-
-#: ../../../source/examples/notebooks/performance/01-simulation-pipeline.ipynb:49
-msgid "Note: you may need to restart the kernel to use updated packages."
-msgstr ""
-
-#: ../../../source/examples/notebooks/performance/01-simulation-pipeline.ipynb:61
+#: ../../../source/examples/notebooks/performance/01-simulation-pipeline.ipynb:38
 msgid "The PyBaMM Pipeline"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/01-simulation-pipeline.ipynb:63
+#: ../../../source/examples/notebooks/performance/01-simulation-pipeline.ipynb:40
 msgid ""
 "The PyBaMM pipeline is a series of steps that are taken to go from a model "
 "to a final solution. At the start of the pipeline, a pybamm model consists "
 "of a set of equations make up of symbols arranged in an `expression tree "
 "<https://docs.pybamm.org/en/stable/source/examples/notebooks/expression_tree/"
-"expression-tree.html>`__. Each symbol could be a parameter (``pybamm."
-"Parameter``), a variable (``pybamm.Variable``), a binary operator (``pybamm."
-"Addition``, ``pybamm.Multiplication``, etc.), or a unary operator (``pybamm."
-"Negate``, ``pybamm.Gradient``). You can see all the possible symbols in the "
-"API docs `here <https://docs.pybamm.org/en/stable/source/api/expression_tree/"
-"index.html>`__. The pipeline is a series of steps that first transforms this "
-"expression tree into a form that can be solved by a numerical solver, and "
-"then solves the equations to get the solution."
+"expression-tree.html>`__. Each symbol could be a parameter "
+"(``pybamm.Parameter``), a variable (``pybamm.Variable``), a binary operator "
+"(``pybamm.Addition``, ``pybamm.Multiplication``, etc.), or a unary operator "
+"(``pybamm.Negate``, ``pybamm.Gradient``). You can see all the possible "
+"symbols in the API docs `here <https://docs.pybamm.org/en/stable/source/api/"
+"expression_tree/index.html>`__. The pipeline is a series of steps that first "
+"transforms this expression tree into a form that can be solved by a "
+"numerical solver, and then solves the equations to get the solution."
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/01-simulation-pipeline.ipynb:66
+#: ../../../source/examples/notebooks/performance/01-simulation-pipeline.ipynb:43
 msgid "The pipeline is as follows:"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/01-simulation-pipeline.ipynb:68
+#: ../../../source/examples/notebooks/performance/01-simulation-pipeline.ipynb:45
 msgid ""
 "**Parameter replacement** - The first step of the pipeline is performed by "
-"the ```pybamm.ParameterValues`` <https://docs.pybamm.org/en/stable/source/"
-"api/parameters/parameter_values.html#pybamm.ParameterValues>`__ class, which "
-"(a) replaces all ``pybamm.Parameter`` symbols with their corresponding "
-"values (e.g. using ``pybamm.Scalar``), and (b) replaces all ``pybamm."
-"FunctionParameter`` symbols with either a ``pybamm.Scalar``, ``pybamm."
-"Interpolant``, or ``pybamm.Function`` object."
+"the `pybamm.ParameterValues <https://docs.pybamm.org/en/stable/source/api/"
+"parameters/parameter_values.html#pybamm.ParameterValues>`__ class, which (a) "
+"replaces all ``pybamm.Parameter`` symbols with their corresponding values "
+"(e.g. using ``pybamm.Scalar``), and (b) replaces all "
+"``pybamm.FunctionParameter`` symbols with either a ``pybamm.Scalar``, "
+"``pybamm.Interpolant``, or ``pybamm.Function`` object."
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/01-simulation-pipeline.ipynb:69
+#: ../../../source/examples/notebooks/performance/01-simulation-pipeline.ipynb:46
 msgid ""
 "**Discretisation** - The next step is to discretise the model equations. "
-"This is done by the ```pybamm.Discretisation`` <https://docs.pybamm.org/en/"
+"This is done by the `pybamm.Discretisation <https://docs.pybamm.org/en/"
 "stable/source/api/spatial_methods/discretisation.html>`__ class, which "
-"replaces all the symbols representing spatial derivatives (e.g. ``pybamm."
-"Gradient``) with a matrix that can be used to solve the equations "
+"replaces all the symbols representing spatial derivatives (e.g. "
+"``pybamm.Gradient``) with a matrix that can be used to solve the equations "
 "numerically."
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/01-simulation-pipeline.ipynb:70
+#: ../../../source/examples/notebooks/performance/01-simulation-pipeline.ipynb:47
 msgid ""
 "**Solver setup** - The next step is to set up the numerical solver. This is "
-"done by the ```pybamm.BaseSolver`` <https://docs.pybamm.org/en/stable/source/"
-"api/solvers/base_solver.html#pybamm.BaseSolver>`__ class, which transforms "
-"the expression trees into a form that can be evaluated by the numerical "
-"solver. PyBaMM has a few different forms that can be used, but generally, "
-"this means that each expression tree is transformed into a CasADi function "
-"that can be evaluated at a given time and state."
+"done by the `pybamm.BaseSolver <https://docs.pybamm.org/en/stable/source/api/"
+"solvers/base_solver.html#pybamm.BaseSolver>`__ class, which transforms the "
+"expression trees into a form that can be evaluated by the numerical solver. "
+"PyBaMM has a few different forms that can be used, but generally, this means "
+"that each expression tree is transformed into a CasADi function that can be "
+"evaluated at a given time and state."
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/01-simulation-pipeline.ipynb:71
+#: ../../../source/examples/notebooks/performance/01-simulation-pipeline.ipynb:48
 msgid ""
 "**Solver solve** - The next step is to solve the equations. This is done by "
 "the numerical solver, which in most cases is one of the solvers provided by "
@@ -158,30 +113,31 @@ msgid ""
 "step and uses them to solve the equations numerically."
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/01-simulation-pipeline.ipynb:72
+#: ../../../source/examples/notebooks/performance/01-simulation-pipeline.ipynb:49
 msgid ""
 "**Post-processing** - The output of the previous step is the solution to the "
 "equations at a set of time points. The final step is to post-process this "
-"solution to get the variables of interest. This is done by the ```pybamm."
-"Solution`` <https://docs.pybamm.org/en/stable/source/api/solvers/solution."
-"html>`__ and ```pybamm.ParameterValues`` <https://docs.pybamm.org/en/stable/"
-"source/api/parameters/parameter_values.html#pybamm.ParameterValues>`__ "
-"classes, which take the solution and the parameter values and return the "
-"variables of interest interpolated at the desired time points."
+"solution to get the variables of interest. This is done by the "
+"`pybamm.Solution <https://docs.pybamm.org/en/stable/source/api/solvers/"
+"solution.html>`__ and `pybamm.ParameterValues <https://docs.pybamm.org/en/"
+"stable/source/api/parameters/"
+"parameter_values.html#pybamm.ParameterValues>`__ classes, which take the "
+"solution and the parameter values and return the variables of interest "
+"interpolated at the desired time points."
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/01-simulation-pipeline.ipynb:75
+#: ../../../source/examples/notebooks/performance/01-simulation-pipeline.ipynb:52
 msgid ""
 "For every simulation you run with PyBaMM, these steps are always performed "
 "in order to generate each solution, even if they are hidden from you by "
-"various convenience classes like ```pybamm.Simulation`` <https://docs.pybamm."
-"org/en/stable/source/api/simulation/simulation.html>`__ . Understanding the "
+"various convenience classes like `pybamm.Simulation <https://docs.pybamm.org/"
+"en/stable/source/api/simulation/simulation.html>`__ . Understanding the "
 "pipeline is important because it can help you identify where the performance "
 "bottlenecks are in your simulations, and how you can optimise them to get "
 "the best performance."
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/01-simulation-pipeline.ipynb:77
+#: ../../../source/examples/notebooks/performance/01-simulation-pipeline.ipynb:54
 msgid ""
 "Below is a simple example that demonstrates the different parts of the "
 "pipeline, using the DFN model. While you probably have seen something "
@@ -207,8 +163,8 @@ msgid ""
 "parameter_values.process_geometry(geometry)\n"
 "\n"
 "# Step 2: Discretisation\n"
-"mesh = pybamm.Mesh(geometry, model.default_submesh_types, model."
-"default_var_pts)\n"
+"mesh = pybamm.Mesh(geometry, model.default_submesh_types, "
+"model.default_var_pts)\n"
 "disc = pybamm.Discretisation(mesh, model.default_spatial_methods)\n"
 "disc.process_model(model)\n"
 "\n"
@@ -221,8 +177,8 @@ msgid ""
 "solver = pybamm.IDAKLUSolver()\n"
 "solver.set_up(model)\n"
 "solver._model_set_up.update(\n"
-"    {model: {\"initial conditions\": model."
-"concatenated_initial_conditions}}\n"
+"    {model: {\"initial conditions\": "
+"model.concatenated_initial_conditions}}\n"
 ")\n"
 "\n"
 "# Step 4: Solver solve\n"
@@ -241,7 +197,7 @@ msgid ""
 "plt.show()"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/01-simulation-pipeline.ipynb:143
+#: ../../../source/examples/notebooks/performance/01-simulation-pipeline.ipynb:120
 msgid ""
 "Now we'll instrument this script to time each part of the pipeline, using "
 "the high-resolution timer provided by the ``time`` module in Python. This "
@@ -272,8 +228,8 @@ msgid ""
 "\n"
 "# Step 2: Discretisation\n"
 "start = time.perf_counter()\n"
-"mesh = pybamm.Mesh(geometry, model.default_submesh_types, model."
-"default_var_pts)\n"
+"mesh = pybamm.Mesh(geometry, model.default_submesh_types, "
+"model.default_var_pts)\n"
 "disc = pybamm.Discretisation(mesh, model.default_spatial_methods)\n"
 "disc.process_model(model)\n"
 "end = time.perf_counter()\n"
@@ -284,8 +240,8 @@ msgid ""
 "solver = pybamm.IDAKLUSolver()\n"
 "solver.set_up(model)\n"
 "solver._model_set_up.update(\n"
-"    {model: {\"initial conditions\": model."
-"concatenated_initial_conditions}}\n"
+"    {model: {\"initial conditions\": "
+"model.concatenated_initial_conditions}}\n"
 ")\n"
 "end = time.perf_counter()\n"
 "print(f\"Solver setup took {end - start:.3f} seconds\")\n"
@@ -306,7 +262,7 @@ msgid ""
 "print(f\"Total time taken: {total_end - total_start:.3f} seconds\")"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/01-simulation-pipeline.ipynb:210
+#: ../../../source/examples/notebooks/performance/01-simulation-pipeline.ipynb:187
 msgid ""
 "<pre>\n"
 "Parameter replacement took 0.073 seconds\n"
@@ -318,7 +274,7 @@ msgid ""
 "</pre>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/01-simulation-pipeline.ipynb:221
+#: ../../../source/examples/notebooks/performance/01-simulation-pipeline.ipynb:198
 msgid ""
 "\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
 "Parameter replacement took 0.073 seconds\n"
@@ -330,7 +286,7 @@ msgid ""
 "\\end{sphinxVerbatim}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/01-simulation-pipeline.ipynb:233
+#: ../../../source/examples/notebooks/performance/01-simulation-pipeline.ipynb:210
 msgid ""
 "Parameter replacement took 0.073 seconds\n"
 "Discretisation took 0.238 seconds\n"
@@ -340,7 +296,7 @@ msgid ""
 "Total time taken: 0.418 seconds"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/01-simulation-pipeline.ipynb:249
+#: ../../../source/examples/notebooks/performance/01-simulation-pipeline.ipynb:226
 msgid ""
 "From this output, we can see that the actual time taken to solve the "
 "equations is only a small percentage (less than 10%) of the total time taken "
@@ -356,7 +312,7 @@ msgid ""
 "simulations with the same model and/or discretisation."
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/01-simulation-pipeline.ipynb:252
+#: ../../../source/examples/notebooks/performance/01-simulation-pipeline.ipynb:229
 msgid ""
 "Note you can also use the logging features in PyBaMM to automatically print "
 "out the time taken for the solver setup and solve time. This can be done by "
@@ -382,8 +338,8 @@ msgid ""
 "\n"
 "# Step 2: Discretisation\n"
 "var = pybamm.standard_spatial_vars\n"
-"mesh = pybamm.Mesh(geometry, model.default_submesh_types, model."
-"default_var_pts)\n"
+"mesh = pybamm.Mesh(geometry, model.default_submesh_types, "
+"model.default_var_pts)\n"
 "disc = pybamm.Discretisation(mesh, model.default_spatial_methods)\n"
 "disc.process_model(model)\n"
 "\n"
@@ -399,7 +355,7 @@ msgid ""
 "pybamm.set_logging_level(\"WARNING\")"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/01-simulation-pipeline.ipynb:300
+#: ../../../source/examples/notebooks/performance/01-simulation-pipeline.ipynb:277
 msgid ""
 "<pre>\n"
 "2025-01-07 17:32:33.236 - [INFO] base_model._build_model(829): Start "
@@ -429,7 +385,7 @@ msgid ""
 "</pre>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/01-simulation-pipeline.ipynb:316
+#: ../../../source/examples/notebooks/performance/01-simulation-pipeline.ipynb:293
 msgid ""
 "\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
 "2025-01-07 17:32:33.236 - [INFO] base\\_model.\\_build\\_model(829): Start "
@@ -459,7 +415,7 @@ msgid ""
 "\\end{sphinxVerbatim}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/01-simulation-pipeline.ipynb:333
+#: ../../../source/examples/notebooks/performance/01-simulation-pipeline.ipynb:310
 msgid ""
 "2025-01-07 17:32:33.236 - [INFO] base_model._build_model(829): Start "
 "building Doyle-Fuller-Newman model\n"
@@ -487,11 +443,11 @@ msgid ""
 "time: 104.899 ms"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/01-simulation-pipeline.ipynb:355
+#: ../../../source/examples/notebooks/performance/01-simulation-pipeline.ipynb:332
 msgid "The Simulation Class"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/01-simulation-pipeline.ipynb:357
+#: ../../../source/examples/notebooks/performance/01-simulation-pipeline.ipynb:334
 msgid ""
 "The ``pybamm.Simulation`` class is a convenience class that wraps up the "
 "entire pipeline into a single class that can be used to setup the model "
@@ -504,7 +460,7 @@ msgid ""
 "individual steps of the pipeline."
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/01-simulation-pipeline.ipynb:360
+#: ../../../source/examples/notebooks/performance/01-simulation-pipeline.ipynb:337
 msgid ""
 "Lets see how we can use the ``pybamm.Simulation`` class to run the same "
 "simulation as above:"
@@ -537,7 +493,7 @@ msgid ""
 "plt.show()"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/01-simulation-pipeline.ipynb:407
+#: ../../../source/examples/notebooks/performance/01-simulation-pipeline.ipynb:384
 msgid ""
 "Once again we can instrument this script to time the different parts. In "
 "this case, the entire pipeline is performed during the ``solve`` call, but "
@@ -584,7 +540,7 @@ msgid ""
 "print(f\"Post-processing took {end - start:.3f} seconds\")"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/01-simulation-pipeline.ipynb:456
+#: ../../../source/examples/notebooks/performance/01-simulation-pipeline.ipynb:433
 msgid ""
 "<pre>\n"
 "First solve took 0.411 seconds\n"
@@ -594,7 +550,7 @@ msgid ""
 "</pre>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/01-simulation-pipeline.ipynb:465
+#: ../../../source/examples/notebooks/performance/01-simulation-pipeline.ipynb:442
 msgid ""
 "\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
 "First solve took 0.411 seconds\n"
@@ -604,7 +560,7 @@ msgid ""
 "\\end{sphinxVerbatim}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/01-simulation-pipeline.ipynb:475
+#: ../../../source/examples/notebooks/performance/01-simulation-pipeline.ipynb:452
 msgid ""
 "First solve took 0.411 seconds\n"
 "Second solve took 0.026 seconds\n"
@@ -612,7 +568,7 @@ msgid ""
 "Post-processing took 0.002 seconds"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/01-simulation-pipeline.ipynb:489
+#: ../../../source/examples/notebooks/performance/01-simulation-pipeline.ipynb:466
 msgid ""
 "From this output you can see that the first call to ``solve`` takes roughly "
 "the same amount of time as the entire pipeline, but subsequent calls to "
@@ -620,11 +576,11 @@ msgid ""
 "already been performed."
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/01-simulation-pipeline.ipynb:492
+#: ../../../source/examples/notebooks/performance/01-simulation-pipeline.ipynb:469
 msgid "Conclusion"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/01-simulation-pipeline.ipynb:494
+#: ../../../source/examples/notebooks/performance/01-simulation-pipeline.ipynb:471
 msgid ""
 "The main takeaway from this is that the simulation object is a heavy object "
 "that caches many of the intermediate steps of the pipeline, so if you are "

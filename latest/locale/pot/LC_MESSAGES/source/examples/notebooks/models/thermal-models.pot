@@ -8,41 +8,14 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PyBaMM latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 10:57+0000\n"
+"POT-Creation-Date: 2026-12-21 18:32+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:11
-msgid ""
-"<div class=\"admonition tip\">\n"
-"    <p class=\"admonition-title\">\n"
-"        Tip\n"
-"    </p>\n"
-"    <p>\n"
-"        An interactive online version of this notebook is available, which "
-"can be\n"
-"        accessed via\n"
-"        <a href=\"https://githubtocolab.com/pybamm-team/PyBaMM/blob/main/"
-"docs/source/examples/notebooks/models/thermal-models.ipynb\"\n"
-"        target=\"_blank\">\n"
-"        <img src=\"https://colab.research.google.com/assets/colab-badge."
-"svg\"\n"
-"        alt=\"Open this notebook in Google Colab\"/></a>\n"
-"    </p>\n"
-"        <hr>\n"
-"    <p>\n"
-"        Alternatively, you may\n"
-"        <a href=\"https://github.com/pybamm-team/PyBaMM/blob/main/docs/"
-"source/examples/notebooks/models/thermal-models.ipynb\"\n"
-"        target=\"_blank\" download>\n"
-"        download this notebook</a> and run it offline.\n"
-"    </p>\n"
-"</div>"
-msgstr ""
 
 #: ../../../source/examples/notebooks/models/thermal-models.ipynb:9
 msgid "Thermal models"
@@ -76,64 +49,46 @@ msgstr ""
 
 #: ../../../source/examples/notebooks/models/thermal-models.ipynb:-1
 msgid ""
-"%pip install \"pybamm[plot,cite]\" -q    # install PyBaMM if it is not "
-"installed\n"
+"# Install PyBaMM if it is not installed\n"
+"%pip install \"pybamm[plot,cite]\" -q\n"
 "import pybamm"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:36
-msgid ""
-"<pre>\n"
-"Note: you may need to restart the kernel to use updated packages.\n"
-"</pre>"
-msgstr ""
-
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:42
-msgid ""
-"\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
-"Note: you may need to restart the kernel to use updated packages.\n"
-"\\end{sphinxVerbatim}"
-msgstr ""
-
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:49
-msgid "Note: you may need to restart the kernel to use updated packages."
-msgstr ""
-
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:61
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:38
 msgid "Lumped model"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:63
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:40
 msgid ""
 "The lumped thermal model solves the following ordinary differential equation "
 "for the average temperature, given here in dimensional terms,"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:65
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:42
 msgid ""
 "\\rho_{eff} \\frac{\\partial T}{\\partial t} = \\bar{Q} - \\frac{hA}{V}(T-"
 "T_{\\infty}),"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:70
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:47
 msgid ""
 "where :math:`\\rho_{eff}` is effective volumetric heat capacity, :math:`T` "
 "is the temperature, :math:`t` is time, :math:`\\bar{Q}` is the averaged heat "
 "source term, :math:`h` is the heat transfer coefficient, :math:`A` is the "
-"surface area (available for cooling), :math:`V` is the cell volume, and :"
-"math:`T_{\\infty}` is the ambient temperature. An initial temperature :math:"
-"`T_0` must be prescribed."
+"surface area (available for cooling), :math:`V` is the cell volume, "
+"and :math:`T_{\\infty}` is the ambient temperature. An initial "
+"temperature :math:`T_0` must be prescribed."
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:72
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:49
 msgid "The effective volumetric heat capacity is computed as"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:74
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:51
 msgid "\\rho_{eff} = \\frac{\\sum_k \\rho_k c_{p,k} L_k}{\\sum_k L_k},"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:79
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:56
 msgid ""
 "where :math:`\\rho_k` is the density, :math:`c_{p,k}` is the specific heat, "
 "and :math:`L_k` is the thickness of each component. The subscript :math:`k "
@@ -142,7 +97,7 @@ msgid ""
 "positive current collector."
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:81
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:58
 msgid ""
 "The heat source term accounts for Ohmic heating :math:`Q_{Ohm,k}` due to "
 "resistance in the solid and electrolyte, irreverisble heating due to "
@@ -151,22 +106,22 @@ msgid ""
 "contact resistance :math:`Q_{cr}`:"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:83
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:60
 msgid "Q = Q_{Ohm,k}+Q_{rxn,k}+Q_{rev,k}+Q_{cr},"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:88
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:65
 msgid "with"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:90
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:67
 msgid ""
 "Q_{Ohm,k} = -i_k \\nabla \\phi_k, \\quad Q_{rxn,k} = a_k j_k \\eta_k, \\quad "
 "Q_{rev,k} = a_k j_k T_k \\frac{\\partial U}{\\partial T} \\bigg|"
 "_{T=T_{\\infty}}, Q_{cr} = \\frac{R_{cr}}{V_{cell}}i_k^2."
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:95
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:72
 msgid ""
 "Here :math:`i_k` is the current, :math:`\\phi_k` the potential, :math:`a_k` "
 "the surface area to volume ratio, :math:`j_k` the interfacial current "
@@ -174,62 +129,62 @@ msgid ""
 "potential, :math:`R_{cr}` is the \"Contact resistance [Ohm]\" (which "
 "represents any additional series resistance not already captured by the "
 "electrochemical model, e.g. contact resistances between layers, and tab, "
-"weld and lead resistances, not only the contact resistance), and :math:"
-"`V_{cell}` is the total cell volume. The averaged heat source term :math:"
-"`\\bar{Q}` is computed by taking the volume-average of :math:`Q`."
+"weld and lead resistances, not only the contact resistance), "
+"and :math:`V_{cell}` is the total cell volume. The averaged heat source "
+"term :math:`\\bar{Q}` is computed by taking the volume-average of :math:`Q`."
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:107
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:84
 msgid ""
 "When using the option ``{\"cell geometry\": \"arbitrary\"}`` the relevant "
 "parameters to specify the cooling conditions are:"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:109
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:86
 msgid "\"Total heat transfer coefficient [W.m-2.K-1]\""
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:110
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:87
 msgid "\"Cell cooling surface area [m2]\""
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:111
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:88
 msgid "\"Cell volume [m3]\""
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:113
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:90
 msgid ""
-"which correspond directly to the parameters :math:`h`, :math:`A` and :math:"
-"`V` in the governing equation."
+"which correspond directly to the parameters :math:`h`, :math:`A` "
+"and :math:`V` in the governing equation."
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:115
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:92
 msgid ""
-"When using the option ``{\"cell geometry\": \"pouch\"}`` the parameter :math:"
-"`A` and :math:`V` are computed automatically from the pouch dimensions, "
-"assuming a single-layer pouch cell, i.e. :math:`A` is the total surface area "
-"of a single-layer pouch cell and :math:`V` is the volume. The parameter :"
-"math:`h` is still set by the \"Total heat transfer coefficient [W.m-2.K-1]\" "
-"parameter."
+"When using the option ``{\"cell geometry\": \"pouch\"}`` the "
+"parameter :math:`A` and :math:`V` are computed automatically from the pouch "
+"dimensions, assuming a single-layer pouch cell, i.e. :math:`A` is the total "
+"surface area of a single-layer pouch cell and :math:`V` is the volume. The "
+"parameter :math:`h` is still set by the \"Total heat transfer coefficient "
+"[W.m-2.K-1]\" parameter."
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:117
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:94
 msgid ""
 "When using the option ``{\"contact resistance\": \"true\"}`` the parameter "
-"\"Contact resistance [Ohm]\" must be specified. This adds a voltage drop :"
-"math:`R_{cr} I` to the terminal voltage and the corresponding Ohmic heating :"
-"math:`Q_{cr}` to the thermal model, where :math:`R_{cr}` corresponds to "
-"\"Contact resistance [Ohm]\" and \"Cell volume [m3]\" is :math:`V_{cell}` "
-"within the governing equation. Despite the name, \"Contact resistance "
-"[Ohm]\" represents any additional series resistance not already captured by "
-"the electrochemical model (e.g. contact resistances between layers, and tab, "
-"weld and lead resistances), not only the contact resistance. The parameter "
-"may be a constant or a function of the volume-averaged cell temperature (a "
-"scalar), and works with all thermal options. The default option is "
-"``{\"contact resistance\": \"false\"}``."
+"\"Contact resistance [Ohm]\" must be specified. This adds a voltage "
+"drop :math:`R_{cr} I` to the terminal voltage and the corresponding Ohmic "
+"heating :math:`Q_{cr}` to the thermal model, where :math:`R_{cr}` "
+"corresponds to \"Contact resistance [Ohm]\" and \"Cell volume [m3]\" "
+"is :math:`V_{cell}` within the governing equation. Despite the name, "
+"\"Contact resistance [Ohm]\" represents any additional series resistance not "
+"already captured by the electrochemical model (e.g. contact resistances "
+"between layers, and tab, weld and lead resistances), not only the contact "
+"resistance. The parameter may be a constant or a function of the volume-"
+"averaged cell temperature (a scalar), and works with all thermal options. "
+"The default option is ``{\"contact resistance\": \"false\"}``."
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:120
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:97
 msgid "The lumped thermal option can be selected as follows"
 msgstr ""
 
@@ -246,7 +201,7 @@ msgid ""
 "pouch_lumped_model = pybamm.lithium_ion.DFN(options)"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:145
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:122
 msgid ""
 "If no cell geometry is specified, the \"arbitrary\" cell geometry is used by "
 "default"
@@ -263,25 +218,25 @@ msgid ""
 "print(\"Cell geometry:\", model.options[\"cell geometry\"])"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:168
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:145
 msgid ""
 "<pre>\n"
 "Cell geometry: arbitrary\n"
 "</pre>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:174
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:151
 msgid ""
 "\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
 "Cell geometry: arbitrary\n"
 "\\end{sphinxVerbatim}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:181
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:158
 msgid "Cell geometry: arbitrary"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:192
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:169
 msgid "The contact resistance option can be turned on via the following"
 msgstr ""
 
@@ -295,7 +250,7 @@ msgid ""
 "model = pybamm.lithium_ion.DFN(options)"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:214
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:191
 msgid ""
 "The default option for the lumped model does not include contact resistance."
 msgstr ""
@@ -311,33 +266,33 @@ msgid ""
 "print(\"contact resistance:\", model.options[\"contact resistance\"])"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:237
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:214
 msgid ""
 "<pre>\n"
 "contact resistance: false\n"
 "</pre>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:243
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:220
 msgid ""
 "\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
 "contact resistance: false\n"
 "\\end{sphinxVerbatim}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:250
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:227
 msgid "contact resistance: false"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:262
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:239
 msgid "Pouch cell models"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:274
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:251
 msgid "1D (through-cell) model"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:276
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:253
 msgid ""
 "The 1D model solves for :math:`T(x,t)`, capturing variations through the "
 "thickness of the cell, but ignoring variations in the other dimensions. The "
@@ -345,36 +300,36 @@ msgid ""
 "given here in dimensional terms"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:278
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:255
 msgid ""
 "\\rho_k c_{p,k} \\frac{\\partial T}{\\partial t} = \\lambda_k \\nabla^2 T + "
 "Q(x,t) - Q_{cool}(x,t)\n"
 "\n"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:280
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:257
 msgid "with boundary conditions"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:282
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:259
 msgid ""
 "-\\lambda_{cn} \\frac{\\partial T}{\\partial x}\\bigg|_{x=0} = h_{cn}"
-"(T_{\\infty} - T) \\quad -\\lambda_{cp} \\frac{\\partial T}{\\partial "
-"x}\\bigg|_{x=1} = h_{cp}(T-T_{\\infty}),\n"
+"(T_{\\infty} - T) \\quad -\\lambda_{cp} \\frac{\\partial T}{\\partial x}"
+"\\bigg|_{x=1} = h_{cp}(T-T_{\\infty}),\n"
 "\n"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:284
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:261
 msgid "and initial condition"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:286
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:263
 msgid ""
 "T\\big|_{t=0} = T_0.\n"
 "\n"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:288
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:265
 msgid ""
 "Here :math:`\\lambda_k` is the thermal conductivity of component :math:`k`, "
 "and the heat transfer coefficients :math:`h_{cn}` and :math:`h_{cp}` "
@@ -382,23 +337,23 @@ msgid ""
 "the negative current collector, heat transfer at the large surface of the "
 "pouch on the side of the positive current collector, respectively. The heat "
 "source term :math:`Q` is as described in the section on lumped models. The "
-"term :math:`Q_cool` accounts for additional heat losses due to heat transfer "
-"at the sides of the pouch, as well as the tabs. This term is computed "
-"automatically by PyBaMM based on the cell geometry and heat transfer "
-"coefficients on the edges and tabs of the cell."
+"term :math:`Q_{cool}` accounts for additional heat losses due to heat "
+"transfer at the sides of the pouch, as well as the tabs. This term is "
+"computed automatically by PyBaMM based on the cell geometry and heat "
+"transfer coefficients on the edges and tabs of the cell."
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:291
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:357
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:268
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:334
 msgid ""
 "The relevant heat transfer parameters are: \"Negative current collector "
 "surface heat transfer coefficient [W.m-2.K-1]\" \"Positive current collector "
 "surface heat transfer coefficient [W.m-2.K-1]\" \"Negative tab heat transfer "
-"coefficient [W.m-2.K-1]\" \"Positive tab heat transfer coefficient [W.m-2."
-"K-1]\" \"Edge heat transfer coefficient [W.m-2.K-1]\""
+"coefficient [W.m-2.K-1]\" \"Positive tab heat transfer coefficient "
+"[W.m-2.K-1]\" \"Edge heat transfer coefficient [W.m-2.K-1]\""
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:293
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:270
 msgid ""
 "The 1D model is termed \"x-full\" (since it fully accounts for variation in "
 "the x direction) and can be selected as follows"
@@ -414,11 +369,11 @@ msgid ""
 "model = pybamm.lithium_ion.DFN(options)"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:316
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:293
 msgid "Higher dimensional pouch cell models"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:318
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:295
 msgid ""
 "These pouch cell thermal models ignore any variation in temperature through "
 "the thickness of the cell (x direction), and solve for :math:`T(y,z,t)`. It "
@@ -427,70 +382,69 @@ msgid ""
 "dimensional terms,"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:320
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:297
 msgid ""
 "\\rho_{eff} \\frac{\\partial T}{\\partial t} = \\lambda_{eff} "
 "\\nabla_\\perp^2T + \\bar{Q} - \\frac{(h_{cn}+h_{cp})A}{V}(T-T_{\\infty}),"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:325
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:302
 msgid "along with boundary conditions"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:327
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:304
 msgid ""
 "-\\lambda_{eff} \\nabla_\\perp T \\cdot \\boldsymbol{n} = \\frac{L_{cn}"
 "h_{cn} + (L_n+L_s+L_p+L_{cp})h_{edge}}{L_{cn}+L_n+L_s+L_p+L_{cp}}(T-"
 "T_\\infty),"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:332
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:309
 msgid "at the negative tab,"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:334
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:311
 msgid ""
-"-\\lambda_{eff} \\nabla_\\perp T \\cdot \\boldsymbol{n} = "
-"\\frac{(L_{cn}+L_n+L_s+L_p)h_{edge}+L_{cp}h_{cp}}{L_{cn}+L_n+L_s+L_p+L_{cp}}"
-"(T-T_\\infty),"
+"-\\lambda_{eff} \\nabla_\\perp T \\cdot \\boldsymbol{n} = \\frac{(L_{cn}"
+"+L_n+L_s+L_p)h_{edge}+L_{cp}h_{cp}}{L_{cn}+L_n+L_s+L_p+L_{cp}}(T-T_\\infty),"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:339
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:316
 msgid "at the positive tab, and"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:341
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:318
 msgid ""
 "-\\lambda_{eff} \\nabla_\\perp T \\cdot \\boldsymbol{n} = h_{edge}(T-"
 "T_\\infty),"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:346
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:323
 msgid ""
 "elsewhere. Again, an initial temperature :math:`T_0` must be prescribed."
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:348
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:325
 msgid ""
-"Here the heat source term is averaged in the x direction so that :math:"
-"`\\bar{Q}=\\bar{Q}(y,z)`. The parameter :math:`\\lambda_{eff}` is the "
-"effective thermal conductivity, computed as"
+"Here the heat source term is averaged in the x direction so "
+"that :math:`\\bar{Q}=\\bar{Q}(y,z)`. The parameter :math:`\\lambda_{eff}` is "
+"the effective thermal conductivity, computed as"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:350
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:327
 msgid "\\lambda_{eff} = \\frac{\\sum_k \\lambda_k L_k}{\\sum_k L_k}."
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:355
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:332
 msgid ""
-"The heat transfer coefficients :math:`h_{cn}`, :math:`h_{cp}` and :math:"
-"`h_{egde}` correspond to heat transfer at the large surface of the pouch on "
-"the side of the negative current collector, heat transfer at the large "
-"surface of the pouch on the side of the positive current collector, and heat "
-"transfer at the remaining, respectively."
+"The heat transfer coefficients :math:`h_{cn}`, :math:`h_{cp}` "
+"and :math:`h_{egde}` correspond to heat transfer at the large surface of the "
+"pouch on the side of the negative current collector, heat transfer at the "
+"large surface of the pouch on the side of the positive current collector, "
+"and heat transfer at the remaining, respectively."
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:359
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:336
 msgid "The \"2+1D\" model can be selected as follows"
 msgstr ""
 
@@ -508,11 +462,11 @@ msgid ""
 "model = pybamm.lithium_ion.DFN(options)"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:386
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:363
 msgid "Model usage"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:397
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:374
 msgid ""
 "Here we compare the \"full\" one-dimensional model with the lumped model for "
 "a pouch cell. We first set up our models, passing the relevant options, and "
@@ -535,7 +489,7 @@ msgid ""
 "models = [full_thermal_model, lumped_thermal_model]"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:424
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:401
 msgid "We then pick our parameter set"
 msgstr ""
 
@@ -547,7 +501,7 @@ msgstr ""
 msgid "parameter_values = pybamm.ParameterValues(\"Marquis2019\")"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:445
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:422
 msgid ""
 "For the \"full\" model we use a heat transfer coefficient of :math:`5\\,  "
 "\\text{Wm}^{-2}\\text{K}^{-1}` on the large surfaces of the pouch and zero "
@@ -574,10 +528,10 @@ msgid ""
 ")"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:477
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:454
 msgid ""
-"For the lumped model we set the \"Total heat transfer coefficient [W.m-2."
-"K-1]\" parameter as well as the \"Cell cooling surface area [m2]\" "
+"For the lumped model we set the \"Total heat transfer coefficient "
+"[W.m-2.K-1]\" parameter as well as the \"Cell cooling surface area [m2]\" "
 "parameter. Since the \"full\" model only accounts for cooling from the large "
 "surfaces of the pouch, we set the \"Surface area for cooling\" parameter to "
 "the area of the large surfaces of the pouch, and the total heat transfer "
@@ -601,7 +555,7 @@ msgid ""
 ")"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:505
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:482
 msgid ""
 "Let's run simulations with both options and compare the results. For "
 "demonstration purposes we'll increase the current to amplify the thermal "
@@ -644,15 +598,15 @@ msgid ""
 ")"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:555
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:532
 msgid ""
 "<script type=\"application/vnd.jupyter.widget-view+json\">{\"model_id\": "
 "\"b29f3527b0cb47b888bf748ff800f359\", \"version_major\": 2, "
 "\"version_minor\": 0}</script>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:566
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:603
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:543
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:580
 msgid ""
 "<pre>\n"
 "interactive(children=(FloatSlider(value=0.0, description=&#39;t&#39;, "
@@ -660,8 +614,8 @@ msgid ""
 "</pre>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:572
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:609
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:549
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:586
 msgid ""
 "\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
 "interactive(children=(FloatSlider(value=0.0, description='t', "
@@ -669,39 +623,39 @@ msgid ""
 "\\end{sphinxVerbatim}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:579
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:616
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:556
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:593
 msgid ""
 "interactive(children=(FloatSlider(value=0.0, description='t', "
 "max=1154.7660708378553, step=11.547660708378553)…"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:592
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:569
 msgid ""
 "<script type=\"application/vnd.jupyter.widget-view+json\">{\"model_id\": "
 "\"7de290974a0c4649b7edddae4562bf90\", \"version_major\": 2, "
 "\"version_minor\": 0}</script>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:628
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:605
 msgid ""
 "<pre>\n"
 "&lt;pybamm.plotting.quick_plot.QuickPlot at 0x17f501e90&gt;\n"
 "</pre>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:634
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:611
 msgid ""
 "\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
 "<pybamm.plotting.quick\\_plot.QuickPlot at 0x17f501e90>\n"
 "\\end{sphinxVerbatim}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:641
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:618
 msgid "<pybamm.plotting.quick_plot.QuickPlot at 0x17f501e90>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:652
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:629
 msgid ""
 "For the lumped model, we can compare how the contact resistance affects the "
 "heating. To do so, we must set the ``\"contact resistance\"`` option to "
@@ -723,7 +677,7 @@ msgid ""
 "models = [model_no_contact_resistance, model_contact_resistance]"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:681
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:658
 msgid "We then choose a parameter set."
 msgstr ""
 
@@ -734,7 +688,7 @@ msgid ""
 "lumped_params_contact_resistance = parameter_values.copy()"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:704
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:681
 msgid ""
 "For the contact resistance model, we must specify a contact resistance "
 "greater than zero. The default is zero."
@@ -749,7 +703,7 @@ msgid ""
 ")"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:729
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:706
 msgid "The models and parameters are then used to solve for a 1C discharge."
 msgstr ""
 
@@ -763,7 +717,7 @@ msgid ""
 "    sols.append(sim.solution)"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:755
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:732
 msgid ""
 "We can then compare the voltage and cell temperature and see the impact of "
 "the contact resistance."
@@ -779,14 +733,14 @@ msgid ""
 "pybamm.dynamic_plot(sols, output_variables)"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:783
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:760
 msgid ""
 "<script type=\"application/vnd.jupyter.widget-view+json\">{\"model_id\": "
 "\"1254ec88a920400096b25541577ee948\", \"version_major\": 2, "
 "\"version_minor\": 0}</script>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:794
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:771
 msgid ""
 "<pre>\n"
 "interactive(children=(FloatSlider(value=0.0, description=&#39;t&#39;, "
@@ -794,7 +748,7 @@ msgid ""
 "</pre>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:800
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:777
 msgid ""
 "\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
 "interactive(children=(FloatSlider(value=0.0, description='t', max=1.0, "
@@ -802,35 +756,35 @@ msgid ""
 "\\end{sphinxVerbatim}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:807
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:784
 msgid ""
 "interactive(children=(FloatSlider(value=0.0, description='t', max=1.0, "
 "step=0.01), Output()), _dom_classes=('w…"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:819
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:796
 msgid ""
 "<pre>\n"
 "&lt;pybamm.plotting.quick_plot.QuickPlot at 0x338900950&gt;\n"
 "</pre>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:825
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:802
 msgid ""
 "\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
 "<pybamm.plotting.quick\\_plot.QuickPlot at 0x338900950>\n"
 "\\end{sphinxVerbatim}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:832
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:809
 msgid "<pybamm.plotting.quick_plot.QuickPlot at 0x338900950>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:844
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:821
 msgid "References"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:846
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:823
 msgid "The relevant papers for this notebook are:"
 msgstr ""
 
@@ -842,7 +796,7 @@ msgstr ""
 msgid "pybamm.print_citations()"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:867
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:844
 msgid ""
 "<pre>\n"
 "[1] Joel A. E. Andersson, Joris Gillis, Greg Horn, James B. Rawlings, and "
@@ -871,7 +825,7 @@ msgid ""
 "</pre>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:879
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:856
 msgid ""
 "\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
 "[1] Joel A. E. Andersson, Joris Gillis, Greg Horn, James B. Rawlings, and "
@@ -900,7 +854,7 @@ msgid ""
 "\\end{sphinxVerbatim}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/thermal-models.ipynb:892
+#: ../../../source/examples/notebooks/models/thermal-models.ipynb:869
 msgid ""
 "[1] Joel A. E. Andersson, Joris Gillis, Greg Horn, James B. Rawlings, and "
 "Moritz Diehl. CasADi – A software framework for nonlinear optimization and "

@@ -8,10 +8,11 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PyBaMM latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 10:57+0000\n"
+"POT-Creation-Date: 2026-12-21 18:32+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -22,108 +23,122 @@ msgstr ""
 
 #: ../../../source/user_guide/fundamentals/index.md:3
 msgid ""
-"PyBaMM (Python Battery Mathematical Modelling) is an open-source battery "
-"simulation package written in Python. Our mission is to accelerate battery "
-"modelling research by providing open-source tools for multi-institutional, "
-"interdisciplinary collaboration. Broadly, PyBaMM consists of"
+"PyBaMM (Python Battery Mathematical Modelling) solves physics-based battery "
+"models. It has three parts:"
 msgstr ""
 
-#: ../../../source/user_guide/fundamentals/index.md:8
+#: ../../../source/user_guide/fundamentals/index.md:6
 msgid "a framework for writing and solving systems of differential equations,"
 msgstr ""
 
-#: ../../../source/user_guide/fundamentals/index.md:9
+#: ../../../source/user_guide/fundamentals/index.md:7
 msgid "a library of battery models and parameters, and"
 msgstr ""
 
+#: ../../../source/user_guide/fundamentals/index.md:8
+msgid "tools for simulating battery experiments and plotting the results."
+msgstr ""
+
 #: ../../../source/user_guide/fundamentals/index.md:10
-msgid ""
-"specialized tools for simulating battery-specific experiments and "
-"visualizing the results."
+msgid "From a model to a solution"
 msgstr ""
 
 #: ../../../source/user_guide/fundamentals/index.md:12
 msgid ""
-"Together, these enable flexible model definitions and fast battery "
-"simulations, allowing users to explore the effect of different battery "
-"designs and modeling assumptions under a variety of operating scenarios."
+"PyBaMM solves models by the method of lines: it discretises the equations in "
+"space, then integrates them in time. A {class}`~pybamm.Simulation` runs each "
+"stage for you:"
 msgstr ""
 
 #: ../../../source/user_guide/fundamentals/index.md:15
+msgid "**Model**: the equations, written symbolically as expression trees."
+msgstr ""
+
+#: ../../../source/user_guide/fundamentals/index.md:16
 msgid ""
-"**NOTE**: This user-guide is a work-in-progress, we hope that this brief but "
-"incomplete overview will be useful to you."
+"**Parameter values**: the numbers and functions that replace the model's "
+"parameters."
 msgstr ""
 
 #: ../../../source/user_guide/fundamentals/index.md:17
-msgid "Core framework"
+msgid "**Geometry and mesh**: the domains of the cell, and the points on them."
 msgstr ""
 
-#: ../../../source/user_guide/fundamentals/index.md:19
+#: ../../../source/user_guide/fundamentals/index.md:18
 msgid ""
-"The core of the framework is a custom computer algebra system to define "
-"mathematical equations, and a domain specific modeling language to combine "
-"these equations into systems of differential equations (usually partial "
-"differential equations for variables depending on space and time). The "
-"[expression tree](https://github.com/pybamm-team/PyBaMM/blob/main/docs/"
-"source/examples/notebooks/expression_tree/expression-tree.ipynb) example "
-"gives an introduction to the computer algebra system, and the [Getting "
-"Started](https://github.com/pybamm-team/PyBaMM/tree/main/docs/source/"
-"examples/notebooks/getting_started/) tutorials walk through creating models "
-"of increasing complexity."
+"**Discretisation**: spatial operators become matrices, by the finite volume "
+"method unless you choose another, which leaves a system of equations in time."
 msgstr ""
 
-#: ../../../source/user_guide/fundamentals/index.md:25
+#: ../../../source/user_guide/fundamentals/index.md:20
 msgid ""
-"Once a model has been defined symbolically, PyBaMM solves it using the "
-"Method of Lines. First, the equations are discretised in the spatial "
-"dimension, using the finite volume method. Then, the resulting system is "
-"solved using third-party numerical solvers. Depending on the form of the "
-"model, the system can be ordinary differential equations (ODEs) (if only "
-"`model.rhs` is defined), or algebraic equations (if only `model.algebraic` "
-"is defined), or differential-algebraic equations (DAEs) (if both `model.rhs` "
-"and `model.algebraic` are defined). Jupyter notebooks explaining the solvers "
-"can be found [here](https://github.com/pybamm-team/PyBaMM/tree/main/docs/"
-"source/examples/notebooks/solvers)."
+"**Solver**: integrates that system in time, with {class}"
+"`~pybamm.IDAKLUSolver` unless you choose another."
+msgstr ""
+
+#: ../../../source/user_guide/fundamentals/index.md:22
+msgid "**Solution**: the outputs, which you can read at any time."
+msgstr ""
+
+#: ../../../source/user_guide/fundamentals/index.md:24
+msgid ""
+"[A step-by-step look at the Simulation class](../../examples/notebooks/"
+"simulations_and_experiments/simulation-class.ipynb) runs each stage by hand."
 msgstr ""
 
 #: ../../../source/user_guide/fundamentals/index.md:27
-msgid "Model and Parameter Library"
-msgstr ""
-
-#: ../../../source/user_guide/fundamentals/index.md:29
 msgid ""
-"PyBaMM contains an extensive library of battery models and parameters. The "
-"bulk of the library consists of models for lithium-ion, but there are also "
-"some other chemistries (lead-acid, lithium metal). Models are first divided "
-"broadly into common named models of varying complexity, such as the single "
-"particle model (SPM) or Doyle-Fuller-Newman model (DFN). Most options can be "
-"applied to any model, but some are model-specific (an error will be raised "
-"if you attempt to set an option is not compatible with a model). See []"
-"(base_battery_model) for a list of options."
+"A model with only `model.rhs` gives a system of ordinary differential "
+"equations (ODEs). With `model.algebraic` too, it gives differential-"
+"algebraic equations (DAEs), and with only `model.algebraic`, algebraic "
+"equations."
 msgstr ""
 
-#: ../../../source/user_guide/fundamentals/index.md:35
+#: ../../../source/user_guide/fundamentals/index.md:31
+msgid "Models and options"
+msgstr ""
+
+#: ../../../source/user_guide/fundamentals/index.md:33
 msgid ""
-"The parameter library is simply a collection of python files each defining a "
-"complete set of parameters for a particular battery chemistry, covering all "
-"major lithium-ion chemistries (NMC, LFP, NCA, ...). External parameter sets "
-"can be linked using entry points (see [](parameter_sets))."
+"PyBaMM's models range from the fast single particle model (SPM) to the Doyle-"
+"Fuller-Newman model (DFN), mostly for lithium-ion cells. Options add physics "
+"to a model, such as a thermal model or SEI growth. See [Battery models]"
+"(battery_models.md) for which model to use, and {class}"
+"`~pybamm.BatteryModelOptions` for every option."
 msgstr ""
 
-#: ../../../source/user_guide/fundamentals/index.md:39
-msgid "Battery-specific tools"
+#: ../../../source/user_guide/fundamentals/index.md:38
+msgid "Parameters"
 msgstr ""
 
-#: ../../../source/user_guide/fundamentals/index.md:41
+#: ../../../source/user_guide/fundamentals/index.md:40
 msgid ""
-"One of PyBaMM's unique features is the `Experiment` class, which allows "
-"users to define synthetic experiments using simple instructions in English"
+"A {class}`~pybamm.ParameterValues` holds the value of every parameter and "
+"behaves like a dictionary. PyBaMM comes with [parameter sets]"
+"(parameter_sets) for the common lithium-ion chemistries, and other packages "
+"can add their own. A value can be a number, a function, such as a "
+"diffusivity that depends on concentration and temperature, or `\"[input]\"`, "
+"which you set each time you solve."
 msgstr ""
 
-#: ../../../source/user_guide/fundamentals/index.md:43
+#: ../../../source/user_guide/fundamentals/index.md:46
 msgid ""
-"pybamm.Experiment(\n"
+"parameter_values = pybamm.ParameterValues(\"Chen2020\")\n"
+"parameter_values[\"Current function [A]\"] = 2.5\n"
+msgstr ""
+
+#: ../../../source/user_guide/fundamentals/index.md:51
+msgid "Experiments"
+msgstr ""
+
+#: ../../../source/user_guide/fundamentals/index.md:53
+msgid ""
+"An {class}`~pybamm.Experiment` describes a protocol in plain-English steps:"
+msgstr ""
+
+#: ../../../source/user_guide/fundamentals/index.md:55
+msgid ""
+"experiment = pybamm.Experiment(\n"
 "    [\n"
 "        (\n"
 "            \"Discharge at C/10 for 10 hours or until 3.3 V\",\n"
@@ -135,62 +150,63 @@ msgid ""
 "    ]\n"
 "    * 3,\n"
 ")\n"
-msgstr ""
-
-#: ../../../source/user_guide/fundamentals/index.md:58
-msgid ""
-"The above instruction will conduct a standard discharge / rest / charge / "
-"rest cycle three times, with a 10 hour discharge and 1 hour rest at the end "
-"of each cycle."
-msgstr ""
-
-#: ../../../source/user_guide/fundamentals/index.md:60
-msgid ""
-"The `Simulation` class handles simulating an `Experiment`, as well as "
-"calculating additional outputs such as capacity as a function of cycle "
-"number. For example, the following code will simulate the experiment above "
-"and plot the standard output variables:"
-msgstr ""
-
-#: ../../../source/user_guide/fundamentals/index.md:62
-msgid ""
-"import pybamm\n"
-"import matplotlib.pyplot as plt\n"
-"\n"
-"# load model and parameter values\n"
-"model = pybamm.lithium_ion.DFN()\n"
-"sim = pybamm.Simulation(model, experiment=experiment)\n"
+"sim = pybamm.Simulation(pybamm.lithium_ion.DFN(), experiment=experiment)\n"
 "solution = sim.solve()\n"
-"solution.plot()\n"
 msgstr ""
 
-#: ../../../source/user_guide/fundamentals/index.md:73
-msgid "Finally, PyBaMM provides custom visualization tools:"
-msgstr ""
-
-#: ../../../source/user_guide/fundamentals/index.md:75
+#: ../../../source/user_guide/fundamentals/index.md:72
 msgid ""
-"[](quick_plot): for easily plotting simulation outputs in a grid, including "
-"comparing multiple simulations"
+"This runs the discharge, rest and charge cycle three times. Steps can also "
+"be built with the {doc}`step functions </source/api/experiment/"
+"experiment_steps>`, for example to follow a drive cycle. For each cycle, the "
+"solution keeps summary variables, such as capacity."
 msgstr ""
 
 #: ../../../source/user_guide/fundamentals/index.md:76
-msgid ""
-"[](pybamm.plot_voltage_components): for plotting the component "
-"overpotentials that make up a voltage curve"
+msgid "Outputs and plotting"
 msgstr ""
 
 #: ../../../source/user_guide/fundamentals/index.md:78
-msgid ""
-"Users are not limited to these tools and can plot the output of a simulation "
-"solution by accessing the underlying numpy array for the solution variables "
-"as"
+msgid "Read a variable at any times by calling it:"
 msgstr ""
 
 #: ../../../source/user_guide/fundamentals/index.md:80
-msgid "solution[\"variable name\"].data\n"
+msgid "voltage = solution[\"Voltage [V]\"](t)\n"
 msgstr ""
 
 #: ../../../source/user_guide/fundamentals/index.md:84
-msgid "and using the plotting library of their choice."
+msgid ""
+"This interpolates between the times the solver stepped to. A variable's "
+"`entries` are its values at those steps only, so prefer the call. To plot:"
+msgstr ""
+
+#: ../../../source/user_guide/fundamentals/index.md:87
+msgid ""
+"`sim.plot()` and {class}`~pybamm.QuickPlot` plot variables in a grid, and "
+"compare several solutions;"
+msgstr ""
+
+#: ../../../source/user_guide/fundamentals/index.md:89
+msgid ""
+"{func}`~pybamm.plot_voltage_components` breaks a voltage curve into its "
+"overpotentials;"
+msgstr ""
+
+#: ../../../source/user_guide/fundamentals/index.md:90
+msgid ""
+"{func}`~pybamm.plot_summary_variables` plots summary variables against cycle "
+"number."
+msgstr ""
+
+#: ../../../source/user_guide/fundamentals/index.md:92
+msgid "Writing your own model"
+msgstr ""
+
+#: ../../../source/user_guide/fundamentals/index.md:94
+msgid ""
+"Models are built from PyBaMM's expression trees, so your own model is solved "
+"the same way as the built-in ones. Start with [Expression trees in PyBaMM]"
+"(../../examples/notebooks/expression_tree/expression-tree.ipynb), then the "
+"\"Creating models\" series of the {doc}`examples </source/examples/index>`, "
+"from a pair of ODEs to a submodel."
 msgstr ""
