@@ -8,10 +8,11 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PyBaMM latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 10:57+0000\n"
+"POT-Creation-Date: 2026-12-21 18:32+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -37,52 +38,51 @@ msgstr ""
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/dispatch/entry_points.py:docstring
 #: of pybamm.dispatch.entry_points.EntryPoint:3
 msgid ""
-"This class provides a unified way to load, and instantiate PyBaMM models and "
-"parameter sets that have been registered as entry points."
-msgstr ""
-
-#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/dispatch/entry_points.py:docstring
-#: of pybamm.dispatch.entry_points.EntryPoint:6
-msgid ""
 "Access via :py:data:`pybamm.parameter_sets` for parameter sets - provides "
-"access to all registered battery parameter sets (e.g., 'Chen2020', 'Ai2020') "
-"that can be used to parameterise battery models."
+"access to installed battery parameter sets (e.g., 'Chen2020', 'Ai2020'). "
+"Sets needing an extra are listed by "
+"``get_entries(\"pybamm_parameter_sets\")``."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/dispatch/entry_points.py:docstring
-#: of pybamm.dispatch.entry_points.EntryPoint:10
+#: of pybamm.dispatch.entry_points.EntryPoint:7
 msgid ""
 "Access via :py:data:`pybamm.Model` for models - provides access to all "
 "registered battery models (e.g., 'SPM', 'DFN')."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/dispatch/entry_points.py:docstring
-#: of pybamm.dispatch.entry_points.EntryPoint:15
+#: of pybamm.dispatch.entry_points.EntryPoint:10
+msgid "Names are listed in sorted order, whichever package registers them."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/dispatch/entry_points.py:docstring
+#: of pybamm.dispatch.entry_points.EntryPoint:14
 msgid "This feature is currently experimental."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/dispatch/entry_points.py:docstring
-#: of pybamm.dispatch.entry_points.EntryPoint:18
+#: of pybamm.dispatch.entry_points.EntryPoint:17
 msgid "Examples"
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/dispatch/entry_points.py:docstring
-#: of pybamm.dispatch.entry_points.EntryPoint:19
-msgid "Listing available parameter sets:"
+#: of pybamm.dispatch.entry_points.EntryPoint:18
+msgid "Checking that a parameter set is available:"
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/dispatch/entry_points.py:docstring
-#: of pybamm.dispatch.entry_points.EntryPoint:24
-msgid "Listing available models:"
+#: of pybamm.dispatch.entry_points.EntryPoint:23
+msgid "Checking that a model is available:"
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/dispatch/entry_points.py:docstring
-#: of pybamm.dispatch.entry_points.EntryPoint:29
+#: of pybamm.dispatch.entry_points.EntryPoint:28
 msgid "Get the docstring for a parameter set or model:"
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/dispatch/entry_points.py:docstring
-#: of pybamm.dispatch.entry_points.EntryPoint:38
+#: of pybamm.dispatch.entry_points.EntryPoint:37
 msgid "**Extends:** :class:`collections.abc.Mapping`"
 msgstr ""
 
@@ -93,7 +93,20 @@ msgstr ""
 
 #: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/dispatch/entry_points.py:docstring
 #: of pybamm.dispatch.entry_points.EntryPoint.get_entries:1
-msgid "Wrapper for the importlib version logic"
+msgid "Return the entry points registered to ``group_name``, sorted by name"
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/dispatch/entry_points.py:docstring
+#: of pybamm.dispatch.entry_points.EntryPoint.items:1
+msgid ""
+"Yield ``(name, value)`` pairs, skipping entries whose optional dependencies "
+"are not installed."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.13/site-packages/pybamm/dispatch/entry_points.py:docstring
+#: of pybamm.dispatch.entry_points.EntryPoint.values:1
+msgid ""
+"Yield values, skipping entries whose optional dependencies are not installed."
 msgstr ""
 
 #: ../../../source/api/parameters/parameter_sets.rst:19
@@ -131,8 +144,8 @@ msgid ""
 "    \"\"\"Doc string for cell-alpha\"\"\"\n"
 "    return {\n"
 "        \"chemistry\": \"lithium_ion\",\n"
-"        \"citation\": \"@book{van1995python, title={Python reference "
-"manual}}\",\n"
+"        \"citation\": \"@book{van1995python, title={Python reference manual}}"
+"\",\n"
 "        # ...\n"
 "    }"
 msgstr ""
@@ -182,24 +195,577 @@ msgid ""
 "registering new parameter sets with PyBaMM."
 msgstr ""
 
-#: ../../../source/api/parameters/parameter_sets.rst:90
+#: ../../../source/api/parameters/parameter_sets.rst:89
+msgid ""
+"Install ``pybamm[bpx]`` to use the ``MolicelP45B_AboutEnergy2026`` parameter "
+"set. If you install the extra from a running notebook, restart the kernel to "
+"make the set available in ``pybamm.parameter_sets``."
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:94
 msgid "Lead-acid Parameter Sets"
 msgstr ""
 
-#: ../../../source/api/parameters/parameter_sets.rst:92
-msgid ""
-"{% for k,v in parameter_sets.items() if v.chemistry == \"lead_acid\" %} "
-"{{k}} ---------------------------- {{ parameter_sets.get_docstring(k) }} {% "
-"endfor %}"
-msgstr ""
-
-#: ../../../source/api/parameters/parameter_sets.rst:99
-msgid "Lithium-ion Parameter Sets"
+#: ../../../source/api/parameters/parameter_sets.rst:98
+msgid "Sulzer2019"
 msgstr ""
 
 #: ../../../source/api/parameters/parameter_sets.rst:100
 msgid ""
-"{% for k,v in parameter_sets.items() if v.chemistry == \"lithium_ion\" %} "
-"{{k}} -------------------------------- {{ parameter_sets.get_docstring(k) }} "
-"{% endfor %}"
+"Parameters for BBOXX lead-acid cells, from the "
+"paper :footcite:t:`sulzer2019asymptotic` and references therein."
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:106
+msgid "Lithium-ion Parameter Sets"
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:109
+msgid "Ai2020"
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:111
+msgid ""
+"Parameters for the Enertech cell (Ai2020), from the "
+"papers :footcite:t:`Ai2019`, :footcite:t:`Rieger2016` and references therein."
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:114
+#: ../../../source/api/parameters/parameter_sets.rst:144
+#: ../../../source/api/parameters/parameter_sets.rst:183
+#: ../../../source/api/parameters/parameter_sets.rst:295
+#: ../../../source/api/parameters/parameter_sets.rst:312
+#: ../../../source/api/parameters/parameter_sets.rst:362
+msgid ""
+"SEI parameters are example parameters for SEI growth from the "
+"papers :footcite:t:`Ramadass2004`, :footcite:t:`Ploehn2004`, :footcite:t:`Single2018`, :footcite:t:`Safari2008`, "
+"and :footcite:t:`Yang2017`"
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:120
+#: ../../../source/api/parameters/parameter_sets.rst:150
+#: ../../../source/api/parameters/parameter_sets.rst:189
+#: ../../../source/api/parameters/parameter_sets.rst:301
+#: ../../../source/api/parameters/parameter_sets.rst:323
+#: ../../../source/api/parameters/parameter_sets.rst:368
+#: ../../../source/api/parameters/parameter_sets.rst:380
+#: ../../../source/api/parameters/parameter_sets.rst:510
+msgid ""
+"This parameter set does not claim to be representative of the true parameter "
+"values. Instead these are parameter values that were used to fit SEI models "
+"to observed experimental data in the referenced papers."
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:126
+msgid "Bonkile2024"
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:128
+msgid ""
+"Parameters for a composite graphite/silicon negative electrode with "
+"degradation, from :footcite:t:`Bonkile2024`, building "
+"on :footcite:t:`Chen2020`, :footcite:t:`Ai2022` and :footcite:t:`OKane2022`. "
+"Both phases share the SEI parameters of :footcite:t:`Yang2017`."
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:134
+msgid ""
+"These values were assembled for composite-electrode degradation studies and "
+"are not claimed to represent a real cell."
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:139
+msgid "Chen2020"
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:141
+msgid ""
+"Parameters for an LG M50 cell, from the paper :footcite:t:`Chen2020` and "
+"references therein."
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:156
+msgid "Chen2020_composite"
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:158
+msgid ""
+"Parameters for a composite graphite/silicon negative electrode, from the "
+"paper :footcite:t:`Ai2022`, based on the paper :footcite:t:`Chen2020`, and "
+"references therein."
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:162
+msgid ""
+"SEI parameters are example parameters for composite SEI on silicon/graphite. "
+"Both phases use the same values, from the paper :footcite:t:`Yang2017`"
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:167
+msgid "Ecker2015"
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:169
+msgid ""
+"Parameters for a Kokam SLPB 75106100 cell, from the "
+"papers :footcite:t:`Ecker2015i` and :footcite:t:`Ecker2015ii`"
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:172
+msgid ""
+"The tab placement parameters are taken from measurements "
+"in :footcite:t:`Hales2019`"
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:174
+msgid ""
+"The thermal material properties are for a 5 Ah power pouch cell by Kokam. "
+"The data are extracted from :footcite:t:`Zhao2018`"
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:178
+msgid "Graphite negative electrode parameters"
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:180
+msgid ""
+"The fits to data for the electrode and electrolyte properties are those "
+"provided by Dr. Simon O'Kane in the paper :footcite:t:`Richardson2020`"
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:195
+msgid "Ecker2015_graphite_halfcell"
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:197
+msgid ""
+"Parameters for a graphite half-cell based on a Kokam SLPB 75106100 cell, "
+"from papers"
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:199
+msgid ""
+"Ecker, Madeleine, et al. \"Parameterization of a physico-chemical model of a "
+"lithium-ion battery I. determination of parameters.\" Journal of the "
+"Electrochemical Society 162.9 (2015): A1836-A1848."
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:203
+msgid ""
+"Ecker, Madeleine, et al. \"Parameterization of a physico-chemical model of a "
+"lithium-ion battery II. Model validation.\" Journal of The Electrochemical "
+"Society 162.9 (2015): A1849-A1857."
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:207
+msgid "The tab placement parameters are taken from measurements in"
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:209
+msgid ""
+"Hales, Alastair, et al. \"The cell cooling coefficient: a standard to define "
+"heat rejection from lithium-ion batteries.\" Journal of The Electrochemical "
+"Society 166.12 (2019): A2383."
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:213
+msgid ""
+"The thermal material properties are for a 5 Ah power pouch cell by Kokam. "
+"The data are extracted from"
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:216
+msgid ""
+"Zhao, Y., et al. \"Modeling the effects of thermal gradients induced by tab "
+"and surface cooling on lithium ion cell performance.\"\" Journal of The "
+"Electrochemical Society, 165.13 (2018): A3169-A3178."
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:221
+msgid "Graphite electrode parameters"
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:223
+msgid ""
+"The fits to data for the electrode and electrolyte properties are those "
+"provided by Dr. Simon O'Kane in the paper:"
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:226
+msgid ""
+"Richardson, Giles, et. al. \"Generalised single particle models for high-"
+"rate operation of graded lithium-ion electrodes: Systematic derivation and "
+"validation.\" Electrochemica Acta 339 (2020): 135862"
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:230
+msgid "SEI parameters are example parameters for SEI growth from the papers:"
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:233
+msgid ""
+"Ramadass, P., Haran, B., Gomadam, P. M., White, R., & Popov, B. N. (2004). "
+"Development of first principles capacity fade model for Li-ion cells. "
+"Journal of the Electrochemical Society, 151(2), A196-A203."
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:237
+msgid ""
+"Ploehn, H. J., Ramadass, P., & White, R. E. (2004). Solvent diffusion model "
+"for aging of lithium-ion battery cells. Journal of The Electrochemical "
+"Society, 151(3), A456-A462."
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:241
+msgid ""
+"Single, F., Latz, A., & Horstmann, B. (2018). Identifying the mechanism of "
+"continued growth of the solid-electrolyte interphase. ChemSusChem, 11(12), "
+"1950-1955."
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:245
+msgid ""
+"Safari, M., Morcrette, M., Teyssot, A., & Delacour, C. (2009). Multimodal "
+"Physics- Based Aging Model for Life Prediction of Li-Ion Batteries. Journal "
+"of The Electrochemical Society, 156(3),"
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:249
+msgid ""
+"Yang, X., Leng, Y., Zhang, G., Ge, S., Wang, C. (2017). Modeling of lithium "
+"plating induced aging of lithium-ion batteries: Transition from linear to "
+"nonlinear aging. Journal of Power Sources, 360, 28-40."
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:253
+msgid ""
+"Note: this parameter set does not claim to be representative of the true "
+"parameter values. Instead these are parameter values that were used to fit "
+"SEI models to observed experimental data in the referenced papers."
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:259
+msgid "MSMR_Example"
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:261
+msgid ""
+"Example parameter values for use with MSMR models. The thermodynamic "
+"parameters are for Graphite and NMC622, and are taken from Table 1 of the "
+"paper"
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:264
+msgid ""
+"Mark Verbrugge, Daniel Baker, Brian Koch, Xingcheng Xiao and Wentian Gu. "
+"Thermodynamic Model for Substitutional Materials: Application to Lithiated "
+"Graphite, Spinel Manganese Oxide, Iron Phosphate, and Layered Nickel-"
+"Manganese-Cobalt Oxide. Journal of The Electrochemical Society, "
+"164(11):3243-3253, 2017. doi:10.1149/2.0341708jes."
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:270
+msgid ""
+"The remaining value are based on a parameterization of the LG M50 cell, from "
+"the paper"
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:273
+#: ../../../source/api/parameters/parameter_sets.rst:399
+msgid ""
+"Chang-Hui Chen, Ferran Brosa Planella, Kieran O'Regan, Dominika Gastol, W. "
+"Dhammika Widanage, and Emma Kendrick. Development of Experimental Techniques "
+"for Parameterization of Multi-scale Lithium-ion Battery Models. Journal of "
+"The Electrochemical Society, 167(8):080534, 2020. doi:10.1149/1945-7111/"
+"ab9050."
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:278
+msgid ""
+"and references therein. Verbrugge et al. (2017) does not provide kinetic "
+"parameters so we set the reference exchange current density to 5 A.m-2 for "
+"the positive electrode reactions and 2.7 A.m-2 for the negative electrode "
+"reactions, which are the values used in the Chen et al. (2020) paper. We "
+"also assume that the exchange-current density is symmetric. Note: the 4th "
+"reaction in the positive electrode gave unphysical results so we set the "
+"reference exchange current density and symmetry factor to 1e6 and 1, "
+"respectively. The parameter values are intended to serve as an example set "
+"to use with the MSMR model and do not claim to match any experimental "
+"cycling data."
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:290
+msgid "Marquis2019"
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:292
+msgid ""
+"Parameters for a Kokam SLPB78205130H cell, from the "
+"paper :footcite:t:`Marquis2019` and references therein."
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:307
+msgid "Mohtat2020"
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:309
+msgid ""
+"Parameters for a graphite/NMC532 pouch cell from the "
+"paper :footcite:t:`Mohtat2020` and references therein."
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:318
+msgid "SEI parameters"
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:320
+msgid ""
+"Parameters for lithium plating are from the paper :footcite:t:`Yang2017`"
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:329
+msgid "MolicelP45B_AboutEnergy2026"
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:331
+msgid ""
+"Parameters for a Molicel INR21700-P45B cell (NCA / graphite-SiOx), from the "
+"BPX file published by About:Energy :footcite:p:`Dickinson2026`, with "
+"electrolyte functions of the form in :footcite:t:`Landesfeind2019`. Intended "
+"for the DFN with options ``{\"particle phases\": (\"2\", \"1\"), \"open-"
+"circuit potential\": ((\"single\", \"one-state hysteresis\"), \"single\"), "
+"\"contact resistance\": \"true\"}``. The BPX \"User-defined\" fields are "
+"converted as in `AEPyBaMM v0.2.3 <https://github.com/About-Energy-OpenSource/"
+"AEPyBaMM/tree/v0.2.3>`_."
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:340
+msgid ""
+"Kinetic and transport parameters are effective values fitted to full-cell "
+"data. The negative electrode exchange-current densities depend only on the "
+"surface stoichiometry (through a pre-multiplier) and temperature, not on the "
+"electrolyte concentration. The initial hysteresis state is 0 (average "
+"branch)."
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:347
+msgid "NCA_Kim2011"
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:349
+msgid ""
+"Parameters for a \"Nominal Design\" graphite/NCA pouch cell, from the "
+"paper :footcite:t:`Kim2011`"
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:353
+msgid ""
+"Only an effective cell volumetric heat capacity is provided in the paper. We "
+"therefore used the values for the density and specific heat capacity "
+"reported in the Marquis2019 parameter set in each region and multiplied each "
+"density by the ratio of the volumetric heat capacity provided in smith to "
+"the calculated value. This ensures that the values produce the same "
+"effective cell volumetric heat capacity. This works fine for thermal models "
+"that are averaged over the x-direction but not for full (PDE in x direction) "
+"thermal models. We do the same for the planar effective thermal conductivity."
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:374
+msgid "OKane2022"
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:376
+msgid ""
+"Parameters for an LG M50 cell, from the paper :footcite:t:`OKane2022`, based "
+"on the paper :footcite:t:`Chen2020` and references therein."
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:386
+msgid "OKane2022_graphite_SiOx_halfcell"
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:388
+msgid ""
+"Parameters for the graphite+SiOx negative electrode of a LG M50 cell, from "
+"the paper"
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:390
+msgid ""
+"Simon E. J. O'Kane, Weilong Ai, Ganesh Madabattula, Diego Alonso-Alvarez, "
+"Robert Timms, Valentin Sulzer, Jacqueline Sophie Edge, Billy Wu, Gregory J. "
+"Offer, and Monica Marinescu. Lithium-ion battery degradation: how to model "
+"it. Phys. Chem. Chem. Phys., 24:7909-7922, 2022. URL: http://dx.doi.org/"
+"10.1039/D2CP00417H, doi:10.1039/D2CP00417H."
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:397
+msgid "based on the paper"
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:405
+msgid "and references therein."
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:407
+msgid ""
+"Note: the SEI, plating and mechanical parameters do not claim to be "
+"representative of the true parameter values. These are merely the parameter "
+"values that were used in the referenced papers."
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:413
+msgid "ORegan2022"
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:415
+msgid "Parameters for an LG M50 cell, from the paper :footcite:t:`ORegan2022`"
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:417
+msgid ""
+"Parameters for a LiPF6 in EC:EMC (3:7 w:w) electrolyte are from the "
+"paper :footcite:t:`Landesfeind2019` and references therein."
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:422
+msgid "Paten2026_3D_NMC"
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:424
+msgid ""
+"Parameters for an NMC half cell reconstructed from a tomographic image (no "
+"carbon-binder domain), from the DNS comparison of Paten et al., J. "
+"Electrochem. Soc. 173, 030503 (2026), doi:10.1149/1945-7111/ae335f."
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:428
+msgid ""
+"For the DFN and the dual-continuum model with ``{\"working electrode\": "
+"\"positive\"}``. Values the models do not use come "
+"from :footcite:t:`Xu2019`. \"Current function [A]\" is the DNS current (also "
+"1C). The model zoo's ``dual_continuum.parameter_sets.load_3d_case_data`` "
+"returns the closure data to fit the transient closure modes to, and the DNS. "
+"Registered as ``\"Paten2026_3D_NMC\"``."
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:437
+msgid "Paten2026_DC"
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:439
+msgid ""
+"Parameters for an LG M50 cell, for the dual-continuum DC1 model, from Table "
+"IV (DC1 column) of Paten et al., J. Electrochem. Soc. 173, 030503 (2026), "
+"doi:10.1149/1945-7111/ae335f."
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:443
+msgid ""
+"The Table IV values were fitted to the 1C discharge "
+"of :footcite:t:`Chen2020`, whose parameter set gives all other values. Table "
+"IV's specific surface area is used as the AM-electrolyte area, with no AM-"
+"CBD or AM-separator contribution. Registered as ``\"Paten2026_DC\"``."
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:450
+msgid "Paten2026_DFN"
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:452
+msgid ""
+"Parameters for an LG M50 cell, for the DFN, from Table IV (DFN column) of "
+"Paten et al., J. Electrochem. Soc. 173, 030503 (2026), doi:10.1149/1945-7111/"
+"ae335f."
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:456
+msgid ""
+"The Table IV values were fitted to the 1C discharge "
+"of :footcite:t:`Chen2020`, whose parameter set gives all other values, for "
+"comparison with the DC1 fit of ``\"Paten2026_DC\"``. Registered as "
+"``\"Paten2026_DFN\"``."
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:463
+msgid "Prada2013"
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:465
+msgid "Parameters for an LFP cell, from the paper :footcite:t:`Prada2013`"
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:469
+msgid "Ramadass2004"
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:471
+msgid ""
+"Ramadass2004 parameter set. This is a bit of a Frankenstein parameter set "
+"and should be used with caution."
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:474
+msgid ""
+"Parameters for a graphite negative electrode, Lithium Cobalt Oxide positive "
+"electrode, and LiPF6 electrolyte are from the "
+"papers :footcite:t:`Marquis2019`, :footcite:t:`Ramadass2004`, and references "
+"therein."
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:478
+msgid ""
+"Parameters for the separator are from the papers :footcite:t:`Ecker2015i`"
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:480
+msgid ""
+"The thermal material properties are for a 5 Ah power pouch cell by Kokam. "
+"The data are extracted from Lithium Cobalt Oxide positive electrode "
+"parameters in :footcite:t:`Zhao2018`"
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:484
+msgid ""
+"Parameters for SEI growth are from the papers :footcite:t:`Ramadass2004` "
+"and :footcite:t:`Safari2008`"
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:488
+msgid ""
+"Ramadass 2004 has mistakes in units and values of SEI parameters, corrected "
+"by Safari2009."
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:493
+msgid "Xu2019"
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:495
+msgid ""
+"Parameters for a Kokam SLPB78205130H half-cell, from the "
+"paper :footcite:t:`Xu2019` and references therein. Anode is graphite MCMB "
+"2528. Separator is Celgard 2325. Cathode is lithium Cobalt Oxide. "
+"Electrolyte is LiPF6."
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:499
+msgid ""
+"Parameters for a LiPF6 electrolyte are from the "
+"paper :footcite:t:`Valoen2005`"
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:502
+msgid "1C discharge from full"
+msgstr ""
+
+#: ../../../source/api/parameters/parameter_sets.rst:504
+msgid ""
+"SEI parameters are example parameters for SEI growth from the "
+"papers :footcite:t:`Ramadass2004`, :footcite:t:`Ploehn2004`, :footcite:t:`Single2018`, :footcite:t:`Safari2008`, "
+"and :footcite:t:`Yang2017`."
+msgstr ""
+
+#: ../../../<generated text>:1
+msgid "References"
 msgstr ""

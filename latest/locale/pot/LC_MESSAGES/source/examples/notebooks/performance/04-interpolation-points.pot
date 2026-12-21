@@ -8,41 +8,14 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PyBaMM latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 10:57+0000\n"
+"POT-Creation-Date: 2026-12-21 18:32+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-
-#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:11
-msgid ""
-"<div class=\"admonition tip\">\n"
-"    <p class=\"admonition-title\">\n"
-"        Tip\n"
-"    </p>\n"
-"    <p>\n"
-"        An interactive online version of this notebook is available, which "
-"can be\n"
-"        accessed via\n"
-"        <a href=\"https://githubtocolab.com/pybamm-team/PyBaMM/blob/main/"
-"docs/source/examples/notebooks/performance/04-interpolation-points.ipynb\"\n"
-"        target=\"_blank\">\n"
-"        <img src=\"https://colab.research.google.com/assets/colab-badge."
-"svg\"\n"
-"        alt=\"Open this notebook in Google Colab\"/></a>\n"
-"    </p>\n"
-"        <hr>\n"
-"    <p>\n"
-"        Alternatively, you may\n"
-"        <a href=\"https://github.com/pybamm-team/PyBaMM/blob/main/docs/"
-"source/examples/notebooks/performance/04-interpolation-points.ipynb\"\n"
-"        target=\"_blank\" download>\n"
-"        download this notebook</a> and run it offline.\n"
-"    </p>\n"
-"</div>"
-msgstr ""
 
 #: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:9
 msgid "Interpolation and evaluation points"
@@ -62,8 +35,8 @@ msgstr ""
 
 #: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:-1
 msgid ""
-"%pip install \"pybamm[plot,cite]\" -q    # install PyBaMM if it is not "
-"installed\n"
+"# Install PyBaMM if it is not installed\n"
+"%pip install \"pybamm[plot,cite]\" -q\n"
 "import time\n"
 "\n"
 "import numpy as np\n"
@@ -71,29 +44,11 @@ msgid ""
 "import pybamm"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:37
-msgid ""
-"<pre>\n"
-"Note: you may need to restart the kernel to use updated packages.\n"
-"</pre>"
-msgstr ""
-
-#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:43
-msgid ""
-"\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
-"Note: you may need to restart the kernel to use updated packages.\n"
-"\\end{sphinxVerbatim}"
-msgstr ""
-
-#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:50
-msgid "Note: you may need to restart the kernel to use updated packages."
-msgstr ""
-
-#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:62
+#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:39
 msgid "Solver timestepping"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:64
+#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:41
 msgid ""
 "Every PyBaMM solver solves the equations by starting from a set of initial "
 "conditions and then \"stepping\" forward in time. At each step, the solver "
@@ -106,21 +61,21 @@ msgid ""
 "following time-points:"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:69
+#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:46
 msgid ""
 "|-------|-------------------------------|---------------------------|----------|------|-----|\n"
 "0      0.9                             4.9                         "
 "7.3        8.5     9.1   10"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:72
+#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:49
 msgid ""
 "At each time point :math:`i`, the solver will store the solution to the "
 "equations :math:`\\mathbf{y}_i` and perhaps some other relvent information "
 "about the timestep. At the end of the solve, the solver will return the "
 "solution comprised of the :math:`n` solutions :math:`\\mathbf{y}_i` at each "
-"time-point :math:`t_i`. In our example above the solution would consist of :"
-"math:`n=7` solutions. This data can be later used to either plot the "
+"time-point :math:`t_i`. In our example above the solution would consist "
+"of :math:`n=7` solutions. This data can be later used to either plot the "
 "solution, or to evaluate any output variables that the user has requested."
 msgstr ""
 
@@ -130,13 +85,12 @@ msgstr ""
 
 #: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:-1
 msgid ""
-"sim = pybamm.Simulation(pybamm.lithium_ion.SPM(), solver=pybamm."
-"IDAKLUSolver())\n"
+"sim = pybamm.Simulation(pybamm.lithium_ion.SPM())\n"
 "sol = sim.solve([0, 10])\n"
 "print(\"solution was generated at times\", sol.t)"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:96
+#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:73
 msgid ""
 "<pre>\n"
 "solution was generated at times [ 0.    0.01  0.02  0.04  0.08  0.16  0.32  "
@@ -145,7 +99,7 @@ msgid ""
 "</pre>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:103
+#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:80
 msgid ""
 "\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
 "solution was generated at times [ 0.    0.01  0.02  0.04  0.08  0.16  0.32  "
@@ -154,14 +108,14 @@ msgid ""
 "\\end{sphinxVerbatim}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:111
+#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:88
 msgid ""
 "solution was generated at times [ 0.    0.01  0.02  0.04  0.08  0.16  0.32  "
 "0.64  1.28  2.56  3.84  5.12\n"
 "  7.68 10.  ]"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:123
+#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:100
 msgid ""
 "You can see that the initial timestep used by the solver starts out quite "
 "small, but then exponentially increases as the solver becomes more confident "
@@ -170,11 +124,11 @@ msgid ""
 "order of accuracy as it builds up information over multiple steps."
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:126
+#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:103
 msgid "Evaluation points"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:128
+#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:105
 msgid ""
 "Thus far, we have described how the solver chooses its own internal "
 "timepoints in order to solve the equations at. In some cases, however, these "
@@ -183,27 +137,27 @@ msgid ""
 "perform the solve. Other points include the points at which the solution is "
 "discontinuous, which the solver cannot know in advance or detect. For this "
 "reason PyBaMM also allows the user to supply a set of evaluation points to "
-"the solver using the ```t_eval`` <https://docs.pybamm.org/en/stable/source/"
-"api/solvers/base_solver.html#pybamm.BaseSolver.solve>`__ argument to the "
+"the solver using the `t_eval <https://docs.pybamm.org/en/stable/source/api/"
+"solvers/base_solver.html#pybamm.BaseSolver.solve>`__ argument to the "
 "``solve`` function. The solver will then make sure to stop at each "
 "evaluation point and return the solution at these points. For example, say "
 "if ``t_eval = [0, 5, 10]``, the solution returned by the solver might be:"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:133
+#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:110
 msgid ""
 "|-------|-----------------------------|--|--------|-----------------|-----------------|-----|\n"
 "0      0.9                           4.9 5        5.9               "
 "7.3               9     10"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:136
+#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:113
 msgid ""
 "In this case the solver has returned not only the evaluation points "
 "requested, but also all the internal time points that it used."
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:138
+#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:115
 msgid ""
 "Normally, a PyBaMM user would not be required to supply any evaluation "
 "points other than the start and end points of the simulation. PyBaMM itself "
@@ -217,7 +171,7 @@ msgid ""
 "evaluation points if required."
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:141
+#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:118
 msgid ""
 "Below we add an additional evaluation point at :math:`t=5s` to the example "
 "above."
@@ -229,13 +183,12 @@ msgstr ""
 
 #: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:-1
 msgid ""
-"sim = pybamm.Simulation(pybamm.lithium_ion.SPM(), solver=pybamm."
-"IDAKLUSolver())\n"
+"sim = pybamm.Simulation(pybamm.lithium_ion.SPM())\n"
 "sol = sim.solve(t_eval=np.array([0, 5, 10]))\n"
 "print(\"solution was generated at times\", sol.t)"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:164
+#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:141
 msgid ""
 "<pre>\n"
 "solution was generated at times [ 0.     0.01   0.02   0.04   0.08   0.16   "
@@ -245,7 +198,7 @@ msgid ""
 "</pre>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:172
+#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:149
 msgid ""
 "\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
 "solution was generated at times [ 0.     0.01   0.02   0.04   0.08   0.16   "
@@ -255,7 +208,7 @@ msgid ""
 "\\end{sphinxVerbatim}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:181
+#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:158
 msgid ""
 "solution was generated at times [ 0.     0.01   0.02   0.04   0.08   0.16   "
 "0.32   0.64   1.28   2.56\n"
@@ -263,7 +216,7 @@ msgid ""
 "  6.28   7.56  10.   ]"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:194
+#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:171
 msgid ""
 "Adding the evaluation point at :math:`t=5s` will force the solver to stop "
 "and restart integration at this point. You can see after this point the "
@@ -271,11 +224,11 @@ msgid ""
 "step size again as it becomes more confident in the solution."
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:197
+#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:174
 msgid "Interpolation points"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:199
+#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:176
 msgid ""
 "When evaluating output variables using the solution, if no interpolation "
 "points are provided PyBaMM will interpolate between the internal time-points "
@@ -288,19 +241,19 @@ msgid ""
 "that it can do this interpolation during the solve."
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:202
+#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:179
 msgid ""
 "The IDAKLU solver allows the user to provide a set of interpolation points "
-"to the solver using the ```t_interp`` <https://docs.pybamm.org/en/stable/"
-"source/api/solvers/base_solver.html#pybamm.BaseSolver.solve>`__ argument to "
-"the ``solve`` function. The solver will then interpolate the solution on-the-"
-"fly during the solve, and return the solution at the requested time-points. "
-"For example, say if ``t_interp = [2, 4, 6, 8]``, and the solver takes the "
-"same internal time-points as in the example above, the solution returned by "
-"the solver would be:"
+"to the solver using the `t_interp <https://docs.pybamm.org/en/stable/source/"
+"api/solvers/base_solver.html#pybamm.BaseSolver.solve>`__ argument to the "
+"``solve`` function. The solver will then interpolate the solution on-the-fly "
+"during the solve, and return the solution at the requested time-points. For "
+"example, say if ``t_interp = [2, 4, 6, 8]``, and the solver takes the same "
+"internal time-points as in the example above, the solution returned by the "
+"solver would be:"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:207
+#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:184
 msgid ""
 "|-------|---------*----------------*----|--------------------*------|------"
 "*---|------|-----|\n"
@@ -308,7 +261,7 @@ msgid ""
 "8                10"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:210
+#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:187
 msgid ""
 "where the ``*`` represent the solution at the requested time-points. The "
 "solver is still stepping to the same internal time-points in order to solve "
@@ -329,42 +282,41 @@ msgid ""
 "\n"
 "import pybamm\n"
 "\n"
-"sim = pybamm.Simulation(pybamm.lithium_ion.SPM(), solver=pybamm."
-"IDAKLUSolver())\n"
+"sim = pybamm.Simulation(pybamm.lithium_ion.SPM())\n"
 "sol = sim.solve(t_eval=[0, 10], t_interp=[2, 4, 6])\n"
 "print(\"solution was generated at times\", sol.t)"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:237
+#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:214
 msgid ""
 "<pre>\n"
 "solution was generated at times [ 0.  2.  4.  6. 10.]\n"
 "</pre>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:243
+#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:220
 msgid ""
 "\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
 "solution was generated at times [ 0.  2.  4.  6. 10.]\n"
 "\\end{sphinxVerbatim}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:250
+#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:227
 msgid "solution was generated at times [ 0.  2.  4.  6. 10.]"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:261
+#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:238
 msgid ""
 "You can see that once we provide interpolation points to the solver, the "
 "solution will no longer store the solution at every internal time-point, but "
 "only at the interpolation and evaluation points provided."
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:264
+#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:241
 msgid "Performance considerations"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:266
+#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:243
 msgid ""
 "We have already mentioned that adding additional evaluation points will "
 "increase the time taken to solve the equations, as the solver will be "
@@ -372,7 +324,7 @@ msgid ""
 "point, which can be computationally expensive."
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:268
+#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:245
 msgid ""
 "Using interpolation points can help to decrease the time taken by the "
 "solver, but only if the number of internal timesteps is much greater than "
@@ -391,11 +343,10 @@ msgstr ""
 #: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:-1
 msgid ""
 "parameter_values = pybamm.ParameterValues(\"Chen2020\")\n"
-"parameter_values.set_initial_stoichiometries(1)\n"
+"parameter_values.set_initial_state(1)\n"
 "experiment = pybamm.step.CRate(0.1, period=10, duration=36000)\n"
 "sim = pybamm.Simulation(\n"
 "    pybamm.lithium_ion.DFN(),\n"
-"    solver=pybamm.IDAKLUSolver(),\n"
 "    parameter_values=parameter_values,\n"
 "    experiment=experiment,\n"
 ")\n"
@@ -417,7 +368,7 @@ msgid ""
 "print(f\"Time to solve (with t_interp): {end_time - start_time}s\")"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:314
+#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:290
 msgid ""
 "<pre>\n"
 "Number of internal time steps: 3601\n"
@@ -426,7 +377,7 @@ msgid ""
 "</pre>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:322
+#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:298
 msgid ""
 "\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
 "Number of internal time steps: 3601\n"
@@ -435,14 +386,14 @@ msgid ""
 "\\end{sphinxVerbatim}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:331
+#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:307
 msgid ""
 "Number of internal time steps: 3601\n"
 "Time to solve (no t_interp): 0.07621171302162111s\n"
 "Time to solve (with t_interp): 0.030624893959611654s"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:344
+#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:320
 msgid ""
 "In the opposite case, lets increase the number of interpolation points so "
 "that they are greater than the number of internal time-points. In this case, "
@@ -471,7 +422,7 @@ msgid ""
 "print(f\"Time to solve (with t_interp): {end_time - start_time}s\")"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:376
+#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:352
 msgid ""
 "<pre>\n"
 "Time to solve (no t_interp): 0.06396568496711552s\n"
@@ -479,7 +430,7 @@ msgid ""
 "</pre>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:383
+#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:359
 msgid ""
 "\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
 "Time to solve (no t\\_interp): 0.06396568496711552s\n"
@@ -487,7 +438,7 @@ msgid ""
 "\\end{sphinxVerbatim}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:391
+#: ../../../source/examples/notebooks/performance/04-interpolation-points.ipynb:367
 msgid ""
 "Time to solve (no t_interp): 0.06396568496711552s\n"
 "Time to solve (with t_interp): 0.12752164108678699s"

@@ -8,41 +8,14 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PyBaMM latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 10:57+0000\n"
+"POT-Creation-Date: 2026-12-21 18:32+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-
-#: ../../../source/examples/notebooks/models/compare-ecker-data.ipynb:11
-msgid ""
-"<div class=\"admonition tip\">\n"
-"    <p class=\"admonition-title\">\n"
-"        Tip\n"
-"    </p>\n"
-"    <p>\n"
-"        An interactive online version of this notebook is available, which "
-"can be\n"
-"        accessed via\n"
-"        <a href=\"https://githubtocolab.com/pybamm-team/PyBaMM/blob/main/"
-"docs/source/examples/notebooks/models/compare-ecker-data.ipynb\"\n"
-"        target=\"_blank\">\n"
-"        <img src=\"https://colab.research.google.com/assets/colab-badge."
-"svg\"\n"
-"        alt=\"Open this notebook in Google Colab\"/></a>\n"
-"    </p>\n"
-"        <hr>\n"
-"    <p>\n"
-"        Alternatively, you may\n"
-"        <a href=\"https://github.com/pybamm-team/PyBaMM/blob/main/docs/"
-"source/examples/notebooks/models/compare-ecker-data.ipynb\"\n"
-"        target=\"_blank\" download>\n"
-"        download this notebook</a> and run it offline.\n"
-"    </p>\n"
-"</div>"
-msgstr ""
 
 #: ../../../source/examples/notebooks/models/compare-ecker-data.ipynb:9
 msgid "Comparing with Experimental Data"
@@ -69,8 +42,8 @@ msgstr ""
 
 #: ../../../source/examples/notebooks/models/compare-ecker-data.ipynb:-1
 msgid ""
-"%pip install \"pybamm[plot,cite]\" -q    # install PyBaMM if it is not "
-"installed\n"
+"# Install PyBaMM if it is not installed\n"
+"%pip install \"pybamm[plot,cite]\" -q\n"
 "import os\n"
 "\n"
 "import matplotlib.pyplot as plt\n"
@@ -81,25 +54,7 @@ msgid ""
 "os.chdir(pybamm.__path__[0] + \"/..\")"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/compare-ecker-data.ipynb:51
-msgid ""
-"<pre>\n"
-"Note: you may need to restart the kernel to use updated packages.\n"
-"</pre>"
-msgstr ""
-
-#: ../../../source/examples/notebooks/models/compare-ecker-data.ipynb:57
-msgid ""
-"\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
-"Note: you may need to restart the kernel to use updated packages.\n"
-"\\end{sphinxVerbatim}"
-msgstr ""
-
-#: ../../../source/examples/notebooks/models/compare-ecker-data.ipynb:64
-msgid "Note: you may need to restart the kernel to use updated packages."
-msgstr ""
-
-#: ../../../source/examples/notebooks/models/compare-ecker-data.ipynb:75
+#: ../../../source/examples/notebooks/models/compare-ecker-data.ipynb:52
 msgid "We then load the Ecker data in from the ``.csv`` files using ``pandas``"
 msgstr ""
 
@@ -119,11 +74,11 @@ msgid ""
 ").to_numpy()"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/compare-ecker-data.ipynb:103
+#: ../../../source/examples/notebooks/models/compare-ecker-data.ipynb:80
 msgid "Note that the data is Time [s] vs Voltage [V]."
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/compare-ecker-data.ipynb:114
+#: ../../../source/examples/notebooks/models/compare-ecker-data.ipynb:91
 msgid ""
 "We load the DFN model and select the parameter set from the Ecker paper [1]. "
 "We update the C-rate an ``InputParameter`` so that we can re-run the same "
@@ -145,7 +100,7 @@ msgid ""
 "parameter_values.update({\"Current function [A]\": \"[input]\"})"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/compare-ecker-data.ipynb:140
+#: ../../../source/examples/notebooks/models/compare-ecker-data.ipynb:117
 msgid ""
 "For this comparison we choose a fine mesh of 1 finite volume per micron in "
 "the electrodes and separator and 1 finite volume per 0.1 micron in the "
@@ -170,7 +125,7 @@ msgid ""
 "}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/compare-ecker-data.ipynb:168
+#: ../../../source/examples/notebooks/models/compare-ecker-data.ipynb:145
 msgid ""
 "We create a simulation using our model, parameters and number of grid points"
 msgstr ""
@@ -185,7 +140,7 @@ msgid ""
 "var_pts=var_pts)"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/compare-ecker-data.ipynb:189
+#: ../../../source/examples/notebooks/models/compare-ecker-data.ipynb:166
 msgid "We can then solve the model for a 1C and 5C discharge"
 msgstr ""
 
@@ -213,7 +168,7 @@ msgid ""
 "    solutions[i] = sim.solution"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/compare-ecker-data.ipynb:225
+#: ../../../source/examples/notebooks/models/compare-ecker-data.ipynb:202
 msgid "Finally we plot the numerical solution against the experimental data"
 msgstr ""
 
@@ -247,7 +202,7 @@ msgid ""
 "plt.show()"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/compare-ecker-data.ipynb:275
+#: ../../../source/examples/notebooks/models/compare-ecker-data.ipynb:252
 msgid ""
 "For a 1C discharge we observe an excellent agreement between the model and "
 "experiment, both in terms of the overall shape of the curve and the "
@@ -255,11 +210,11 @@ msgid ""
 "in line with other implementations of the DFN (e.g. `[6] <#References>`__)."
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/compare-ecker-data.ipynb:287
+#: ../../../source/examples/notebooks/models/compare-ecker-data.ipynb:264
 msgid "References"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/compare-ecker-data.ipynb:289
+#: ../../../source/examples/notebooks/models/compare-ecker-data.ipynb:266
 msgid "The relevant papers for this notebook are:"
 msgstr ""
 
@@ -267,7 +222,7 @@ msgstr ""
 msgid "pybamm.print_citations()"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/compare-ecker-data.ipynb:310
+#: ../../../source/examples/notebooks/models/compare-ecker-data.ipynb:287
 msgid ""
 "<pre>\n"
 "[1] Weilong Ai, Ludwig Kraft, Johannes Sturm, Andreas Jossen, and Billy Wu. "
@@ -317,7 +272,7 @@ msgid ""
 "</pre>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/compare-ecker-data.ipynb:327
+#: ../../../source/examples/notebooks/models/compare-ecker-data.ipynb:304
 msgid ""
 "\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
 "[1] Weilong Ai, Ludwig Kraft, Johannes Sturm, Andreas Jossen, and Billy Wu. "
@@ -367,7 +322,7 @@ msgid ""
 "\\end{sphinxVerbatim}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/compare-ecker-data.ipynb:345
+#: ../../../source/examples/notebooks/models/compare-ecker-data.ipynb:322
 msgid ""
 "[1] Weilong Ai, Ludwig Kraft, Johannes Sturm, Andreas Jossen, and Billy Wu. "
 "Electrochemical thermal-mechanical modelling of stress inhomogeneity in "

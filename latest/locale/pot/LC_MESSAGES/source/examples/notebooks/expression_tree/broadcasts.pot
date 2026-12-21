@@ -8,41 +8,14 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PyBaMM latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 10:57+0000\n"
+"POT-Creation-Date: 2026-12-21 18:32+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-
-#: ../../../source/examples/notebooks/expression_tree/broadcasts.ipynb:11
-msgid ""
-"<div class=\"admonition tip\">\n"
-"    <p class=\"admonition-title\">\n"
-"        Tip\n"
-"    </p>\n"
-"    <p>\n"
-"        An interactive online version of this notebook is available, which "
-"can be\n"
-"        accessed via\n"
-"        <a href=\"https://githubtocolab.com/pybamm-team/PyBaMM/blob/main/"
-"docs/source/examples/notebooks/expression_tree/broadcasts.ipynb\"\n"
-"        target=\"_blank\">\n"
-"        <img src=\"https://colab.research.google.com/assets/colab-badge."
-"svg\"\n"
-"        alt=\"Open this notebook in Google Colab\"/></a>\n"
-"    </p>\n"
-"        <hr>\n"
-"    <p>\n"
-"        Alternatively, you may\n"
-"        <a href=\"https://github.com/pybamm-team/PyBaMM/blob/main/docs/"
-"source/examples/notebooks/expression_tree/broadcasts.ipynb\"\n"
-"        target=\"_blank\" download>\n"
-"        download this notebook</a> and run it offline.\n"
-"    </p>\n"
-"</div>"
-msgstr ""
 
 #: ../../../source/examples/notebooks/expression_tree/broadcasts.ipynb:9
 msgid "Broadcasts"
@@ -62,32 +35,14 @@ msgstr ""
 
 #: ../../../source/examples/notebooks/expression_tree/broadcasts.ipynb:-1
 msgid ""
-"%pip install \"pybamm[plot,cite]\" -q    # install PyBaMM if it is not "
-"installed\n"
+"# Install PyBaMM if it is not installed\n"
+"%pip install \"pybamm[plot,cite]\" -q\n"
 "import numpy as np\n"
 "\n"
 "import pybamm"
 msgstr ""
 
-#: ../../../source/examples/notebooks/expression_tree/broadcasts.ipynb:35
-msgid ""
-"<pre>\n"
-"Note: you may need to restart the kernel to use updated packages.\n"
-"</pre>"
-msgstr ""
-
-#: ../../../source/examples/notebooks/expression_tree/broadcasts.ipynb:41
-msgid ""
-"\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
-"Note: you may need to restart the kernel to use updated packages.\n"
-"\\end{sphinxVerbatim}"
-msgstr ""
-
-#: ../../../source/examples/notebooks/expression_tree/broadcasts.ipynb:48
-msgid "Note: you may need to restart the kernel to use updated packages."
-msgstr ""
-
-#: ../../../source/examples/notebooks/expression_tree/broadcasts.ipynb:59
+#: ../../../source/examples/notebooks/expression_tree/broadcasts.ipynb:36
 msgid ""
 "We also explicitly set up the discretisation that is used for this notebook. "
 "We use a small number of points in each domain, in order to easily visualise "
@@ -123,11 +78,11 @@ msgid ""
 "disc = pybamm.Discretisation(mesh, spatial_methods)"
 msgstr ""
 
-#: ../../../source/examples/notebooks/expression_tree/broadcasts.ipynb:99
+#: ../../../source/examples/notebooks/expression_tree/broadcasts.ipynb:76
 msgid "Primary broadcasts"
 msgstr ""
 
-#: ../../../source/examples/notebooks/expression_tree/broadcasts.ipynb:110
+#: ../../../source/examples/notebooks/expression_tree/broadcasts.ipynb:87
 msgid ""
 "Primary broadcasts are used to broadcast from a \"larger\" scale to a "
 "\"smaller\" scale, for example broadcasting temperature T(x) from the "
@@ -149,7 +104,7 @@ msgid ""
 "disc_T.evaluate(y=np.linspace(0, 1, 5))"
 msgstr ""
 
-#: ../../../source/examples/notebooks/expression_tree/broadcasts.ipynb:135
+#: ../../../source/examples/notebooks/expression_tree/broadcasts.ipynb:112
 msgid ""
 "<pre>\n"
 "array([[0.  ],\n"
@@ -160,7 +115,7 @@ msgid ""
 "</pre>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/expression_tree/broadcasts.ipynb:145
+#: ../../../source/examples/notebooks/expression_tree/broadcasts.ipynb:122
 msgid ""
 "\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
 "array([[0.  ],\n"
@@ -171,7 +126,7 @@ msgid ""
 "\\end{sphinxVerbatim}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/expression_tree/broadcasts.ipynb:156
+#: ../../../source/examples/notebooks/expression_tree/broadcasts.ipynb:133
 msgid ""
 "array([[0.  ],\n"
 "       [0.25],\n"
@@ -180,7 +135,7 @@ msgid ""
 "       [1.  ]])"
 msgstr ""
 
-#: ../../../source/examples/notebooks/expression_tree/broadcasts.ipynb:171
+#: ../../../source/examples/notebooks/expression_tree/broadcasts.ipynb:148
 msgid ""
 "We then broadcast ``T`` onto the \"negative particle\" domain (using primary "
 "broadcast as we are going from the larger electrode scale to the smaller "
@@ -198,7 +153,7 @@ msgid ""
 "disc_T.evaluate(y=np.linspace(0, 1, 5))"
 msgstr ""
 
-#: ../../../source/examples/notebooks/expression_tree/broadcasts.ipynb:195
+#: ../../../source/examples/notebooks/expression_tree/broadcasts.ipynb:172
 msgid ""
 "<pre>\n"
 "array([[0.  ],\n"
@@ -219,7 +174,7 @@ msgid ""
 "</pre>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/expression_tree/broadcasts.ipynb:215
+#: ../../../source/examples/notebooks/expression_tree/broadcasts.ipynb:192
 msgid ""
 "\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
 "array([[0.  ],\n"
@@ -240,7 +195,7 @@ msgid ""
 "\\end{sphinxVerbatim}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/expression_tree/broadcasts.ipynb:236
+#: ../../../source/examples/notebooks/expression_tree/broadcasts.ipynb:213
 msgid ""
 "array([[0.  ],\n"
 "       [0.  ],\n"
@@ -259,7 +214,7 @@ msgid ""
 "       [1.  ]])"
 msgstr ""
 
-#: ../../../source/examples/notebooks/expression_tree/broadcasts.ipynb:261
+#: ../../../source/examples/notebooks/expression_tree/broadcasts.ipynb:238
 msgid ""
 "The broadcasted object makes 3 (since the r-grid has 3 points) copies of "
 "each element of ``T`` and stacks them all up to give an object with size "
@@ -269,11 +224,11 @@ msgid ""
 "second x-grid point (where T=0.25 uniformly in r), etc"
 msgstr ""
 
-#: ../../../source/examples/notebooks/expression_tree/broadcasts.ipynb:273
+#: ../../../source/examples/notebooks/expression_tree/broadcasts.ipynb:250
 msgid "Secondary broadcasts"
 msgstr ""
 
-#: ../../../source/examples/notebooks/expression_tree/broadcasts.ipynb:284
+#: ../../../source/examples/notebooks/expression_tree/broadcasts.ipynb:261
 msgid ""
 "Secondary broadcasts are used to broadcast from a \"smaller\" scale to a "
 "\"larger\" scale, for example broadcasting SPM particle concentrations "
@@ -296,7 +251,7 @@ msgid ""
 "disc_c_s.evaluate(y=np.linspace(0, 1, 3))"
 msgstr ""
 
-#: ../../../source/examples/notebooks/expression_tree/broadcasts.ipynb:309
+#: ../../../source/examples/notebooks/expression_tree/broadcasts.ipynb:286
 msgid ""
 "<pre>\n"
 "array([[0. ],\n"
@@ -305,7 +260,7 @@ msgid ""
 "</pre>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/expression_tree/broadcasts.ipynb:317
+#: ../../../source/examples/notebooks/expression_tree/broadcasts.ipynb:294
 msgid ""
 "\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
 "array([[0. ],\n"
@@ -314,14 +269,14 @@ msgid ""
 "\\end{sphinxVerbatim}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/expression_tree/broadcasts.ipynb:326
+#: ../../../source/examples/notebooks/expression_tree/broadcasts.ipynb:303
 msgid ""
 "array([[0. ],\n"
 "       [0.5],\n"
 "       [1. ]])"
 msgstr ""
 
-#: ../../../source/examples/notebooks/expression_tree/broadcasts.ipynb:339
+#: ../../../source/examples/notebooks/expression_tree/broadcasts.ipynb:316
 msgid ""
 "We then broadcast ``c_s`` onto the \"negative electrode\" domain (using "
 "secondary broadcast as we are going from the smaller particle scale to the "
@@ -340,7 +295,7 @@ msgid ""
 "disc_broad_c_s.evaluate(y=np.linspace(0, 1, 3))"
 msgstr ""
 
-#: ../../../source/examples/notebooks/expression_tree/broadcasts.ipynb:363
+#: ../../../source/examples/notebooks/expression_tree/broadcasts.ipynb:340
 msgid ""
 "<pre>\n"
 "array([[0. ],\n"
@@ -361,7 +316,7 @@ msgid ""
 "</pre>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/expression_tree/broadcasts.ipynb:383
+#: ../../../source/examples/notebooks/expression_tree/broadcasts.ipynb:360
 msgid ""
 "\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
 "array([[0. ],\n"
@@ -382,7 +337,7 @@ msgid ""
 "\\end{sphinxVerbatim}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/expression_tree/broadcasts.ipynb:404
+#: ../../../source/examples/notebooks/expression_tree/broadcasts.ipynb:381
 msgid ""
 "array([[0. ],\n"
 "       [0.5],\n"
@@ -401,7 +356,7 @@ msgid ""
 "       [1. ]])"
 msgstr ""
 
-#: ../../../source/examples/notebooks/expression_tree/broadcasts.ipynb:429
+#: ../../../source/examples/notebooks/expression_tree/broadcasts.ipynb:406
 msgid ""
 "The broadcasted object makes 5 (since the x-grid has 5 points) identical "
 "copies of the whole variable ``c_s`` to give an object with size 5x3=15. In "
@@ -411,11 +366,11 @@ msgid ""
 "point (where c_s varies in r), etc"
 msgstr ""
 
-#: ../../../source/examples/notebooks/expression_tree/broadcasts.ipynb:441
+#: ../../../source/examples/notebooks/expression_tree/broadcasts.ipynb:418
 msgid "References"
 msgstr ""
 
-#: ../../../source/examples/notebooks/expression_tree/broadcasts.ipynb:443
+#: ../../../source/examples/notebooks/expression_tree/broadcasts.ipynb:420
 msgid "The relevant papers for this notebook are:"
 msgstr ""
 
@@ -427,7 +382,7 @@ msgstr ""
 msgid "pybamm.print_citations()"
 msgstr ""
 
-#: ../../../source/examples/notebooks/expression_tree/broadcasts.ipynb:464
+#: ../../../source/examples/notebooks/expression_tree/broadcasts.ipynb:441
 msgid ""
 "<pre>\n"
 "[1] Charles R. Harris, K. Jarrod Millman, Stéfan J. van der Walt, Ralf "
@@ -441,7 +396,7 @@ msgid ""
 "</pre>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/expression_tree/broadcasts.ipynb:472
+#: ../../../source/examples/notebooks/expression_tree/broadcasts.ipynb:449
 msgid ""
 "\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
 "[1] Charles R. Harris, K. Jarrod Millman, Stéfan J. van der Walt, Ralf "
@@ -455,7 +410,7 @@ msgid ""
 "\\end{sphinxVerbatim}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/expression_tree/broadcasts.ipynb:481
+#: ../../../source/examples/notebooks/expression_tree/broadcasts.ipynb:458
 msgid ""
 "[1] Charles R. Harris, K. Jarrod Millman, Stéfan J. van der Walt, Ralf "
 "Gommers, Pauli Virtanen, David Cournapeau, Eric Wieser, Julian Taylor, "

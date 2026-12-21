@@ -8,41 +8,14 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PyBaMM latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 10:57+0000\n"
+"POT-Creation-Date: 2026-12-21 18:32+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-
-#: ../../../source/examples/notebooks/performance/03-pybamm-solvers.ipynb:11
-msgid ""
-"<div class=\"admonition tip\">\n"
-"    <p class=\"admonition-title\">\n"
-"        Tip\n"
-"    </p>\n"
-"    <p>\n"
-"        An interactive online version of this notebook is available, which "
-"can be\n"
-"        accessed via\n"
-"        <a href=\"https://githubtocolab.com/pybamm-team/PyBaMM/blob/main/"
-"docs/source/examples/notebooks/performance/03-pybamm-solvers.ipynb\"\n"
-"        target=\"_blank\">\n"
-"        <img src=\"https://colab.research.google.com/assets/colab-badge."
-"svg\"\n"
-"        alt=\"Open this notebook in Google Colab\"/></a>\n"
-"    </p>\n"
-"        <hr>\n"
-"    <p>\n"
-"        Alternatively, you may\n"
-"        <a href=\"https://github.com/pybamm-team/PyBaMM/blob/main/docs/"
-"source/examples/notebooks/performance/03-pybamm-solvers.ipynb\"\n"
-"        target=\"_blank\" download>\n"
-"        download this notebook</a> and run it offline.\n"
-"    </p>\n"
-"</div>"
-msgstr ""
 
 #: ../../../source/examples/notebooks/performance/03-pybamm-solvers.ipynb:9
 msgid "The PyBaMM Solvers"
@@ -61,8 +34,8 @@ msgstr ""
 
 #: ../../../source/examples/notebooks/performance/03-pybamm-solvers.ipynb:-1
 msgid ""
-"%pip install \"pybamm[plot,cite]\" -q    # install PyBaMM if it is not "
-"installed\n"
+"# Install PyBaMM if it is not installed\n"
+"%pip install \"pybamm[plot,cite]\" -q\n"
 "import time\n"
 "\n"
 "import matplotlib.pyplot as plt\n"
@@ -71,71 +44,53 @@ msgid ""
 "import pybamm"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/03-pybamm-solvers.ipynb:38
+#: ../../../source/examples/notebooks/performance/03-pybamm-solvers.ipynb:39
 msgid ""
-"<pre>\n"
-"Note: you may need to restart the kernel to use updated packages.\n"
-"</pre>"
-msgstr ""
-
-#: ../../../source/examples/notebooks/performance/03-pybamm-solvers.ipynb:44
-msgid ""
-"\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
-"Note: you may need to restart the kernel to use updated packages.\n"
-"\\end{sphinxVerbatim}"
-msgstr ""
-
-#: ../../../source/examples/notebooks/performance/03-pybamm-solvers.ipynb:51
-msgid "Note: you may need to restart the kernel to use updated packages."
-msgstr ""
-
-#: ../../../source/examples/notebooks/performance/03-pybamm-solvers.ipynb:62
-msgid ""
-"The recommended solver in PyBaMM is the ```pybamm.IDAKLUSolver`` <https://"
+"The recommended solver in PyBaMM is the `pybamm.IDAKLUSolver <https://"
 "docs.pybamm.org/en/stable/source/api/solvers/idaklu_solver.html>`__: a "
 "direct wrapper around the Sundials IDAS solver, written and customised by "
 "the PyBaMM team to work well with PyBaMM's models. It is the default solver "
 "for all models and is recommended for essentially all use cases."
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/03-pybamm-solvers.ipynb:64
+#: ../../../source/examples/notebooks/performance/03-pybamm-solvers.ipynb:41
 msgid "Two experimental JAX-based solvers are also available:"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/03-pybamm-solvers.ipynb:66
+#: ../../../source/examples/notebooks/performance/03-pybamm-solvers.ipynb:43
 msgid ""
-"```pybamm.IDAKLUJax`` <https://docs.pybamm.org/en/stable/source/api/solvers/"
+"`pybamm.IDAKLUJax <https://docs.pybamm.org/en/stable/source/api/solvers/"
 "idaklu_jax.html>`__ (*experimental*): a `JAX <https://jax.readthedocs.io/en/"
 "latest/index.html>`__ wrapper around the ``IDAKLUSolver`` that allows it to "
 "be used within a JAX model. Recommended for use on Linux or macOS."
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/03-pybamm-solvers.ipynb:67
+#: ../../../source/examples/notebooks/performance/03-pybamm-solvers.ipynb:44
 msgid ""
-"```pybamm.JaxSolver`` <https://docs.pybamm.org/en/stable/source/api/solvers/"
+"`pybamm.JaxSolver <https://docs.pybamm.org/en/stable/source/api/solvers/"
 "jax_solver.html>`__ (*experimental*): a pure JAX solver that uses the "
 "``jax`` library to solve the model equations. Recommended for use on Linux "
 "or macOS."
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/03-pybamm-solvers.ipynb:70
+#: ../../../source/examples/notebooks/performance/03-pybamm-solvers.ipynb:47
 msgid "Solver features"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/03-pybamm-solvers.ipynb:72
+#: ../../../source/examples/notebooks/performance/03-pybamm-solvers.ipynb:49
 msgid ""
 "**Speed**: The IDAKLU solver is fast both for solving models and for post-"
 "processing output variables."
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/03-pybamm-solvers.ipynb:73
+#: ../../../source/examples/notebooks/performance/03-pybamm-solvers.ipynb:50
 msgid ""
 "**Sensitivity analysis**: The IDAKLU solver can compute forward model "
 "sensitivities with respect to input parameters, using the Sundials IDAS "
 "solver."
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/03-pybamm-solvers.ipynb:74
+#: ../../../source/examples/notebooks/performance/03-pybamm-solvers.ipynb:51
 msgid ""
 "**Adjoint sensitivity analysis**: Either adjoint sensitivity analysis or "
 "reverse-mode auto differentiation is useful to compute sensitivities when "
@@ -145,7 +100,7 @@ msgid ""
 "goal."
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/03-pybamm-solvers.ipynb:75
+#: ../../../source/examples/notebooks/performance/03-pybamm-solvers.ipynb:52
 msgid ""
 "**Parallelism**: If a list of input parameters is passed to the solver, the "
 "IDAKLU solver can solve the model in parallel for each parameter using "
@@ -154,7 +109,7 @@ msgid ""
 "a single solve using OpenMP and the Sundials NVECTOR_OPENMP implementation."
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/03-pybamm-solvers.ipynb:76
+#: ../../../source/examples/notebooks/performance/03-pybamm-solvers.ipynb:53
 msgid ""
 "**GPU acceleration**: Currently only the pure JAX solver supports GPU "
 "acceleration. There is some experimental support for GPU acceleration via a "
@@ -162,7 +117,7 @@ msgid ""
 "development."
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/03-pybamm-solvers.ipynb:77
+#: ../../../source/examples/notebooks/performance/03-pybamm-solvers.ipynb:54
 msgid ""
 "**Events**: The IDAKLU solver supports events, which trigger an action when "
 "a certain condition is met (the main use case being to stop the solver "
@@ -171,7 +126,7 @@ msgid ""
 "events."
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/03-pybamm-solvers.ipynb:78
+#: ../../../source/examples/notebooks/performance/03-pybamm-solvers.ipynb:55
 msgid ""
 "**Evaluation and interpolation points**: All solvers take a list of time "
 "points to evaluate the solution (the ``t_eval`` argument), which stops the "
@@ -181,22 +136,23 @@ msgid ""
 "calculation."
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/03-pybamm-solvers.ipynb:79
+#: ../../../source/examples/notebooks/performance/03-pybamm-solvers.ipynb:56
 msgid ""
 "**Other features**: The Sundials solvers have many features that change how "
 "the solver works (tolerances, linear solvers, minimum step sizes, etc.); see "
 "the `Sundials docs <https://sundials.readthedocs.io/en/latest/>`__. Many of "
 "these are exposed and documented in the IDAKLU solver (see the `docs "
-"<https://docs.pybamm.org/en/stable/source/api/solvers/idaklu_solver."
-"html>`__). If PyBaMM does not expose a feature you need, please post an "
-"issue on the `GitHub page <https://github.com/pybamm-team/PyBaMM/issues>`__."
+"<https://docs.pybamm.org/en/stable/source/api/solvers/"
+"idaklu_solver.html>`__). If PyBaMM does not expose a feature you need, "
+"please post an issue on the `GitHub page <https://github.com/pybamm-team/"
+"PyBaMM/issues>`__."
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/03-pybamm-solvers.ipynb:83
+#: ../../../source/examples/notebooks/performance/03-pybamm-solvers.ipynb:60
 msgid "Solver timing"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/03-pybamm-solvers.ipynb:85
+#: ../../../source/examples/notebooks/performance/03-pybamm-solvers.ipynb:62
 msgid ""
 "Below we look at the solve time for the ``IDAKLUSolver`` on the SPM, SPMe "
 "and DFN models with their default options, separating the first solve (which "
@@ -243,7 +199,7 @@ msgid ""
 "plt.show()"
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/03-pybamm-solvers.ipynb:144
+#: ../../../source/examples/notebooks/performance/03-pybamm-solvers.ipynb:121
 msgid ""
 "The \"First solve\" bars include the solver setup time, which for these "
 "relatively small problems is significant. The \"Second solve\" bars exclude "
@@ -252,7 +208,7 @@ msgid ""
 "voltage."
 msgstr ""
 
-#: ../../../source/examples/notebooks/performance/03-pybamm-solvers.ipynb:146
+#: ../../../source/examples/notebooks/performance/03-pybamm-solvers.ipynb:123
 msgid ""
 "The IDAKLU solver is customised to work well with PyBaMM's models, and its "
 "online (via ``t_eval``) and post-processing interpolation features mean "

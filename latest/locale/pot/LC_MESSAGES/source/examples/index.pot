@@ -8,56 +8,61 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PyBaMM latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 10:57+0000\n"
+"POT-Creation-Date: 2026-12-21 18:32+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: ../../../source/examples/index.rst:10
-msgid "Getting Started"
+#: ../../../source/examples/index.rst:9
+msgid "Tutorials"
 msgstr ""
 
-#: ../../../source/examples/index.rst:25
-msgid "Creating Models"
+#: ../../../source/examples/index.rst:9
+msgid "Battery models"
 msgstr ""
 
-#: ../../../source/examples/index.rst:37
+#: ../../../source/examples/index.rst:9
+msgid "Thermal models and cell geometry"
+msgstr ""
+
+#: ../../../source/examples/index.rst:9
+msgid "Degradation"
+msgstr ""
+
+#: ../../../source/examples/index.rst:9
+msgid "Experiments and simulations"
+msgstr ""
+
+#: ../../../source/examples/index.rst:9
+msgid "Parameters and data"
+msgstr ""
+
+#: ../../../source/examples/index.rst:9
+msgid "Validation"
+msgstr ""
+
+#: ../../../source/examples/index.rst:9
+msgid "Outputs and plotting"
+msgstr ""
+
+#: ../../../source/examples/index.rst:9
+msgid "Solvers and numerics"
+msgstr ""
+
+#: ../../../source/examples/index.rst:9
 msgid "Performance"
 msgstr ""
 
-#: ../../../source/examples/index.rst:49
-msgid "Expression Tree"
+#: ../../../source/examples/index.rst:9
+msgid "Creating models"
 msgstr ""
 
-#: ../../../source/examples/index.rst:56
-msgid "Models"
-msgstr ""
-
-#: ../../../source/examples/index.rst:98
-msgid "Parameterization"
-msgstr ""
-
-#: ../../../source/examples/index.rst:109
-msgid "Simulations and Experiments"
-msgstr ""
-
-#: ../../../source/examples/index.rst:122
-msgid "Plotting"
-msgstr ""
-
-#: ../../../source/examples/index.rst:129
-msgid "Solvers"
-msgstr ""
-
-#: ../../../source/examples/index.rst:138
-msgid "Spatial Methods"
-msgstr ""
-
-#: ../../../source/examples/index.rst:144
-msgid "Miscellaneous Notebooks"
+#: ../../../source/examples/index.rst:9
+msgid "Inside PyBaMM"
 msgstr ""
 
 #: ../../../source/examples/index.rst:4
@@ -66,8 +71,280 @@ msgstr ""
 
 #: ../../../source/examples/index.rst:6
 msgid ""
-"This folder contains a collection of Jupyter notebooks that demonstrate how "
-"to use PyBaMM and reveal some of its functionalities and inner workings. The "
-"notebooks are organised into subfolders, and can be viewed in the galleries "
-"below."
+"Notebooks that show PyBaMM at work, from a first simulation to writing your "
+"own model. Each one runs as it is in Google Colab, or download it from "
+"GitHub to run on your own machine."
+msgstr ""
+
+#: ../../../source/examples/index.rst:-1
+msgid ""
+"model = pybamm.lithium_ion.DFN()\n"
+"geometry = model.default_geometry\n"
+"param = model.default_parameter_values\n"
+"param.process_model(model)\n"
+"param.process_geometry(geometry)"
+msgstr ""
+
+#: ../../../source/examples/index.rst:-1
+msgid ""
+"model = pybamm.lithium_ion.SPMe()\n"
+"simulation = pybamm.Simulation(model)"
+msgstr ""
+
+#: ../../../source/examples/index.rst:-1
+msgid ""
+"L_n = parameter_values[\"Negative electrode thickness [m]\"]\n"
+"L_s = parameter_values[\"Separator thickness [m]\"]\n"
+"L_p = parameter_values[\"Positive electrode thickness [m]\"]\n"
+"eps_n_0 = parameter_values[\"Negative electrode porosity\"]\n"
+"eps_p_0 = parameter_values[\"Positive electrode porosity\"]\n"
+"eps_s_n_0 = parameter_values[\"Negative electrode active material volume "
+"fraction\"]\n"
+"eps_s_p_0 = parameter_values[\"Positive electrode active material volume "
+"fraction\"]\n"
+"eps_ns = ["
+msgstr ""
+
+#: ../../../source/examples/index.rst:-1
+msgid ""
+"L_n = model.param.n.L  # Negative electrode thickness [m]\n"
+"L_s = model.param.s.L  # Separator thickness [m]\n"
+"L_ref = L_n + L_s / 2  # Reference electrode position [m]\n"
+"model.insert_reference_electrode(L_ref)"
+msgstr ""
+
+#: ../../../source/examples/index.rst:-1
+msgid ""
+"models = {\n"
+"    \"current sigmoid\": pybamm.lithium_ion.DFN(\n"
+"        {\n"
+"            \"open-circuit potential\": ((\"single\", \"current sigmoid\"), "
+"\"single\"),\n"
+"            \"particle phases\": (\"2\", \"1\"),\n"
+"            \"thermal\": \"lumped\",\n"
+"        }\n"
+"    ),"
+msgstr ""
+
+#: ../../../source/examples/index.rst:-1
+msgid ""
+"for t_label in te_opts:\n"
+"    model = pybamm.lithium_ion.DFN(\n"
+"        options={\"transport efficiency\": t_label}\n"
+"    )  # Doyle-Fuller-Newman model\n"
+"    sim = pybamm.Simulation(model, parameter_values=parameter_values)\n"
+"    sols.append(sim.solve([0, 3600]))  # solve for 1 hour"
+msgstr ""
+
+#: ../../../source/examples/index.rst:-1
+msgid ""
+"options = {\"cell geometry\": \"arbitrary\", \"thermal\": \"lumped\"}\n"
+"arbitrary_lumped_model = pybamm.lithium_ion.DFN(options)\n"
+"options = {\"cell geometry\": \"pouch\", \"thermal\": \"lumped\"}\n"
+"pouch_lumped_model = pybamm.lithium_ion.DFN(options)"
+msgstr ""
+
+#: ../../../source/examples/index.rst:-1
+msgid ""
+"options = {\"particle\": \"quadratic profile\", \"thermal\": \"lumped\"}"
+msgstr ""
+
+#: ../../../source/examples/index.rst:-1
+msgid ""
+"model = pybamm.lithium_ion.DFN(\n"
+"    options={\n"
+"        \"particle\": \"Fickian diffusion\",\n"
+"        \"particle mechanics\": \"swelling and cracking\",  # other options "
+"are \"none\", \"swelling only\"\n"
+"    }\n"
+")"
+msgstr ""
+
+#: ../../../source/examples/index.rst:-1
+msgid ""
+"model = pybamm.lithium_ion.DFN(\n"
+"    options={\n"
+"        \"SEI\": \"solvent-diffusion limited\",\n"
+"        \"SEI porosity change\": \"false\",\n"
+"        \"particle mechanics\": \"swelling only\",\n"
+"        \"loss of active material\": \"stress-driven\",\n"
+"    }\n"
+")"
+msgstr ""
+
+#: ../../../source/examples/index.rst:-1
+msgid ""
+"s = pybamm.step.string\n"
+"experiment = pybamm.Experiment(\n"
+"    [\n"
+"        s(\"Discharge at 1C for 1 hour\", start_time=datetime(1, 1, 1, 8, 0, "
+"0)),\n"
+"        s(\"Charge at C/3 for 10 minutes\", start_time=datetime(1, 1, 1, 8, "
+"30, 0)),\n"
+"        s(\"Discharge at C/2 for 30 minutes\", start_time=datetime(1, 1, 1, "
+"9, 0, 0)),\n"
+"        s(\"Rest for 1 hour\"),\n"
+"    ]"
+msgstr ""
+
+#: ../../../source/examples/index.rst:-1
+msgid ""
+"class CustomCallback(pybamm.callbacks.Callback):\n"
+"    def on_experiment_end(self, logs):\n"
+"        print(f\"We are at the end of the simulation. Logs are {logs}\")"
+msgstr ""
+
+#: ../../../source/examples/index.rst:-1
+msgid ""
+"spm = pybamm.lithium_ion.SPM()\n"
+"sim_spm_cccv = pybamm.Simulation(spm, experiment=experiment)\n"
+"sol_spm_cccv = sim_spm_cccv.solve(initial_soc=0)\n"
+"new_dfn = model.set_initial_conditions_from(sol_spm_cccv, inplace=False)\n"
+"sim_US06_3 = pybamm.Simulation(new_dfn, parameter_values=param)\n"
+"sol_US06_3 = sim_US06_3.solve()"
+msgstr ""
+
+#: ../../../source/examples/index.rst:-1
+msgid ""
+"model = pybamm.lithium_ion.DFN()\n"
+"param = model.default_parameter_values\n"
+"param[\"Current function [A]\"] = \"[input]\""
+msgstr ""
+
+#: ../../../source/examples/index.rst:-1
+msgid ""
+"data_loader = pybamm.DataLoader()\n"
+"data_loader.show_registry()"
+msgstr ""
+
+#: ../../../source/examples/index.rst:-1
+msgid ""
+"options = {\"thermal\": \"lumped\", \"dimensionality\": 0, \"cell "
+"geometry\": \"arbitrary\"}\n"
+"model = pybamm.lithium_ion.DFN(options=options)\n"
+"param = pybamm.ParameterValues(\"ORegan2022\")"
+msgstr ""
+
+#: ../../../source/examples/index.rst:-1
+msgid ""
+"dfn_model = pybamm.lithium_ion.DFN()\n"
+"dfn_sim = pybamm.Simulation(dfn_model)\n"
+"dfn_sim.build()\n"
+"dfn_sim.save_model(\"sim_model_example\")"
+msgstr ""
+
+#: ../../../source/examples/index.rst:-1
+msgid ""
+"t_start = time.time()\n"
+"data = jax.vmap(\n"
+"    jax.grad(\n"
+"        jax_solver.get_var(\"Voltage [V]\"),\n"
+"        argnums=1,  # take derivative with respect to `inputs`\n"
+"    ),\n"
+"    in_axes=(0, None),  # map time over the 0th dimension and do not map "
+"inputs\n"
+")(t_eval, inputs)"
+msgstr ""
+
+#: ../../../source/examples/index.rst:-1
+msgid ""
+"model = pybamm.lithium_ion.SPM()\n"
+"parameter_values = model.default_parameter_values\n"
+"parameter_values[\"Current function [A]\"] = \"[input]\""
+msgstr ""
+
+#: ../../../source/examples/index.rst:-1
+msgid ""
+"sim = pybamm.Simulation(pybamm.lithium_ion.SPM())\n"
+"sol = sim.solve([0, 10])\n"
+"print(\"solution was generated at times\", sol.t)"
+msgstr ""
+
+#: ../../../source/examples/index.rst:-1
+msgid ""
+"model = pybamm.lithium_ion.DFN()\n"
+"print(\"The model state variables are:\", [var.name for var in model.rhs])\n"
+"sim = pybamm.Simulation(model)\n"
+"sim.build()\n"
+"print(\n"
+"    \"The concatenated state vector is a vector of shape\",\n"
+"    sim.built_model.concatenated_rhs.shape,\n"
+")"
+msgstr ""
+
+#: ../../../source/examples/index.rst:-1
+msgid ""
+"model = pybamm.lithium_ion.DFN()\n"
+"params = model.default_parameter_values\n"
+"params[\"Current function [A]\"] = \"[input]\"\n"
+"sim = pybamm.Simulation(model, parameter_values=params, solver=solver)\n"
+"sim.solve(\n"
+"    [0, 3600], inputs=[{\"Current function [A]\": 1}, {\"Current function [A]"
+"\": 0.5}]\n"
+")"
+msgstr ""
+
+#: ../../../source/examples/index.rst:-1
+msgid ""
+"full_model = pybamm.BaseModel(name=\"full model\")\n"
+"reduced_model = pybamm.BaseModel(name=\"reduced model\")"
+msgstr ""
+
+#: ../../../source/examples/index.rst:-1
+msgid ""
+"phi_e_s = pybamm.Variable(\"Separator electrolyte potential [V]\", "
+"domain=\"separator\")\n"
+"phi_e_p = pybamm.Variable(\n"
+"    \"Positive electrolyte potential [V]\", domain=\"positive electrode\"\n"
+")"
+msgstr ""
+
+#: ../../../source/examples/index.rst:-1
+msgid ""
+"k = pybamm.Parameter(\"Reaction rate constant [m.s-1]\")\n"
+"L_0 = pybamm.Parameter(\"Initial thickness [m]\")\n"
+"V_hat = pybamm.Parameter(\"Partial molar volume [m3.mol-1]\")\n"
+"c_inf = pybamm.Parameter(\"Bulk electrolyte solvent concentration "
+"[mol.m-3]\")\n"
+"def D(cc):\n"
+"    return pybamm.FunctionParameter(\n"
+"        \"Diffusivity [m2.s-1]\", {\"Solvent concentration [mol.m-3]\": cc}\n"
+"    )"
+msgstr ""
+
+#: ../../../source/examples/index.rst:-1
+msgid ""
+"class Particle(pybamm.BaseSubModel):\n"
+"    def __init__(self, param, domain, options=None):\n"
+"        super().__init__(param, domain, options=options)\n"
+"    def get_fundamental_variables(self):\n"
+"        c = pybamm.Variable(\"Concentration\", domain=\"negative "
+"particle\")\n"
+"        c_surf = pybamm.surf(c)\n"
+"        N = -pybamm.grad(c)\n"
+"        variables = {"
+msgstr ""
+
+#: ../../../source/examples/index.rst:-1
+msgid ""
+"model = pybamm.lithium_ion.SPM()\n"
+"simulation = pybamm.Simulation(model)"
+msgstr ""
+
+#: ../../../source/examples/index.rst:-1
+msgid ""
+"primary_broad_T = pybamm.PrimaryBroadcast(T, \"negative particle\")\n"
+"disc_T = disc.process_symbol(primary_broad_T)\n"
+"disc_T.evaluate(y=np.linspace(0, 1, 5))"
+msgstr ""
+
+#: ../../../source/examples/index.rst:-1
+msgid ""
+"model.submodels[\"negative primary particle\"] = (\n"
+"    pybamm.particle.XAveragedPolynomialProfile(\n"
+"        model.param,\n"
+"        \"negative\",\n"
+"        options={**model.options, \"particle\": \"uniform profile\"},\n"
+"    )\n"
+")"
 msgstr ""

@@ -8,42 +8,14 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PyBaMM latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 10:57+0000\n"
+"POT-Creation-Date: 2026-12-21 18:32+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-
-#: ../../../source/examples/notebooks/getting_started/tutorial-8-solver-options.ipynb:11
-msgid ""
-"<div class=\"admonition tip\">\n"
-"    <p class=\"admonition-title\">\n"
-"        Tip\n"
-"    </p>\n"
-"    <p>\n"
-"        An interactive online version of this notebook is available, which "
-"can be\n"
-"        accessed via\n"
-"        <a href=\"https://githubtocolab.com/pybamm-team/PyBaMM/blob/main/"
-"docs/source/examples/notebooks/getting_started/tutorial-8-solver-options."
-"ipynb\"\n"
-"        target=\"_blank\">\n"
-"        <img src=\"https://colab.research.google.com/assets/colab-badge."
-"svg\"\n"
-"        alt=\"Open this notebook in Google Colab\"/></a>\n"
-"    </p>\n"
-"        <hr>\n"
-"    <p>\n"
-"        Alternatively, you may\n"
-"        <a href=\"https://github.com/pybamm-team/PyBaMM/blob/main/docs/"
-"source/examples/notebooks/getting_started/tutorial-8-solver-options.ipynb\"\n"
-"        target=\"_blank\" download>\n"
-"        download this notebook</a> and run it offline.\n"
-"    </p>\n"
-"</div>"
-msgstr ""
 
 #: ../../../source/examples/notebooks/getting_started/tutorial-8-solver-options.ipynb:9
 msgid "Tutorial 8 - Solver options"
@@ -69,8 +41,8 @@ msgid ""
 "solve time. It is good practice to conduct a tolerance study, where you "
 "simulate the same problem with a tighter tolerances and compare the results. "
 "We do not show how to do this here, but we give an example of a mesh "
-"resolution study in the `next tutorial <./tutorial-9-changing-the-mesh."
-"ipynb>`__, which is conducted in a similar way."
+"resolution study in the `next tutorial <./tutorial-9-changing-the-"
+"mesh.ipynb>`__, which is conducted in a similar way."
 msgstr ""
 
 #: ../../../source/examples/notebooks/getting_started/tutorial-8-solver-options.ipynb:-1
@@ -79,38 +51,20 @@ msgstr ""
 
 #: ../../../source/examples/notebooks/getting_started/tutorial-8-solver-options.ipynb:-1
 msgid ""
-"%pip install \"pybamm[plot,cite]\" -q    # install PyBaMM if it is not "
-"installed\n"
+"# Install PyBaMM if it is not installed\n"
+"%pip install \"pybamm[plot,cite]\" -q\n"
 "import pybamm"
 msgstr ""
 
-#: ../../../source/examples/notebooks/getting_started/tutorial-8-solver-options.ipynb:36
-msgid ""
-"<pre>\n"
-"Note: you may need to restart the kernel to use updated packages.\n"
-"</pre>"
-msgstr ""
-
-#: ../../../source/examples/notebooks/getting_started/tutorial-8-solver-options.ipynb:42
-msgid ""
-"\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
-"Note: you may need to restart the kernel to use updated packages.\n"
-"\\end{sphinxVerbatim}"
-msgstr ""
-
-#: ../../../source/examples/notebooks/getting_started/tutorial-8-solver-options.ipynb:49
-msgid "Note: you may need to restart the kernel to use updated packages."
-msgstr ""
-
-#: ../../../source/examples/notebooks/getting_started/tutorial-8-solver-options.ipynb:60
+#: ../../../source/examples/notebooks/getting_started/tutorial-8-solver-options.ipynb:37
 msgid ""
 "Here we will change the absolute and relative tolerances of the "
 "``IDAKLUSolver``, which is the default solver in PyBaMM. For a list of all "
-"the solver options please consult the `documentation <https://docs.pybamm."
-"org/en/latest/source/api/solvers/index.html>`__."
+"the solver options please consult the `documentation <https://"
+"docs.pybamm.org/en/latest/source/api/solvers/index.html>`__."
 msgstr ""
 
-#: ../../../source/examples/notebooks/getting_started/tutorial-8-solver-options.ipynb:62
+#: ../../../source/examples/notebooks/getting_started/tutorial-8-solver-options.ipynb:39
 msgid ""
 "We will solve the DFN with all the default options using the \"baseline\" "
 "solver and a \"high-accuracy\" solver. For demonstration purposes we change "
@@ -129,7 +83,7 @@ msgid ""
 "param[\"Lower voltage cut-off [V]\"] = 3.6"
 msgstr ""
 
-#: ../../../source/examples/notebooks/getting_started/tutorial-8-solver-options.ipynb:85
+#: ../../../source/examples/notebooks/getting_started/tutorial-8-solver-options.ipynb:62
 msgid ""
 "Next we define two instances of the solver, one using the \"baseline\" mode "
 "and the other using the \"high-accuracy\" mode. Note how we also pass the "
@@ -146,7 +100,7 @@ msgid ""
 "solver_high_accuracy = pybamm.IDAKLUSolver(rtol=1e-8, atol=1e-12)"
 msgstr ""
 
-#: ../../../source/examples/notebooks/getting_started/tutorial-8-solver-options.ipynb:107
+#: ../../../source/examples/notebooks/getting_started/tutorial-8-solver-options.ipynb:84
 msgid ""
 "Then we can create two different simulations (one for each model, where this "
 "is set using the ``solver`` keyword argument) and we solve them. We then "
@@ -170,8 +124,8 @@ msgid ""
 "sim_baseline.solve([0, 3600])\n"
 "print(f\"Baseline mode solve time: {sim_baseline.solution.solve_time}\")\n"
 "sim_high_accuracy.solve([0, 3600])\n"
-"print(f\"High accuracy mode solve time: {sim_high_accuracy.solution."
-"solve_time}\")\n"
+"print(f\"High accuracy mode solve time: "
+"{sim_high_accuracy.solution.solve_time}\")\n"
 "\n"
 "# plot solutions\n"
 "pybamm.dynamic_plot(\n"
@@ -180,7 +134,7 @@ msgid ""
 ")"
 msgstr ""
 
-#: ../../../source/examples/notebooks/getting_started/tutorial-8-solver-options.ipynb:145
+#: ../../../source/examples/notebooks/getting_started/tutorial-8-solver-options.ipynb:122
 msgid ""
 "<pre>\n"
 "Baseline mode solve time: 18.530 ms\n"
@@ -188,7 +142,7 @@ msgid ""
 "</pre>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/getting_started/tutorial-8-solver-options.ipynb:152
+#: ../../../source/examples/notebooks/getting_started/tutorial-8-solver-options.ipynb:129
 msgid ""
 "\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
 "Baseline mode solve time: 18.530 ms\n"
@@ -196,20 +150,20 @@ msgid ""
 "\\end{sphinxVerbatim}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/getting_started/tutorial-8-solver-options.ipynb:160
+#: ../../../source/examples/notebooks/getting_started/tutorial-8-solver-options.ipynb:137
 msgid ""
 "Baseline mode solve time: 18.530 ms\n"
 "High accuracy mode solve time: 72.792 ms"
 msgstr ""
 
-#: ../../../source/examples/notebooks/getting_started/tutorial-8-solver-options.ipynb:174
+#: ../../../source/examples/notebooks/getting_started/tutorial-8-solver-options.ipynb:151
 msgid ""
 "<script type=\"application/vnd.jupyter.widget-view+json\">{\"model_id\": "
 "\"5c64beb9c0844c2cb825dcdc9d1d485f\", \"version_major\": 2, "
 "\"version_minor\": 0}</script>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/getting_started/tutorial-8-solver-options.ipynb:185
+#: ../../../source/examples/notebooks/getting_started/tutorial-8-solver-options.ipynb:162
 msgid ""
 "<pre>\n"
 "interactive(children=(FloatSlider(value=0.0, description=&#39;t&#39;, "
@@ -217,7 +171,7 @@ msgid ""
 "</pre>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/getting_started/tutorial-8-solver-options.ipynb:191
+#: ../../../source/examples/notebooks/getting_started/tutorial-8-solver-options.ipynb:168
 msgid ""
 "\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
 "interactive(children=(FloatSlider(value=0.0, description='t', "
@@ -225,54 +179,54 @@ msgid ""
 "\\end{sphinxVerbatim}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/getting_started/tutorial-8-solver-options.ipynb:198
+#: ../../../source/examples/notebooks/getting_started/tutorial-8-solver-options.ipynb:175
 msgid ""
 "interactive(children=(FloatSlider(value=0.0, description='t', "
 "max=2131.2942345359825, step=21.312942345359826)…"
 msgstr ""
 
-#: ../../../source/examples/notebooks/getting_started/tutorial-8-solver-options.ipynb:210
+#: ../../../source/examples/notebooks/getting_started/tutorial-8-solver-options.ipynb:187
 msgid ""
 "<pre>\n"
 "&lt;pybamm.plotting.quick_plot.QuickPlot at 0x17370e250&gt;\n"
 "</pre>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/getting_started/tutorial-8-solver-options.ipynb:216
+#: ../../../source/examples/notebooks/getting_started/tutorial-8-solver-options.ipynb:193
 msgid ""
 "\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
 "<pybamm.plotting.quick\\_plot.QuickPlot at 0x17370e250>\n"
 "\\end{sphinxVerbatim}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/getting_started/tutorial-8-solver-options.ipynb:223
+#: ../../../source/examples/notebooks/getting_started/tutorial-8-solver-options.ipynb:200
 msgid "<pybamm.plotting.quick_plot.QuickPlot at 0x17370e250>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/getting_started/tutorial-8-solver-options.ipynb:234
+#: ../../../source/examples/notebooks/getting_started/tutorial-8-solver-options.ipynb:211
 msgid ""
 "We see that both solvers give very similar solutions and that the \"high "
 "accuracy\" solver, as the name suggests, runs more slowly."
 msgstr ""
 
-#: ../../../source/examples/notebooks/getting_started/tutorial-8-solver-options.ipynb:236
+#: ../../../source/examples/notebooks/getting_started/tutorial-8-solver-options.ipynb:213
 msgid ""
 "Usually the default solver options provide a good combination of speed and "
 "accuracy, but we encourage you to investigate different solvers and options "
 "to find the best combination for your problem."
 msgstr ""
 
-#: ../../../source/examples/notebooks/getting_started/tutorial-8-solver-options.ipynb:238
+#: ../../../source/examples/notebooks/getting_started/tutorial-8-solver-options.ipynb:215
 msgid ""
 "In the `next tutorial <./tutorial-9-changing-the-mesh.ipynb>`__ we show how "
 "to change the mesh."
 msgstr ""
 
-#: ../../../source/examples/notebooks/getting_started/tutorial-8-solver-options.ipynb:250
+#: ../../../source/examples/notebooks/getting_started/tutorial-8-solver-options.ipynb:227
 msgid "References"
 msgstr ""
 
-#: ../../../source/examples/notebooks/getting_started/tutorial-8-solver-options.ipynb:252
+#: ../../../source/examples/notebooks/getting_started/tutorial-8-solver-options.ipynb:229
 msgid "The relevant papers for this notebook are:"
 msgstr ""
 
@@ -284,7 +238,7 @@ msgstr ""
 msgid "pybamm.print_citations()"
 msgstr ""
 
-#: ../../../source/examples/notebooks/getting_started/tutorial-8-solver-options.ipynb:273
+#: ../../../source/examples/notebooks/getting_started/tutorial-8-solver-options.ipynb:250
 msgid ""
 "<pre>\n"
 "[1] Joel A. E. Andersson, Joris Gillis, Greg Horn, James B. Rawlings, and "
@@ -320,7 +274,7 @@ msgid ""
 "</pre>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/getting_started/tutorial-8-solver-options.ipynb:287
+#: ../../../source/examples/notebooks/getting_started/tutorial-8-solver-options.ipynb:264
 msgid ""
 "\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
 "[1] Joel A. E. Andersson, Joris Gillis, Greg Horn, James B. Rawlings, and "
@@ -356,7 +310,7 @@ msgid ""
 "\\end{sphinxVerbatim}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/getting_started/tutorial-8-solver-options.ipynb:302
+#: ../../../source/examples/notebooks/getting_started/tutorial-8-solver-options.ipynb:279
 msgid ""
 "[1] Joel A. E. Andersson, Joris Gillis, Greg Horn, James B. Rawlings, and "
 "Moritz Diehl. CasADi – A software framework for nonlinear optimization and "

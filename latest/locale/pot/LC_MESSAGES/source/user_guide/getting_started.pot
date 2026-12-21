@@ -8,44 +8,84 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PyBaMM latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 10:57+0000\n"
+"POT-Creation-Date: 2026-12-21 18:32+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
 #: ../../../source/user_guide/getting_started.md:1
-msgid "Getting Started"
+msgid "Getting started"
 msgstr ""
 
 #: ../../../source/user_guide/getting_started.md:3
-msgid ""
-"The easiest way to use PyBaMM is to run a 1C constant-current discharge with "
-"a model of your choice with all the default settings:"
+msgid "Install"
 msgstr ""
 
 #: ../../../source/user_guide/getting_started.md:5
+msgid "pip install \"pybamm[plot,cite]\"\n"
+msgstr ""
+
+#: ../../../source/user_guide/getting_started.md:9
 msgid ""
-"import pybamm\n"
-"\n"
-"model = pybamm.lithium_ion.DFN()  # Doyle-Fuller-Newman model\n"
-"sim = pybamm.Simulation(model)\n"
-"sim.solve([0, 3600])  # solve for 1 hour\n"
-"sim.plot()\n"
+"PyBaMM runs on Linux, macOS and Windows with Python 3.11 to 3.15. The `plot` "
+"and `cite` extras add plotting and citation formatting; see [Installation]"
+"(installation/index.rst) for uv, conda and the other extras. To try PyBaMM "
+"without installing it, open {colab}`Tutorial 1 in Google Colab <source/"
+"examples/notebooks/getting_started/tutorial-1-how-to-run-a-model.ipynb>`."
 msgstr ""
 
 #: ../../../source/user_guide/getting_started.md:14
-msgid ""
-"or simulate an experiment such as a constant-current discharge followed by a "
-"constant-current-constant-voltage charge:"
+msgid "Run a simulation"
 msgstr ""
 
 #: ../../../source/user_guide/getting_started.md:16
 msgid ""
 "import pybamm\n"
 "\n"
+"model = pybamm.lithium_ion.DFN()  # Doyle-Fuller-Newman model\n"
+"sim = pybamm.Simulation(model)\n"
+"solution = sim.solve([0, 3600])  # solve for 1 hour\n"
+"sim.plot()\n"
+msgstr ""
+
+#: ../../../source/user_guide/getting_started.md:25
+msgid ""
+"This discharges a cell at 1C with the model's default parameters, then plots "
+"the main variables. Read any variable at the times you choose:"
+msgstr ""
+
+#: ../../../source/user_guide/getting_started.md:28
+msgid ""
+"solution[\"Voltage [V]\"]([0, 600, 1200])  # voltage at 0, 10 and 20 "
+"minutes\n"
+msgstr ""
+
+#: ../../../source/user_guide/getting_started.md:32
+msgid "Change the parameters"
+msgstr ""
+
+#: ../../../source/user_guide/getting_started.md:34
+msgid ""
+"parameter_values = pybamm.ParameterValues(\"Chen2020\")\n"
+"parameter_values[\"Current function [A]\"] = 2.5\n"
+"sim = pybamm.Simulation(model, parameter_values=parameter_values)\n"
+"sim.solve([0, 3600])\n"
+msgstr ""
+
+#: ../../../source/user_guide/getting_started.md:41
+msgid "See the {ref}`parameter sets <parameter_sets>` that come with PyBaMM."
+msgstr ""
+
+#: ../../../source/user_guide/getting_started.md:43
+msgid "Run an experiment"
+msgstr ""
+
+#: ../../../source/user_guide/getting_started.md:45
+msgid ""
 "experiment = pybamm.Experiment(\n"
 "    [\n"
 "        (\n"
@@ -58,37 +98,100 @@ msgid ""
 "    ]\n"
 "    * 3,\n"
 ")\n"
-"model = pybamm.lithium_ion.DFN()\n"
 "sim = pybamm.Simulation(model, experiment=experiment)\n"
 "sim.solve()\n"
 "sim.plot()\n"
 msgstr ""
 
-#: ../../../source/user_guide/getting_started.md:37
-msgid ""
-"However, much greater customisation is available. It is possible to change "
-"the physics, parameter values, geometry, submesh type, number of submesh "
-"points, methods for spatial discretisation and solver for integration (see "
-"DFN [script](https://github.com/pybamm-team/PyBaMM/blob/main/examples/"
-"scripts/DFN.py) or [notebook](https://github.com/pybamm-team/PyBaMM/blob/"
-"main/docs/source/examples/notebooks/models/DFN.ipynb))."
+#: ../../../source/user_guide/getting_started.md:63
+msgid "Next steps"
 msgstr ""
 
-#: ../../../source/user_guide/getting_started.md:39
+#: ../../../source/user_guide/getting_started.md:65
 msgid ""
-"For new users we recommend the [Getting Started](https://github.com/pybamm-"
-"team/PyBaMM/tree/main/docs/source/examples/notebooks/getting_started/) "
-"guides. These are intended to be very simple step-by-step guides to show the "
-"basic functionality of PyBaMM, and can either be downloaded and used "
-"locally, or used online through [Google Colab](https://colab.research.google."
-"com/github/pybamm-team/PyBaMM/blob/main/)."
+"**[Tutorials](../examples/index.rst)**: ten short notebooks, from a first "
+"simulation to changing the mesh. Each runs in Google Colab."
 msgstr ""
 
-#: ../../../source/user_guide/getting_started.md:41
+#: ../../../source/user_guide/getting_started.md:67
 msgid ""
-"Further details can be found in a number of [detailed examples](https://"
-"github.com/pybamm-team/PyBaMM/blob/main/docs/source/examples/index.rst), "
-"hosted on GitHub. In addition, full details of classes and methods can be "
-"found in the [](api_docs). Additional supporting material can be found [here]"
-"(https://github.com/pybamm-team/pybamm-supporting-material/)."
+"**[Common tasks](fundamentals/public_api.rst)**: the call for each everyday "
+"task."
+msgstr ""
+
+#: ../../../source/user_guide/getting_started.md:68
+msgid ""
+"**[Battery models](fundamentals/battery_models.md)**: which model to use, "
+"and the options that add physics."
+msgstr ""
+
+#: ../../../source/user_guide/getting_started.md:70
+msgid ""
+"**[Fundamentals](fundamentals/index.md)**: how PyBaMM turns a model into a "
+"solution."
+msgstr ""
+
+#: ../../../source/user_guide/getting_started.md:71
+msgid "**[API reference](api_docs)**: every class and function."
+msgstr ""
+
+#: ../../../source/user_guide/getting_started.md:75
+msgid "Getting help"
+msgstr ""
+
+#: ../../../source/user_guide/getting_started.md:77
+msgid "If you have a question about how to use PyBaMM:"
+msgstr ""
+
+#: ../../../source/user_guide/getting_started.md:79
+msgid ""
+"Check the [example notebooks](../examples/index.rst) first. They cover most "
+"common tasks, from running and comparing models to setting parameters, "
+"running experiments and writing your own models."
+msgstr ""
+
+#: ../../../source/user_guide/getting_started.md:82
+msgid ""
+"Ask on [GitHub Q&A](https://github.com/pybamm-team/PyBaMM/discussions/"
+"categories/q-a). Search for an existing answer first and, when posting, "
+"include a minimal script that reproduces the problem and the version of "
+"PyBaMM you are using."
+msgstr ""
+
+#: ../../../source/user_guide/getting_started.md:86
+msgid ""
+"If you have found a bug, please report it on the [issue tracker](https://"
+"github.com/pybamm-team/PyBaMM/issues)."
+msgstr ""
+
+#: ../../../source/user_guide/getting_started.md:89
+msgid "Licence and commercial use"
+msgstr ""
+
+#: ../../../source/user_guide/getting_started.md:91
+msgid ""
+"PyBaMM is released under the [BSD 3-Clause licence](https://github.com/"
+"pybamm-team/PyBaMM/blob/main/LICENSE.txt), a permissive open-source licence. "
+"You may use, modify and redistribute PyBaMM, including in commercial and "
+"closed-source products, provided that:"
+msgstr ""
+
+#: ../../../source/user_guide/getting_started.md:94
+msgid ""
+"redistributions keep the copyright notice, the list of conditions and the "
+"disclaimer from `LICENSE.txt`, in the source code or in the documentation "
+"shipped with binaries;"
+msgstr ""
+
+#: ../../../source/user_guide/getting_started.md:95
+msgid ""
+"the name of PyBaMM or its contributors is not used to endorse or promote "
+"derived products without prior written permission."
+msgstr ""
+
+#: ../../../source/user_guide/getting_started.md:97
+msgid ""
+"PyBaMM is provided \"as is\", without warranty of any kind. See "
+"[`LICENSE.txt`](https://github.com/pybamm-team/PyBaMM/blob/main/LICENSE.txt) "
+"for the full terms."
 msgstr ""

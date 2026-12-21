@@ -8,43 +8,14 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PyBaMM latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 10:57+0000\n"
+"POT-Creation-Date: 2026-12-21 18:32+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-
-#: ../../../source/examples/notebooks/parameterization/sensitivities_and_data_fitting.ipynb:11
-msgid ""
-"<div class=\"admonition tip\">\n"
-"    <p class=\"admonition-title\">\n"
-"        Tip\n"
-"    </p>\n"
-"    <p>\n"
-"        An interactive online version of this notebook is available, which "
-"can be\n"
-"        accessed via\n"
-"        <a href=\"https://githubtocolab.com/pybamm-team/PyBaMM/blob/main/"
-"docs/source/examples/notebooks/parameterization/"
-"sensitivities_and_data_fitting.ipynb\"\n"
-"        target=\"_blank\">\n"
-"        <img src=\"https://colab.research.google.com/assets/colab-badge."
-"svg\"\n"
-"        alt=\"Open this notebook in Google Colab\"/></a>\n"
-"    </p>\n"
-"        <hr>\n"
-"    <p>\n"
-"        Alternatively, you may\n"
-"        <a href=\"https://github.com/pybamm-team/PyBaMM/blob/main/docs/"
-"source/examples/notebooks/parameterization/sensitivities_and_data_fitting."
-"ipynb\"\n"
-"        target=\"_blank\" download>\n"
-"        download this notebook</a> and run it offline.\n"
-"    </p>\n"
-"</div>"
-msgstr ""
 
 #: ../../../source/examples/notebooks/parameterization/sensitivities_and_data_fitting.ipynb:-1
 msgid "[1]:"
@@ -52,8 +23,8 @@ msgstr ""
 
 #: ../../../source/examples/notebooks/parameterization/sensitivities_and_data_fitting.ipynb:-1
 msgid ""
-"%pip install \"pybamm[plot,cite]\" -q    # install PyBaMM if it is not "
-"installed\n"
+"# Install PyBaMM if it is not installed\n"
+"%pip install \"pybamm[plot,cite]\" -q\n"
 "# import dependencies\n"
 "import matplotlib.pylab as plt\n"
 "import numpy as np\n"
@@ -62,67 +33,49 @@ msgid ""
 "import pybamm"
 msgstr ""
 
-#: ../../../source/examples/notebooks/parameterization/sensitivities_and_data_fitting.ipynb:25
-msgid ""
-"<pre>\n"
-"Note: you may need to restart the kernel to use updated packages.\n"
-"</pre>"
-msgstr ""
-
-#: ../../../source/examples/notebooks/parameterization/sensitivities_and_data_fitting.ipynb:31
-msgid ""
-"\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
-"Note: you may need to restart the kernel to use updated packages.\n"
-"\\end{sphinxVerbatim}"
-msgstr ""
-
-#: ../../../source/examples/notebooks/parameterization/sensitivities_and_data_fitting.ipynb:38
-msgid "Note: you may need to restart the kernel to use updated packages."
-msgstr ""
-
-#: ../../../source/examples/notebooks/parameterization/sensitivities_and_data_fitting.ipynb:50
+#: ../../../source/examples/notebooks/parameterization/sensitivities_and_data_fitting.ipynb:27
 msgid "Sensitivities and data fitting using PyBaMM"
 msgstr ""
 
-#: ../../../source/examples/notebooks/parameterization/sensitivities_and_data_fitting.ipynb:52
+#: ../../../source/examples/notebooks/parameterization/sensitivities_and_data_fitting.ipynb:29
 msgid ""
-"PyBaMM input parameters ```pybamm.InputParameter`` <https://docs.pybamm.org/"
-"en/stable/source/api/expression_tree/input_parameter.html>`__ can be used to "
+"PyBaMM input parameters `pybamm.InputParameter <https://docs.pybamm.org/en/"
+"stable/source/api/expression_tree/input_parameter.html>`__ can be used to "
 "run many simulations with varying parameters. Here we will demonstrate "
 "PyBaMM's ability to calculate the senstivities of model outputs with respect "
 "to input parameters."
 msgstr ""
 
-#: ../../../source/examples/notebooks/parameterization/sensitivities_and_data_fitting.ipynb:54
+#: ../../../source/examples/notebooks/parameterization/sensitivities_and_data_fitting.ipynb:31
 msgid ""
 "To be more specific, given a model output :math:`f(a)`, where :math:`a` is "
 "an input parameter, we wish to calculate :math:`\\frac{\\partial f}"
 "{\\partial a}(a)`."
 msgstr ""
 
-#: ../../../source/examples/notebooks/parameterization/sensitivities_and_data_fitting.ipynb:56
+#: ../../../source/examples/notebooks/parameterization/sensitivities_and_data_fitting.ipynb:33
 msgid "First we will demonstrate using a toy model, given by the equations"
 msgstr ""
 
-#: ../../../source/examples/notebooks/parameterization/sensitivities_and_data_fitting.ipynb:58
+#: ../../../source/examples/notebooks/parameterization/sensitivities_and_data_fitting.ipynb:35
 msgid ""
 "\\frac{dy}{dt} = a y\n"
 "\n"
 msgstr ""
 
-#: ../../../source/examples/notebooks/parameterization/sensitivities_and_data_fitting.ipynb:60
+#: ../../../source/examples/notebooks/parameterization/sensitivities_and_data_fitting.ipynb:37
 msgid ""
 "with a scalar state variable :math:`y` and a scalar parameter :math:`a`, and "
 "initial conditions"
 msgstr ""
 
-#: ../../../source/examples/notebooks/parameterization/sensitivities_and_data_fitting.ipynb:62
+#: ../../../source/examples/notebooks/parameterization/sensitivities_and_data_fitting.ipynb:39
 msgid ""
 "y(0) = 1\n"
 "\n"
 msgstr ""
 
-#: ../../../source/examples/notebooks/parameterization/sensitivities_and_data_fitting.ipynb:64
+#: ../../../source/examples/notebooks/parameterization/sensitivities_and_data_fitting.ipynb:41
 msgid "We will also define a model output given by :math:`f = y^2`"
 msgstr ""
 
@@ -144,15 +97,15 @@ msgid ""
 "t_eval = np.linspace(0, 1, 80)"
 msgstr ""
 
-#: ../../../source/examples/notebooks/parameterization/sensitivities_and_data_fitting.ipynb:94
+#: ../../../source/examples/notebooks/parameterization/sensitivities_and_data_fitting.ipynb:71
 msgid ""
-"Note that we have used the ```pybamm.IDAKLUSolver`` <https://docs.pybamm.org/"
-"en/stable/source/api/solvers/idaklu_solver.html>`__ solver for this example, "
+"Note that we have used the `pybamm.IDAKLUSolver <https://docs.pybamm.org/en/"
+"stable/source/api/solvers/idaklu_solver.html>`__ solver for this example, "
 "this is currently the recommended solver for calculating sensitivities in "
 "PyBaMM."
 msgstr ""
 
-#: ../../../source/examples/notebooks/parameterization/sensitivities_and_data_fitting.ipynb:96
+#: ../../../source/examples/notebooks/parameterization/sensitivities_and_data_fitting.ipynb:73
 msgid ""
 "We can solve the model using a specific value of :math:`a = 1`. However, now "
 "we will also calculate the forward sensitivities of the model by setting the "
@@ -172,13 +125,13 @@ msgid ""
 "calculate_sensitivities=True)"
 msgstr ""
 
-#: ../../../source/examples/notebooks/parameterization/sensitivities_and_data_fitting.ipynb:117
+#: ../../../source/examples/notebooks/parameterization/sensitivities_and_data_fitting.ipynb:94
 msgid ""
 "We can now access the solution as normal, and the sensitivities using the "
 "syntax: ``solution[output_name].sensitivities[input_parameter_name]``"
 msgstr ""
 
-#: ../../../source/examples/notebooks/parameterization/sensitivities_and_data_fitting.ipynb:119
+#: ../../../source/examples/notebooks/parameterization/sensitivities_and_data_fitting.ipynb:96
 msgid ""
 "Note that a current restriction to the sensitivity calculation is that it "
 "will only return the sensitivities at the values of ``t_eval`` used to solve "
@@ -203,11 +156,11 @@ msgid ""
 "plt.show()"
 msgstr ""
 
-#: ../../../source/examples/notebooks/parameterization/sensitivities_and_data_fitting.ipynb:157
+#: ../../../source/examples/notebooks/parameterization/sensitivities_and_data_fitting.ipynb:134
 msgid "Sensitivities for the DFN model"
 msgstr ""
 
-#: ../../../source/examples/notebooks/parameterization/sensitivities_and_data_fitting.ipynb:159
+#: ../../../source/examples/notebooks/parameterization/sensitivities_and_data_fitting.ipynb:136
 msgid ""
 "We can do the same for the DFN model included in PyBaMM. We will setup the "
 "DFN model using \"Current function\" as an input parameter. This is the "
@@ -238,7 +191,7 @@ msgid ""
 "sim = pybamm.Simulation(model, parameter_values=param, solver=solver)"
 msgstr ""
 
-#: ../../../source/examples/notebooks/parameterization/sensitivities_and_data_fitting.ipynb:194
+#: ../../../source/examples/notebooks/parameterization/sensitivities_and_data_fitting.ipynb:171
 msgid ""
 "We can now evaluate the senstivities of, for example, the \"Terminal "
 "voltage\" output of the model with respect to the input parameter \"Current "
@@ -265,11 +218,11 @@ msgid ""
 "plt.show()"
 msgstr ""
 
-#: ../../../source/examples/notebooks/parameterization/sensitivities_and_data_fitting.ipynb:233
+#: ../../../source/examples/notebooks/parameterization/sensitivities_and_data_fitting.ipynb:210
 msgid "Sensitivities and data fitting"
 msgstr ""
 
-#: ../../../source/examples/notebooks/parameterization/sensitivities_and_data_fitting.ipynb:235
+#: ../../../source/examples/notebooks/parameterization/sensitivities_and_data_fitting.ipynb:212
 msgid ""
 "Sensitivities are often used to aid data fitting by providing a means to "
 "calculate the gradient of the function to be minimised. Take for example the "
@@ -289,7 +242,7 @@ msgid ""
 "](t_eval)"
 msgstr ""
 
-#: ../../../source/examples/notebooks/parameterization/sensitivities_and_data_fitting.ipynb:259
+#: ../../../source/examples/notebooks/parameterization/sensitivities_and_data_fitting.ipynb:236
 msgid ""
 "Now we will contruct a function to minimise, but here we will return both "
 "the value of the function, and its gradient with respect to the input "
@@ -299,13 +252,13 @@ msgid ""
 "given by"
 msgstr ""
 
-#: ../../../source/examples/notebooks/parameterization/sensitivities_and_data_fitting.ipynb:261
+#: ../../../source/examples/notebooks/parameterization/sensitivities_and_data_fitting.ipynb:238
 msgid ""
 "\\mathcal{O}(a) = \\sum_{i=0}^{i=N} (f_i(a) - d_i)^2\n"
 "\n"
 msgstr ""
 
-#: ../../../source/examples/notebooks/parameterization/sensitivities_and_data_fitting.ipynb:263
+#: ../../../source/examples/notebooks/parameterization/sensitivities_and_data_fitting.ipynb:240
 msgid ""
 "where :math:`a` is the parameter to be optimised (in this case \"Current "
 "function\"), :math:`f_i` is each element of the vector :math:`\\mathbf{f}`, "
@@ -313,14 +266,14 @@ msgid ""
 "the gradient of this function wrt the parameter :math:`a`, which is:"
 msgstr ""
 
-#: ../../../source/examples/notebooks/parameterization/sensitivities_and_data_fitting.ipynb:265
+#: ../../../source/examples/notebooks/parameterization/sensitivities_and_data_fitting.ipynb:242
 msgid ""
 "\\frac{\\partial \\mathcal{O}}{\\partial a}(a) = 2 \\sum_{i=0}^{i=N} (f_i(a) "
 "- d_i) \\frac{\\partial f_i}{\\partial a}\n"
 "\n"
 msgstr ""
 
-#: ../../../source/examples/notebooks/parameterization/sensitivities_and_data_fitting.ipynb:267
+#: ../../../source/examples/notebooks/parameterization/sensitivities_and_data_fitting.ipynb:244
 msgid ""
 "Using these equations, we will define a function that takes in as an "
 "argument :math:`a`, and returns :math:`(\\mathcal{O}(a), \\frac{\\partial "
@@ -354,7 +307,7 @@ msgid ""
 "    return f, g"
 msgstr ""
 
-#: ../../../source/examples/notebooks/parameterization/sensitivities_and_data_fitting.ipynb:305
+#: ../../../source/examples/notebooks/parameterization/sensitivities_and_data_fitting.ipynb:282
 msgid ""
 "We can then use this function along with an optimisation algorithm to "
 "recover the value of the Current function that was used to generate the "
@@ -364,11 +317,11 @@ msgid ""
 "gradient to find the minimum value of :math:`a` in the least number of steps."
 msgstr ""
 
-#: ../../../source/examples/notebooks/parameterization/sensitivities_and_data_fitting.ipynb:307
+#: ../../../source/examples/notebooks/parameterization/sensitivities_and_data_fitting.ipynb:284
 msgid ""
-"Once again, we will place bounds on \"Current function [A]\" between :math:"
-"`(0.01, 0.6)`, and use a random starting value :math:`x_0` between these "
-"bounds."
+"Once again, we will place bounds on \"Current function [A]\" "
+"between :math:`(0.01, 0.6)`, and use a random starting value :math:`x_0` "
+"between these bounds."
 msgstr ""
 
 #: ../../../source/examples/notebooks/parameterization/sensitivities_and_data_fitting.ipynb:-1
@@ -386,7 +339,7 @@ msgid ""
 "print(\"recovered parameter is\", res.x[0])"
 msgstr ""
 
-#: ../../../source/examples/notebooks/parameterization/sensitivities_and_data_fitting.ipynb:333
+#: ../../../source/examples/notebooks/parameterization/sensitivities_and_data_fitting.ipynb:310
 msgid ""
 "<pre>\n"
 "starting parameter is 0.4035076613514513\n"
@@ -408,7 +361,7 @@ msgid ""
 "</pre>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/parameterization/sensitivities_and_data_fitting.ipynb:347
+#: ../../../source/examples/notebooks/parameterization/sensitivities_and_data_fitting.ipynb:324
 msgid ""
 "\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
 "starting parameter is 0.4035076613514513\n"
@@ -430,7 +383,7 @@ msgid ""
 "\\end{sphinxVerbatim}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/parameterization/sensitivities_and_data_fitting.ipynb:362
+#: ../../../source/examples/notebooks/parameterization/sensitivities_and_data_fitting.ipynb:339
 msgid ""
 "starting parameter is 0.4035076613514513\n"
 "evaluating function and jacobian for p = 0.4035076613514513,    loss = "

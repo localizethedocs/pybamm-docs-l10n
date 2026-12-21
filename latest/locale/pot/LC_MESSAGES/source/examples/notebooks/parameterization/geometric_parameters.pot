@@ -8,66 +8,41 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PyBaMM latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 10:57+0000\n"
+"POT-Creation-Date: 2026-12-21 18:32+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-
-#: ../../../source/examples/notebooks/parameterization/geometric_parameters.ipynb:11
-msgid ""
-"<div class=\"admonition tip\">\n"
-"    <p class=\"admonition-title\">\n"
-"        Tip\n"
-"    </p>\n"
-"    <p>\n"
-"        An interactive online version of this notebook is available, which "
-"can be\n"
-"        accessed via\n"
-"        <a href=\"https://githubtocolab.com/pybamm-team/PyBaMM/blob/main/"
-"docs/source/examples/notebooks/parameterization/geometric_parameters."
-"ipynb\"\n"
-"        target=\"_blank\">\n"
-"        <img src=\"https://colab.research.google.com/assets/colab-badge."
-"svg\"\n"
-"        alt=\"Open this notebook in Google Colab\"/></a>\n"
-"    </p>\n"
-"        <hr>\n"
-"    <p>\n"
-"        Alternatively, you may\n"
-"        <a href=\"https://github.com/pybamm-team/PyBaMM/blob/main/docs/"
-"source/examples/notebooks/parameterization/geometric_parameters.ipynb\"\n"
-"        target=\"_blank\" download>\n"
-"        download this notebook</a> and run it offline.\n"
-"    </p>\n"
-"</div>"
-msgstr ""
 
 #: ../../../source/examples/notebooks/parameterization/geometric_parameters.ipynb:-1
 msgid "[7]:"
 msgstr ""
 
 #: ../../../source/examples/notebooks/parameterization/geometric_parameters.ipynb:-1
-msgid "%matplotlib inline"
+msgid ""
+"# Install PyBaMM if it is not installed\n"
+"%pip install \"pybamm[plot,cite]\" -q\n"
+"%matplotlib inline"
 msgstr ""
 
-#: ../../../source/examples/notebooks/parameterization/geometric_parameters.ipynb:20
+#: ../../../source/examples/notebooks/parameterization/geometric_parameters.ipynb:22
 msgid "Optimizing geometric parameters"
 msgstr ""
 
-#: ../../../source/examples/notebooks/parameterization/geometric_parameters.ipynb:31
+#: ../../../source/examples/notebooks/parameterization/geometric_parameters.ipynb:33
 msgid ""
 "The pybamm.InputParameter is a powerful feature that enables efficient model "
 "reuse. It allows you to run multiple simulations with different parameter "
 "values without rebuilding the model, which significantly reduces "
 "computational overhead. However, it is not compatible with the standard "
 "meshes and finite volume code available in pybamm. This notebook shows how "
-"to use an alternative mesh implemented to allow for the use of pybamm."
-"InputParameter. Unfortunately, this mesh is not compatible with the standard "
-"pybamm models, so custom models must be implemented for use. This limitation "
-"may be removed in future versions of pybamm."
+"to use an alternative mesh implemented to allow for the use of "
+"pybamm.InputParameter. Unfortunately, this mesh is not compatible with the "
+"standard pybamm models, so custom models must be implemented for use. This "
+"limitation may be removed in future versions of pybamm."
 msgstr ""
 
 #: ../../../source/examples/notebooks/parameterization/geometric_parameters.ipynb:-1
@@ -85,11 +60,11 @@ msgid ""
 "domain_right = \"right domain\""
 msgstr ""
 
-#: ../../../source/examples/notebooks/parameterization/geometric_parameters.ipynb:60
+#: ../../../source/examples/notebooks/parameterization/geometric_parameters.ipynb:62
 msgid "The model"
 msgstr ""
 
-#: ../../../source/examples/notebooks/parameterization/geometric_parameters.ipynb:62
+#: ../../../source/examples/notebooks/parameterization/geometric_parameters.ipynb:64
 msgid ""
 "The model we will use is a one dimensional model of diffusion in cartesian "
 "coordinates. The model has two domains (left and right) with different "
@@ -176,11 +151,11 @@ msgid ""
 "        )"
 msgstr ""
 
-#: ../../../source/examples/notebooks/parameterization/geometric_parameters.ipynb:148
+#: ../../../source/examples/notebooks/parameterization/geometric_parameters.ipynb:150
 msgid "Non-symbolic mesh"
 msgstr ""
 
-#: ../../../source/examples/notebooks/parameterization/geometric_parameters.ipynb:150
+#: ../../../source/examples/notebooks/parameterization/geometric_parameters.ipynb:152
 msgid ""
 "We begin by showing how this process would work without using the symbolic "
 "mesh. We will use the default mesh, which is a uniform mesh with 50 points. "
@@ -218,12 +193,12 @@ msgid ""
 "def solve_model_with_uniform_mesh(L_min, L_mid, L_max):\n"
 "    geometry = {\n"
 "        \"left domain\": {\n"
-"            x_left: {\"min\": pybamm.Scalar(L_min), \"max\": pybamm."
-"Scalar(L_mid)}\n"
+"            x_left: {\"min\": pybamm.Scalar(L_min), \"max\": "
+"pybamm.Scalar(L_mid)}\n"
 "        },\n"
 "        \"right domain\": {\n"
-"            x_right: {\"min\": pybamm.Scalar(L_mid), \"max\": pybamm."
-"Scalar(L_max)}\n"
+"            x_right: {\"min\": pybamm.Scalar(L_mid), \"max\": "
+"pybamm.Scalar(L_max)}\n"
 "        },\n"
 "    }\n"
 "    # mesh and discretise\n"
@@ -246,29 +221,29 @@ msgid ""
 "ax.legend()"
 msgstr ""
 
-#: ../../../source/examples/notebooks/parameterization/geometric_parameters.ipynb:219
+#: ../../../source/examples/notebooks/parameterization/geometric_parameters.ipynb:221
 msgid ""
 "<pre>\n"
 "&lt;matplotlib.legend.Legend at 0x346be9350&gt;\n"
 "</pre>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/parameterization/geometric_parameters.ipynb:225
+#: ../../../source/examples/notebooks/parameterization/geometric_parameters.ipynb:227
 msgid ""
 "\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
 "<matplotlib.legend.Legend at 0x346be9350>\n"
 "\\end{sphinxVerbatim}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/parameterization/geometric_parameters.ipynb:232
+#: ../../../source/examples/notebooks/parameterization/geometric_parameters.ipynb:234
 msgid "<matplotlib.legend.Legend at 0x346be9350>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/parameterization/geometric_parameters.ipynb:252
+#: ../../../source/examples/notebooks/parameterization/geometric_parameters.ipynb:254
 msgid "Symbolic mesh"
 msgstr ""
 
-#: ../../../source/examples/notebooks/parameterization/geometric_parameters.ipynb:254
+#: ../../../source/examples/notebooks/parameterization/geometric_parameters.ipynb:256
 msgid ""
 "We now show how to use the symbolic mesh to optimize the geometric "
 "parameters. The only difference in the two codes is that we must use the "
@@ -341,29 +316,29 @@ msgid ""
 "ax.legend()"
 msgstr ""
 
-#: ../../../source/examples/notebooks/parameterization/geometric_parameters.ipynb:331
+#: ../../../source/examples/notebooks/parameterization/geometric_parameters.ipynb:333
 msgid ""
 "<pre>\n"
 "&lt;matplotlib.legend.Legend at 0x3463d7e10&gt;\n"
 "</pre>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/parameterization/geometric_parameters.ipynb:337
+#: ../../../source/examples/notebooks/parameterization/geometric_parameters.ipynb:339
 msgid ""
 "\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
 "<matplotlib.legend.Legend at 0x3463d7e10>\n"
 "\\end{sphinxVerbatim}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/parameterization/geometric_parameters.ipynb:344
+#: ../../../source/examples/notebooks/parameterization/geometric_parameters.ipynb:346
 msgid "<matplotlib.legend.Legend at 0x3463d7e10>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/parameterization/geometric_parameters.ipynb:364
+#: ../../../source/examples/notebooks/parameterization/geometric_parameters.ipynb:366
 msgid "Showing the difference in time needed to change the parameters"
 msgstr ""
 
-#: ../../../source/examples/notebooks/parameterization/geometric_parameters.ipynb:366
+#: ../../../source/examples/notebooks/parameterization/geometric_parameters.ipynb:368
 msgid ""
 "Finally, we show the difference in time needed to change the parameters. "
 "Using the symbolic mesh results in a ~10x speedup due to the omission of the "
@@ -390,7 +365,7 @@ msgid ""
 "print(f\"Ratio: {time_uniform / time_symbolic}\")"
 msgstr ""
 
-#: ../../../source/examples/notebooks/parameterization/geometric_parameters.ipynb:395
+#: ../../../source/examples/notebooks/parameterization/geometric_parameters.ipynb:397
 msgid ""
 "<pre>\n"
 "Time for uniform mesh: 1.2151330830020015 seconds\n"
@@ -399,7 +374,7 @@ msgid ""
 "</pre>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/parameterization/geometric_parameters.ipynb:403
+#: ../../../source/examples/notebooks/parameterization/geometric_parameters.ipynb:405
 msgid ""
 "\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
 "Time for uniform mesh: 1.2151330830020015 seconds\n"
@@ -408,7 +383,7 @@ msgid ""
 "\\end{sphinxVerbatim}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/parameterization/geometric_parameters.ipynb:412
+#: ../../../source/examples/notebooks/parameterization/geometric_parameters.ipynb:414
 msgid ""
 "Time for uniform mesh: 1.2151330830020015 seconds\n"
 "Time for symbolic mesh: 0.10098379100236343 seconds\n"

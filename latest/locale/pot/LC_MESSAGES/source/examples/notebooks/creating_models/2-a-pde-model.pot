@@ -8,41 +8,14 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PyBaMM latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 10:57+0000\n"
+"POT-Creation-Date: 2026-12-21 18:32+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-
-#: ../../../source/examples/notebooks/creating_models/2-a-pde-model.ipynb:11
-msgid ""
-"<div class=\"admonition tip\">\n"
-"    <p class=\"admonition-title\">\n"
-"        Tip\n"
-"    </p>\n"
-"    <p>\n"
-"        An interactive online version of this notebook is available, which "
-"can be\n"
-"        accessed via\n"
-"        <a href=\"https://githubtocolab.com/pybamm-team/PyBaMM/blob/main/"
-"docs/source/examples/notebooks/creating_models/2-a-pde-model.ipynb\"\n"
-"        target=\"_blank\">\n"
-"        <img src=\"https://colab.research.google.com/assets/colab-badge."
-"svg\"\n"
-"        alt=\"Open this notebook in Google Colab\"/></a>\n"
-"    </p>\n"
-"        <hr>\n"
-"    <p>\n"
-"        Alternatively, you may\n"
-"        <a href=\"https://github.com/pybamm-team/PyBaMM/blob/main/docs/"
-"source/examples/notebooks/creating_models/2-a-pde-model.ipynb\"\n"
-"        target=\"_blank\" download>\n"
-"        download this notebook</a> and run it offline.\n"
-"    </p>\n"
-"</div>"
-msgstr ""
 
 #: ../../../source/examples/notebooks/creating_models/2-a-pde-model.ipynb:9
 msgid "Creating a simple PDE model"
@@ -88,37 +61,19 @@ msgstr ""
 
 #: ../../../source/examples/notebooks/creating_models/2-a-pde-model.ipynb:-1
 msgid ""
-"%pip install \"pybamm[plot,cite]\" -q    # install PyBaMM if it is not "
-"installed\n"
+"# Install PyBaMM if it is not installed\n"
+"%pip install \"pybamm[plot,cite]\" -q\n"
 "import matplotlib.pyplot as plt\n"
 "import numpy as np\n"
 "\n"
 "import pybamm"
 msgstr ""
 
-#: ../../../source/examples/notebooks/creating_models/2-a-pde-model.ipynb:61
-msgid ""
-"<pre>\n"
-"Note: you may need to restart the kernel to use updated packages.\n"
-"</pre>"
-msgstr ""
-
-#: ../../../source/examples/notebooks/creating_models/2-a-pde-model.ipynb:67
-msgid ""
-"\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
-"Note: you may need to restart the kernel to use updated packages.\n"
-"\\end{sphinxVerbatim}"
-msgstr ""
-
-#: ../../../source/examples/notebooks/creating_models/2-a-pde-model.ipynb:74
-msgid "Note: you may need to restart the kernel to use updated packages."
-msgstr ""
-
-#: ../../../source/examples/notebooks/creating_models/2-a-pde-model.ipynb:86
+#: ../../../source/examples/notebooks/creating_models/2-a-pde-model.ipynb:63
 msgid "Setting up the model"
 msgstr ""
 
-#: ../../../source/examples/notebooks/creating_models/2-a-pde-model.ipynb:97
+#: ../../../source/examples/notebooks/creating_models/2-a-pde-model.ipynb:74
 msgid ""
 "As in the previous example, we start with a ``pybamm.BaseModel`` object and "
 "define our model variables. Since we are now solving a PDE we need to tell "
@@ -138,13 +93,13 @@ msgid ""
 "c = pybamm.Variable(\"Concentration\", domain=\"negative particle\")"
 msgstr ""
 
-#: ../../../source/examples/notebooks/creating_models/2-a-pde-model.ipynb:120
+#: ../../../source/examples/notebooks/creating_models/2-a-pde-model.ipynb:97
 msgid ""
 "Note that we have given our variable the (useful) name \"Concentration\", "
 "but the symbol representing this variable is simply ``c``."
 msgstr ""
 
-#: ../../../source/examples/notebooks/creating_models/2-a-pde-model.ipynb:131
+#: ../../../source/examples/notebooks/creating_models/2-a-pde-model.ipynb:108
 msgid ""
 "We then state out governing equations. Sometime it is useful to define "
 "intermediate quantities in order to express the governing equations more "
@@ -165,7 +120,7 @@ msgid ""
 "model.rhs = {c: dcdt}  # add the equation to rhs dictionary"
 msgstr ""
 
-#: ../../../source/examples/notebooks/creating_models/2-a-pde-model.ipynb:155
+#: ../../../source/examples/notebooks/creating_models/2-a-pde-model.ipynb:132
 msgid ""
 "Unlike ODE models, PDE models require both initial and boundary conditions. "
 "Similar to initial conditions, boundary conditions can be added using the "
@@ -192,16 +147,16 @@ msgid ""
 "(rbc, \"Neumann\")}}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/creating_models/2-a-pde-model.ipynb:182
+#: ../../../source/examples/notebooks/creating_models/2-a-pde-model.ipynb:159
 msgid ""
 "Note that in our example the boundary conditions take constant values, but "
 "the value can be any valid pybamm expression."
 msgstr ""
 
-#: ../../../source/examples/notebooks/creating_models/2-a-pde-model.ipynb:184
+#: ../../../source/examples/notebooks/creating_models/2-a-pde-model.ipynb:161
 msgid ""
-"Finally, we add any variables of interest to the dictionary ``model."
-"variables``"
+"Finally, we add any variables of interest to the dictionary "
+"``model.variables``"
 msgstr ""
 
 #: ../../../source/examples/notebooks/creating_models/2-a-pde-model.ipynb:-1
@@ -212,11 +167,11 @@ msgstr ""
 msgid "model.variables = {\"Concentration\": c, \"Flux\": N}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/creating_models/2-a-pde-model.ipynb:206
+#: ../../../source/examples/notebooks/creating_models/2-a-pde-model.ipynb:183
 msgid "Using the model"
 msgstr ""
 
-#: ../../../source/examples/notebooks/creating_models/2-a-pde-model.ipynb:217
+#: ../../../source/examples/notebooks/creating_models/2-a-pde-model.ipynb:194
 msgid ""
 "Now the model is now completely defined all that remains is to discretise "
 "and solve. Since this model is a PDE we need to define the geometry on which "
@@ -224,11 +179,11 @@ msgid ""
 "space."
 msgstr ""
 
-#: ../../../source/examples/notebooks/creating_models/2-a-pde-model.ipynb:229
+#: ../../../source/examples/notebooks/creating_models/2-a-pde-model.ipynb:206
 msgid "Defining a geometry and mesh"
 msgstr ""
 
-#: ../../../source/examples/notebooks/creating_models/2-a-pde-model.ipynb:231
+#: ../../../source/examples/notebooks/creating_models/2-a-pde-model.ipynb:208
 msgid ""
 "We can define spatial variables in a similar way to how we defined model "
 "variables, providing a domain and a coordinate system. The geometry on which "
@@ -248,12 +203,12 @@ msgid ""
 "    \"r\", domain=[\"negative particle\"], coord_sys=\"spherical polar\"\n"
 ")\n"
 "geometry = {\n"
-"    \"negative particle\": {r: {\"min\": pybamm.Scalar(0), \"max\": pybamm."
-"Scalar(1)}}\n"
+"    \"negative particle\": {r: {\"min\": pybamm.Scalar(0), \"max\": "
+"pybamm.Scalar(1)}}\n"
 "}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/creating_models/2-a-pde-model.ipynb:258
+#: ../../../source/examples/notebooks/creating_models/2-a-pde-model.ipynb:235
 msgid "We then create a uniform one-dimensional mesh with 20 points."
 msgstr ""
 
@@ -269,21 +224,22 @@ msgid ""
 "mesh = pybamm.Mesh(geometry, submesh_types, var_pts)"
 msgstr ""
 
-#: ../../../source/examples/notebooks/creating_models/2-a-pde-model.ipynb:282
+#: ../../../source/examples/notebooks/creating_models/2-a-pde-model.ipynb:259
 msgid ""
-"Example of meshes that do require parameters include the ``pybamm."
-"Exponential1DSubMesh`` which clusters points close to one or both boundaries "
-"using an exponential rule. It takes a parameter which sets how closely the "
-"points are clustered together, and also lets the users select the side on "
-"which more points should be clustered. For example, to create a mesh with "
-"more nodes clustered to the right (i.e. the surface in the particle "
-"problem), using a stretch factor of 2, we pass an instance of the "
+"Example of meshes that do require parameters include the "
+"``pybamm.Exponential1DSubMesh`` which clusters points close to one or both "
+"boundaries using an exponential rule. It takes a parameter which sets how "
+"closely the points are clustered together, and also lets the users select "
+"the side on which more points should be clustered. For example, to create a "
+"mesh with more nodes clustered to the right (i.e. the surface in the "
+"particle problem), using a stretch factor of 2, we pass an instance of the "
 "exponential submesh class and a dictionary of parameters into the "
-"``MeshGenerator`` class as follows: ``pybamm.MeshGenerator(pybamm."
-"Exponential1DSubMesh, submesh_params={\"side\": \"right\", \"stretch\": 2})``"
+"``MeshGenerator`` class as follows: "
+"``pybamm.MeshGenerator(pybamm.Exponential1DSubMesh, "
+"submesh_params={\"side\": \"right\", \"stretch\": 2})``"
 msgstr ""
 
-#: ../../../source/examples/notebooks/creating_models/2-a-pde-model.ipynb:294
+#: ../../../source/examples/notebooks/creating_models/2-a-pde-model.ipynb:271
 msgid ""
 "After defining a mesh we choose a spatial method. Here we choose the Finite "
 "Volume Method. We then set up a discretisation by passing the mesh and "
@@ -304,15 +260,15 @@ msgid ""
 "disc.process_model(model);"
 msgstr ""
 
-#: ../../../source/examples/notebooks/creating_models/2-a-pde-model.ipynb:317
+#: ../../../source/examples/notebooks/creating_models/2-a-pde-model.ipynb:294
 msgid "Now that the model has been discretised we are ready to solve."
 msgstr ""
 
-#: ../../../source/examples/notebooks/creating_models/2-a-pde-model.ipynb:329
+#: ../../../source/examples/notebooks/creating_models/2-a-pde-model.ipynb:306
 msgid "Solving the model"
 msgstr ""
 
-#: ../../../source/examples/notebooks/creating_models/2-a-pde-model.ipynb:340
+#: ../../../source/examples/notebooks/creating_models/2-a-pde-model.ipynb:317
 msgid ""
 "As before, we choose a solver and times at which we want the solution "
 "returned. We then solve, extract the variables we are interested in, and "
@@ -348,7 +304,7 @@ msgid ""
 "plt.show()"
 msgstr ""
 
-#: ../../../source/examples/notebooks/creating_models/2-a-pde-model.ipynb:389
+#: ../../../source/examples/notebooks/creating_models/2-a-pde-model.ipynb:366
 msgid ""
 "In the `next notebook <./3-negative-particle-problem.ipynb>`__ we build on "
 "the example here to to solve the problem of diffusion in the negative "
@@ -356,11 +312,11 @@ msgid ""
 "also cover how to include parameters in a model."
 msgstr ""
 
-#: ../../../source/examples/notebooks/creating_models/2-a-pde-model.ipynb:401
+#: ../../../source/examples/notebooks/creating_models/2-a-pde-model.ipynb:378
 msgid "References"
 msgstr ""
 
-#: ../../../source/examples/notebooks/creating_models/2-a-pde-model.ipynb:403
+#: ../../../source/examples/notebooks/creating_models/2-a-pde-model.ipynb:380
 msgid "The relevant papers for this notebook are:"
 msgstr ""
 
@@ -372,7 +328,7 @@ msgstr ""
 msgid "pybamm.print_citations()"
 msgstr ""
 
-#: ../../../source/examples/notebooks/creating_models/2-a-pde-model.ipynb:424
+#: ../../../source/examples/notebooks/creating_models/2-a-pde-model.ipynb:401
 msgid ""
 "<pre>\n"
 "[1] Joel A. E. Andersson, Joris Gillis, Greg Horn, James B. Rawlings, and "
@@ -397,7 +353,7 @@ msgid ""
 "</pre>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/creating_models/2-a-pde-model.ipynb:435
+#: ../../../source/examples/notebooks/creating_models/2-a-pde-model.ipynb:412
 msgid ""
 "\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
 "[1] Joel A. E. Andersson, Joris Gillis, Greg Horn, James B. Rawlings, and "
@@ -422,7 +378,7 @@ msgid ""
 "\\end{sphinxVerbatim}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/creating_models/2-a-pde-model.ipynb:447
+#: ../../../source/examples/notebooks/creating_models/2-a-pde-model.ipynb:424
 msgid ""
 "[1] Joel A. E. Andersson, Joris Gillis, Greg Horn, James B. Rawlings, and "
 "Moritz Diehl. CasADi – A software framework for nonlinear optimization and "

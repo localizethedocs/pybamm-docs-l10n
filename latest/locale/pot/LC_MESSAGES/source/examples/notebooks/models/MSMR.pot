@@ -8,41 +8,14 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PyBaMM latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 10:57+0000\n"
+"POT-Creation-Date: 2026-12-21 18:32+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:11
-msgid ""
-"<div class=\"admonition tip\">\n"
-"    <p class=\"admonition-title\">\n"
-"        Tip\n"
-"    </p>\n"
-"    <p>\n"
-"        An interactive online version of this notebook is available, which "
-"can be\n"
-"        accessed via\n"
-"        <a href=\"https://githubtocolab.com/pybamm-team/PyBaMM/blob/main/"
-"docs/source/examples/notebooks/models/MSMR.ipynb\"\n"
-"        target=\"_blank\">\n"
-"        <img src=\"https://colab.research.google.com/assets/colab-badge."
-"svg\"\n"
-"        alt=\"Open this notebook in Google Colab\"/></a>\n"
-"    </p>\n"
-"        <hr>\n"
-"    <p>\n"
-"        Alternatively, you may\n"
-"        <a href=\"https://github.com/pybamm-team/PyBaMM/blob/main/docs/"
-"source/examples/notebooks/models/MSMR.ipynb\"\n"
-"        target=\"_blank\" download>\n"
-"        download this notebook</a> and run it offline.\n"
-"    </p>\n"
-"</div>"
-msgstr ""
 
 #: ../../../source/examples/notebooks/models/MSMR.ipynb:9
 msgid "Multi-Species Multi-Reaction model"
@@ -54,36 +27,18 @@ msgstr ""
 
 #: ../../../source/examples/notebooks/models/MSMR.ipynb:-1
 msgid ""
-"%pip install \"pybamm[plot,cite]\" -q    # install PyBaMM if it is not "
-"installed\n"
+"# Install PyBaMM if it is not installed\n"
+"%pip install \"pybamm[plot,cite]\" -q\n"
 "import matplotlib.pyplot as plt\n"
 "\n"
 "import pybamm"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:33
-msgid ""
-"<pre>\n"
-"Note: you may need to restart the kernel to use updated packages.\n"
-"</pre>"
-msgstr ""
-
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:39
-msgid ""
-"\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
-"Note: you may need to restart the kernel to use updated packages.\n"
-"\\end{sphinxVerbatim}"
-msgstr ""
-
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:46
-msgid "Note: you may need to restart the kernel to use updated packages."
-msgstr ""
-
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:58
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:35
 msgid "Model Equations"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:60
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:37
 msgid ""
 "Here we briefly outline the models used for the open-circuit potential, "
 "kinetics, and solid phase transport used in the MSMR model, as described in "
@@ -93,153 +48,153 @@ msgid ""
 "equations for a single electrode."
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:72
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:49
 msgid "Thermodynamics"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:74
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:51
 msgid ""
 "The MSMR model is developed by assuming that all electrochemical reactions "
 "at the electrode/electrolyte interface in a lithium insertion cell can be "
 "expressed in the form"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:76
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:53
 msgid ""
 "\\text{Li}^{+} + \\text{e}^{-} + \\text{H}_{j} \\rightleftharpoons  "
 "(\\text{Li--H})_{j}.\n"
 "\n"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:78
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:55
 msgid ""
 "For each species :math:`j`, a vacant host site :math:`\\text{H}_{j}` can "
 "accommodate one lithium leading to a filled host site :math:`(\\text{Li--"
 "H})_{j}`. The OCV for this reaction is written as"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:80
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:57
 msgid ""
-"U_j = U_j^0 + \\frac{\\omega_j}{f}\\log\\left(\\frac{X_j - x_j}"
-"{x_j}\\right),\n"
+"U_j = U_j^0 + \\frac{\\omega_j}{f}\\log\\left(\\frac{X_j - x_j}{x_j}"
+"\\right),\n"
 "\n"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:82
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:59
 msgid ""
 "where :math:`f = F/(RT)`, and :math:`R`, :math:`T`, and :math:`F` are the "
 "universal gas constant, temperature in Kelvin, and Faraday’s constant, "
 "respectively. Here :math:`X_j` represents the total fraction of available "
 "host sites which can be occupied by species :math:`j`, :math:`x_j` is the "
 "fraction of filled sites occupied by species :math:`j`, :math:`U_j^0` is a "
-"concentration independent standard electrode potential, and the :math:"
-"`\\omega_j` is an unitless parameter that describes the level of disorder of "
-"the reaction represented by gallery :math:`j`."
+"concentration independent standard electrode potential, and "
+"the :math:`\\omega_j` is an unitless parameter that describes the level of "
+"disorder of the reaction represented by gallery :math:`j`."
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:85
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:62
 msgid "The equation for each reaction can be inverted to give"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:87
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:64
 msgid ""
 "x_j = \\frac{X_j}{1+\\exp[f(U-U_j^0)/\\omega_j]}.\n"
 "\n"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:89
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:66
 msgid ""
 "The overall electrode state of charge is given by summing the fractional "
 "occupancies"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:91
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:68
 msgid ""
 "x = \\sum_j x_j = \\sum_j \\frac{X_j}{1+\\exp[f(U-U_j^0)/\\omega_j]},\n"
 "\n"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:93
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:70
 msgid ""
 "which is an explicit closed form expression for the inverse of the OCV. This "
 "is opposite to many battery models where one typically gives the OCV as an "
 "explicit function of the state of charge (or stoichiometry)."
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:95
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:72
 msgid ""
 "At a particle interface with the electrolyte, local equilibrium requires that"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:97
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:74
 msgid ""
 "U_j = U(x) \\quad \\forall j.\n"
 "\n"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:109
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:86
 msgid "Kinetics"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:111
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:88
 msgid "The kinetics of the insertion reaction are given as"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:113
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:90
 msgid ""
 "i_j = i_{0,j}[e^{(1-\\alpha_j)f\\eta} - e^{-\\alpha_jf\\eta}], \\qquad i = "
 "\\sum_j i_j,\n"
 "\n"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:115
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:92
 msgid ""
-"where :math:`i_j` is the interfacial current associated with reaction :math:"
-"`j`, :math:`\\alpha_j` is the symmetry factor, :math:`\\eta` is the "
-"overpotential, given by"
+"where :math:`i_j` is the interfacial current associated with "
+"reaction :math:`j`, :math:`\\alpha_j` is the symmetry factor, :math:`\\eta` "
+"is the overpotential, given by"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:117
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:94
 msgid ""
 "\\eta = \\phi_s - \\phi_e - U(x),\n"
 "\n"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:119
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:96
 msgid ""
 "where :math:`\\phi_s` and :math:`\\phi_e` are the solid phase and "
 "electrolyte potentials, respectively, and :math:`i_{0,j}` is the exchange "
 "current density of reaction :math:`j`, given by"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:121
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:98
 msgid ""
 "i_{0,j} = i_{0,j}^{ref}(x_j)^{\\omega_j\\alpha_j}(X_j-x_j)^{\\omega_j(1-"
 "\\alpha_j)}(c_e/c_e^{ref})^{1-\\alpha_j},\n"
 "\n"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:123
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:100
 msgid "where :math:`c_e` is the electrolyte concentration."
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:135
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:112
 msgid "Solid phase transport"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:137
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:114
 msgid ""
 "Within the MSMR framework, the flux within the particles is expressed in "
 "terms of gradient of the chemical potential"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:139
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:116
 msgid ""
 "N = -c_{\\text{T}}x\\frac{D}{RT}\\nabla \\mu + x(N+N_{\\text{H}}),\n"
 "\n"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:141
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:118
 msgid ""
 "where :math:`N` is the flux of lithiated sites, :math:`N_{\\text{H}}` is the "
 "flux of unlithiated sites, :math:`c_{\\text{T}}` is the total concentration "
@@ -248,52 +203,52 @@ msgid ""
 "of sites vanishes"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:143
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:120
 msgid ""
 "N+N_{\\text{H}}.\n"
 "\n"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:145
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:122
 msgid "It can then be shown that"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:147
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:124
 msgid ""
 "N = c_{\\text{T}}fDx(1-x)\\frac{\\text{d}U}{\\text{d}x}\\nabla x.\n"
 "\n"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:149
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:126
 msgid "A mass balance in the solid phase then gives"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:151
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:128
 msgid ""
 "\\frac{\\partial x}{\\partial t} = -\\nabla\\cdot\\left(x(1-"
 "x)fD\\frac{\\text{d}U}{\\text{d}x}\\nabla x\\right),\n"
 "\n"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:153
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:130
 msgid ""
 "which, for a radially symmetric spherical particle, must be solved subject "
 "to the boundary conditions"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:155
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:132
 msgid ""
 "N\\big\\vert_{r=0} = 0, \\quad N\\big\\vert_{r=R} = \\frac{i}{F},\n"
 "\n"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:157
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:134
 msgid ""
 "where :math:`R` is the particle radius. This must be supplemented with a "
 "suitable initial condition for the electrode state of charge."
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:159
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:136
 msgid ""
 "Solution of this problem requires evaluate of the function :math:`U(x)` and "
 "the derivative :math:`\\text{d}U/\\text{d}x`, but these functions cannot be "
@@ -302,60 +257,60 @@ msgid ""
 "to the transformation"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:161
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:138
 msgid ""
 "x = \\sum_j \\frac{X_j}{1+\\exp[f(U-U_j^0)/\\omega_j]}.\n"
 "\n"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:163
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:140
 msgid "This gives the following equation for mass balance within the particles"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:165
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:142
 msgid ""
 "\\frac{\\text{d}U}{\\text{d}x}\\frac{\\partial U}{\\partial t} = -"
 "\\nabla\\cdot\\left(x(1-x)fD\\nabla x\\right),\n"
 "\n"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:167
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:144
 msgid ""
 "which must be solved along with the transformed boundary and initial "
 "conditions."
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:179
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:156
 msgid "Parameterization of the MSMR model"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:181
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:158
 msgid "The behaviour of MSMR model is characterised by the parameters:"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:183
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:160
 msgid ":math:`X_j`: ``host site occupancy fraction (j)``"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:184
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:161
 msgid ":math:`U^0_j`: ``host site standard potential (j) [V]``"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:185
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:162
 msgid ":math:`\\omega_j`: ``host site ideality factor (j)``"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:186
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:163
 msgid ":math:`\\alpha_j`: ``host site charge transfer coefficient (j)``"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:187
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:164
 msgid ""
-":math:`i_{0,j}^{ref}`: ``host site reference exchange-current density (j) [A."
-"m-2]``"
+":math:`i_{0,j}^{ref}`: ``host site reference exchange-current density (j) "
+"[A.m-2]``"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:189
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:166
 msgid ""
 "Let's take a look at their values in the example parameter set provided in "
 "PyBaMM. The thermodynamic parameter values are taken from Verbrugge et al. "
@@ -364,7 +319,7 @@ msgid ""
 "cell, from Chen et al. (2020)."
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:191
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:168
 msgid ""
 "We first load in the MSMR model and specify the number of reactions in each "
 "electrode"
@@ -380,7 +335,7 @@ msgid ""
 "\"4\")})"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:212
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:189
 msgid "Then we can inspect the parameter values"
 msgstr ""
 
@@ -401,8 +356,8 @@ msgid ""
 "    for i in range(N):\n"
 "        names = [\n"
 "            f\"{Electrode} electrode host site occupancy fraction ({i})\",\n"
-"            f\"{Electrode} electrode host site standard potential ({i}) "
-"[V]\",\n"
+"            f\"{Electrode} electrode host site standard potential ({i}) [V]"
+"\",\n"
 "            f\"{Electrode} electrode host site ideality factor ({i})\",\n"
 "            f\"{Electrode} electrode host site charge transfer coefficient "
 "({i})\",\n"
@@ -413,7 +368,7 @@ msgid ""
 "            print(f\"{name} = {parameter_values[name]}\")"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:249
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:226
 msgid ""
 "<pre>\n"
 "Negative electrode host site occupancy fraction (0) = 0.43336\n"
@@ -479,7 +434,7 @@ msgid ""
 "</pre>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:304
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:281
 msgid ""
 "\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
 "Negative electrode host site occupancy fraction (0) = 0.43336\n"
@@ -545,7 +500,7 @@ msgid ""
 "\\end{sphinxVerbatim}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:360
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:337
 msgid ""
 "Negative electrode host site occupancy fraction (0) = 0.43336\n"
 "Negative electrode host site standard potential (0) [V] = 0.08843\n"
@@ -609,11 +564,11 @@ msgid ""
 "= 1000000.0"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:420
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:397
 msgid ""
 "We can plot the functional form of the open-circuit potential :math:`U`, "
-"fractional occupancies :math:`x_j`, and exchange current densities :math:"
-"`i_{0,j}` as a function of stoichiometry :math:`x`"
+"fractional occupancies :math:`x_j`, and exchange current "
+"densities :math:`i_{0,j}` as a function of stoichiometry :math:`x`"
 msgstr ""
 
 #: ../../../source/examples/notebooks/models/MSMR.ipynb:-1
@@ -647,10 +602,10 @@ msgid ""
 "# sto vs potential\n"
 "x_n = param_n.x(U_n, T)\n"
 "x_p = param_p.x(U_p, T)\n"
-"ax[0, 0].plot(parameter_values.evaluate(x_n), parameter_values."
-"evaluate(U_n), \"k-\")\n"
-"ax[0, 1].plot(parameter_values.evaluate(x_p), parameter_values."
-"evaluate(U_p), \"k-\")\n"
+"ax[0, 0].plot(parameter_values.evaluate(x_n), "
+"parameter_values.evaluate(U_n), \"k-\")\n"
+"ax[0, 1].plot(parameter_values.evaluate(x_p), "
+"parameter_values.evaluate(U_p), \"k-\")\n"
 "ax[0, 0].set_xlabel(\"x_n\")\n"
 "ax[0, 0].set_ylabel(\"U_n [V]\")\n"
 "ax[0, 1].set_xlabel(\"x_p\")\n"
@@ -710,11 +665,11 @@ msgid ""
 "plt.tight_layout()"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:531
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:508
 msgid "Example solving MSMR using PyBaMM"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:533
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:510
 msgid ""
 "Below we show how to set up and solve a CCCV experiment using the MSMR model "
 "in PyBaMM. We already created the model in the previous section, so we can "
@@ -742,25 +697,25 @@ msgid ""
 "sim.solve()"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:567
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:544
 msgid ""
 "<pre>\n"
 "&lt;pybamm.solvers.solution.Solution at 0x11f0446e0&gt;\n"
 "</pre>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:573
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:550
 msgid ""
 "\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
 "<pybamm.solvers.solution.Solution at 0x11f0446e0>\n"
 "\\end{sphinxVerbatim}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:580
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:557
 msgid "<pybamm.solvers.solution.Solution at 0x11f0446e0>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:591
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:568
 msgid ""
 "Finally we can plot the results. In the MSMR model we can look at both the "
 "potential and stoichiometry as a function of position through the electrode "
@@ -788,8 +743,8 @@ msgid ""
 ")"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:625
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:711
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:602
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:688
 msgid ""
 "<pre>\n"
 "interactive(children=(FloatSlider(value=0.0, description=&#39;t&#39;, "
@@ -797,8 +752,8 @@ msgid ""
 "</pre>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:631
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:717
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:608
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:694
 msgid ""
 "\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
 "interactive(children=(FloatSlider(value=0.0, description='t', "
@@ -806,32 +761,32 @@ msgid ""
 "\\end{sphinxVerbatim}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:638
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:724
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:615
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:701
 msgid ""
 "interactive(children=(FloatSlider(value=0.0, description='t', "
 "max=6.1079155173630815, step=0.06107915517363081…"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:650
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:627
 msgid ""
 "<pre>\n"
 "&lt;pybamm.plotting.quick_plot.QuickPlot at 0x11f38e150&gt;\n"
 "</pre>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:656
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:633
 msgid ""
 "\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
 "<pybamm.plotting.quick\\_plot.QuickPlot at 0x11f38e150>\n"
 "\\end{sphinxVerbatim}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:663
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:640
 msgid "<pybamm.plotting.quick_plot.QuickPlot at 0x11f38e150>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:674
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:651
 msgid "We can also look at the individual reactions"
 msgstr ""
 
@@ -859,25 +814,25 @@ msgid ""
 ")"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:736
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:713
 msgid ""
 "<pre>\n"
 "&lt;pybamm.plotting.quick_plot.QuickPlot at 0x11f55a600&gt;\n"
 "</pre>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:742
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:719
 msgid ""
 "\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
 "<pybamm.plotting.quick\\_plot.QuickPlot at 0x11f55a600>\n"
 "\\end{sphinxVerbatim}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:749
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:726
 msgid "<pybamm.plotting.quick_plot.QuickPlot at 0x11f55a600>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:760
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:737
 msgid "and plot how they sum to give the electrode stoichiometry"
 msgstr ""
 
@@ -913,29 +868,29 @@ msgid ""
 "ax[1].legend(loc=\"upper center\", bbox_to_anchor=(0.5, -0.15), ncol=3)"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:804
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:781
 msgid ""
 "<pre>\n"
 "&lt;matplotlib.legend.Legend at 0x12dc95e80&gt;\n"
 "</pre>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:810
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:787
 msgid ""
 "\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
 "<matplotlib.legend.Legend at 0x12dc95e80>\n"
 "\\end{sphinxVerbatim}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:817
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:794
 msgid "<matplotlib.legend.Legend at 0x12dc95e80>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:837
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:814
 msgid "References"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:839
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:816
 msgid "The relevant papers for this notebook are:"
 msgstr ""
 
@@ -947,7 +902,7 @@ msgstr ""
 msgid "pybamm.print_citations()"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:860
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:837
 msgid ""
 "<pre>\n"
 "[1] Joel A. E. Andersson, Joris Gillis, Greg Horn, James B. Rawlings, and "
@@ -994,7 +949,7 @@ msgid ""
 "</pre>"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:876
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:853
 msgid ""
 "\\begin{sphinxVerbatim}[commandchars=\\\\\\{\\}]\n"
 "[1] Joel A. E. Andersson, Joris Gillis, Greg Horn, James B. Rawlings, and "
@@ -1041,7 +996,7 @@ msgid ""
 "\\end{sphinxVerbatim}"
 msgstr ""
 
-#: ../../../source/examples/notebooks/models/MSMR.ipynb:893
+#: ../../../source/examples/notebooks/models/MSMR.ipynb:870
 msgid ""
 "[1] Joel A. E. Andersson, Joris Gillis, Greg Horn, James B. Rawlings, and "
 "Moritz Diehl. CasADi – A software framework for nonlinear optimization and "
